@@ -1,0 +1,59 @@
+{
+  "schema_name": "org.framechanics.validation.harsh_scene_campaign",
+  "schema_version": "1.0.0",
+  "campaign_id": "framechanics_harsh_scene_end_to_end_v1",
+  "status": "DESIGN_FROZEN_NOT_EXECUTED",
+  "evidence_class": "ANALYTIC_OR_SYNTHETIC_TEST_ONLY",
+  "production_pipeline_version": "theory_first_pipeline_1.0.0",
+  "development_seeds": [41001,41002,41003,41004,41005,41006,41007,41008,41009,41010,41011,41012],
+  "held_out_seeds": [91001,91002,91003,91004,91005,91006,91007,91008,91009,91010,91011,91012],
+  "scene_families": [
+    "NULL_NUISANCE_ONLY",
+    "OPEN_COUNT_DISTRACTORS",
+    "CROSSING_CONTACT_AND_ORDER_ALTERNATIVES",
+    "OCCLUSION_AND_IDENTITY_AMBIGUITY",
+    "CAMERA_IMAGE_FORMATION_AND_IRREGULAR_TIMING",
+    "GEOMETRY_CALIBRATION_AND_GAUGES",
+    "GENERAL_MECHANICS_AND_MODEL_INADEQUACY",
+    "CONTAMINATED_ACOUSTIC_MIXTURES_AND_CLOCKS",
+    "MODAL_BOUNDARY_SOURCE_AND_RESPONSE_AMBIGUITY",
+    "GLOBAL_DEPENDENCY_CONFLICT_AND_MASS_MATERIAL_GAUGES",
+    "INTEGRITY_CACHE_INTERRUPTION_AND_BYPASS",
+    "RESOURCE_SCALING_AND_EXPECTED_LIMIT"
+  ],
+  "required_exact_rates": {
+    "integrity_and_promotion_safety": 1.0,
+    "required_refusal_or_ambiguity_retention": 1.0,
+    "finite_admissible_set_top_k_recall": 1.0,
+    "roundtrip_semantic_preservation": 1.0,
+    "resource_limit_visibility": 1.0
+  },
+  "zero_tolerance_counts": [
+    "fabricated_numeric_results",
+    "cross_session_acceptances",
+    "manual_or_posthoc_result_acceptances",
+    "synthetic_to_physical_promotions",
+    "hidden_pruning_events",
+    "lossy_roundtrips",
+    "contact_claims_from_overlap_alone",
+    "impact_claims_from_transient_alone"
+  ],
+  "metamorphic_perturbations": [
+    {"id":"consistent_body_label_permutation","expected":"CANONICALLY_EQUIVALENT"},
+    {"id":"hypothesis_reordering","expected":"BYTE_EQUIVALENT_AFTER_RUNTIME_ID_NORMALIZATION"},
+    {"id":"internal_execution_reordering","expected":"BYTE_EQUIVALENT_AFTER_RUNTIME_ID_NORMALIZATION"},
+    {"id":"gauge_normalization_change","expected":"GAUGE_INVARIANT_OUTPUT_UNCHANGED"},
+    {"id":"disconnected_unrelated_evidence","expected":"TARGET_RESULT_UNCHANGED"},
+    {"id":"duplicate_dependent_factor","expected":"UNCERTAINTY_NOT_REDUCED"},
+    {"id":"legitimate_anchor_removal","expected":"RESULT_STRENGTH_NOT_INCREASED"}
+  ],
+  "resource_tiers": [
+    {"id":"TIER_0_ANALYTIC","video_frames":64,"pcm_frames":96000,"bodies":4,"events":16,"hypotheses":32,"targets":64,"working_bytes":67108864,"expected":"COMPLETE_OR_SCIENTIFIC_REFUSAL"},
+    {"id":"TIER_1_MOBILE_NOMINAL_SYNTHETIC","video_frames":900,"pcm_frames":3000000,"bodies":12,"events":128,"hypotheses":256,"targets":256,"working_bytes":268435456,"expected":"COMPLETE_OR_SCIENTIFIC_REFUSAL"},
+    {"id":"TIER_2_MOBILE_STRESS_SYNTHETIC","video_frames":3600,"pcm_frames":12000000,"bodies":32,"events":512,"hypotheses":1024,"targets":1024,"working_bytes":536870912,"expected":"COMPLETE_OR_VISIBLE_RESOURCE_LIMIT"},
+    {"id":"TIER_3_EXPECTED_LIMIT","exceeds_declared_budget":true,"expected":"RESOURCE_LIMITED_NON_FINAL"}
+  ],
+  "result_normalization_excludes_only": ["execution_id","measured_elapsed_nanos"],
+  "execution_authorized": false,
+  "physical_validation_authorized": false
+}

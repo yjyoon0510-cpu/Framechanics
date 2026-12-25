@@ -1,0 +1,31 @@
+{
+  "source": "P34/20261218_124702/result.json (private archive); extracted without machine paths",
+  "original_sha256": "645573BBBE7F64F9B71D108A5751985500F69FB790819E5B61C11E6EA7096B76",
+  "candidate": "0.9.0-release-candidate.9",
+  "compilationResult": "PASSED",
+  "gradleExitCode": 0,
+  "focusedTests": {
+    "classNames": [
+      "org.framechanics.app.p12.P12BodyReconstructionTest",
+      "org.framechanics.app.p6.BoundedAcousticAnalyzerTest",
+      "org.framechanics.app.p6.P6RmsTimelineTest",
+      "org.framechanics.app.p6.P6ProductPresentationTest",
+      "org.framechanics.app.p6.P6AnalysisStoreTest",
+      "org.framechanics.app.p6.P6ModalObservationAnalyzerTest",
+      "org.framechanics.app.p6.P6VisualAcousticModalFusionTest",
+      "org.framechanics.app.p6.P7BoundedTwoPassPlannerTest",
+      "org.framechanics.app.p22.P22WallImpactEngineTest",
+      "org.framechanics.app.p23.P23DominantMotionAssemblerTest",
+      "org.framechanics.app.ui.ProductNavigationStateTest",
+      "org.framechanics.app.gate3.motion.MotionEvidenceBuilderTest",
+      "org.framechanics.app.gate3.visual.StridedLumaSamplerTest"
+    ],
+    "discovered": 84,
+    "passed": 84,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "endState": "SUCCEEDED",
+  "limitation": "Selected build/test receipt; not a complete-suite pass or a post-cleanup build."
+}

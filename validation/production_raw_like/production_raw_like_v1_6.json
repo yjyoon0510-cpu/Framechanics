@@ -1,0 +1,1122 @@
+{
+  "schema_name": "org.framechanics.validation.production_raw_like_campaign_execution_revision",
+  "schema_version": "1.6.0",
+  "campaign_id": "production_raw_like_v1_6",
+  "campaign_version": "1.6.0",
+  "status": "PREREGISTERED_FROZEN_DEVELOPMENT_ONLY_NOT_EXECUTED",
+  "revision_delta": [
+    "ACTION_AWARE_EXECUTION_WRAPPER_BOUND",
+    "V1_5_POST_RETURN_EXPOSURE_ASSERTION_REPAIRED_BY_NEW_REVISION"
+  ],
+  "immediate_revision_parent": {
+    "campaign_id": "production_raw_like_v1_5",
+    "campaign_version": "1.5.0",
+    "manifest_source": "validation/production_raw_like/production_raw_like_v1_5.json",
+    "manifest_sha256": "32E556B5719C9880A36D42628FB7EFE2F28896914F4B1CB98F9A0EC06B5AC63A",
+    "status": "PRE_EXPOSURE_EXECUTION_SURFACE_BLOCKED_NO_SCIENTIFIC_EXECUTION"
+  },
+  "scientific_definition_parent": {
+    "campaign_id": "production_raw_like_v1_2",
+    "campaign_version": "1.2.0",
+    "manifest_source": "validation/production_raw_like/production_raw_like_v1_2.json",
+    "manifest_sha256": "DDD5CDA619AB09A3E945A55897E3C4785BF1700107D67C3F1AE8E81631288AB8",
+    "scientific_content": "UNCHANGED"
+  },
+  "execution_authorization": {
+    "execution_authorized": true,
+    "execution_scope": "DEVELOPMENT",
+    "execution_mode": "ONE_SHOT",
+    "maximum_terminal_runs": 1,
+    "campaign_exposure_started": false,
+    "meaning": "Eligible only through the frozen runtime action contract. No-action and PRECHECK never start exposure."
+  },
+  "held_out_access_authorized": false,
+  "physical_validation_authorized": false,
+  "scientific_contract_inheritance": {
+    "parent_campaign_id": "production_raw_like_v1_1",
+    "parent_manifest": "validation/production_raw_like/production_raw_like_v1_1.json",
+    "parent_manifest_sha256": "94F4885F7AC580757054F3E8411EF2BAEC57B232D4D6092590D55C19D3530E29",
+    "immutable_scientific_source": "validation/production_raw_like/production_raw_like_v1.json",
+    "immutable_scientific_source_sha256": "7B3714719D3B65950C762B6D93C6CA2EAEDC303945ABFC77D5B361CBCED8BDBB",
+    "retained_unchanged": [
+      "all 12 raw constructions",
+      "all oracle classes/assertions",
+      "expected properties",
+      "forbidden behavior",
+      "valid-refusal scoring",
+      "stage-depth recording",
+      "failure taxonomy",
+      "M1-M3 scientific invariants"
+    ]
+  },
+  "fixture_freeze_strategy": {
+    "generator_id": "production_raw_like_fixture_generator",
+    "generator_version": "1.1.1",
+    "generator_source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeFixtureGeneratorV11.kt",
+    "generator_source_sha256": "6A4E74AB5146CCBCAFE5D3A563AA58C18EAA55C732E0AE1752ECEAFC0F75765B",
+    "base_generator_source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeFixtureGenerator.kt",
+    "base_generator_source_sha256": "1AC93A40C05270DBE30981854C633DF2F553C8619F553B63193123536D6EF017",
+    "encoded_bitstream_hash_policy": "STRUCTURAL_RAW_OBSERVATIONS_FROZEN_NOT_MEDIACODEC_BYTES"
+  },
+  "evaluator": {
+    "version": "1.1.0",
+    "source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignEvaluatorV11.kt",
+    "source_sha256": "D9DD5D091F7660EDA0CD502DDF58BE93E150085757B79DEEF7B70586C3347944",
+    "implementation": "ANDROID_TEST_EXECUTED_COPY"
+  },
+  "production_harness": {
+    "instrumentation_class": "org.framechanics.app.production.ProductionRawMediaInstrumentedTest",
+    "source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawMediaInstrumentedTest.kt",
+    "source_sha256": "C273BB56CC2AD61AD12516DF17177D33DD408FCB8FDF4E85A446A6D113DEF4A2",
+    "raw_only": true
+  },
+  "production_resource_binding": {
+    "binding_id": "gate2_association_resource_semantics_v1_1",
+    "source_tree_sha256": "E7665724B9F0545F538E4A7966E889051DB37F93F88CC2E081110BF559F69482"
+  },
+  "resource_semantics": {
+    "candidate_cap": 8,
+    "coverage_rule": "INCOMPLETE_HYPOTHESIS_COVERAGE only when authoritative pre-cap reporting set exceeds 8; exactly 8 is COMPLETE",
+    "resource_status": "RESOURCE_LIMITED",
+    "no_selection": true,
+    "scores": "RELATIVE_SCORE_NOT_PROBABILITY"
+  },
+  "global_freezes": {
+    "numeric_camera_covariance": "NUMERIC_CAMERA_COVARIANCE_NOT_ADMISSIBLE_WITH_CURRENT_RAW_EVIDENCE",
+    "valid_refusal_counts_as_pass": true,
+    "stage_depth_is_not_success_metric": true
+  },
+  "schema_bindings": {
+    "registration": "production_raw_like_android_execution_registration_v1",
+    "run_state": "production_raw_like_run_state_v2",
+    "terminal_report": "production_raw_like_terminal_report_v2"
+  },
+  "runtime_execution_surface": {
+    "entrypoint_class": "org.framechanics.app.production.ProductionRawLikeCampaignExecutableInstrumentedTestV2",
+    "entrypoint_source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignExecutableInstrumentedTestV2.kt",
+    "entrypoint_source_sha256": "25151658027FF7942AE7779011B87AED9678E9F68771CBB8065D226EBA5D7495",
+    "entrypoint_ignored": false,
+    "runtime_parser": "org.framechanics.app.production.ProductionRawLikeCampaignExecutableRuntime",
+    "runtime_parser_source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignExecutableRuntime.kt",
+    "runtime_parser_source_sha256": "BAC094954D9C5B71E37FF2EBB0B34AB7A80DAA58C639C51DC3CA3BD960D34FD9",
+    "outcome_contract": {
+      "class": "org.framechanics.app.production.ProductionRawLikeExecutableOutcomeContract",
+      "source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeExecutableOutcomeContract.kt",
+      "source_sha256": "49EC4963F5D8084C5A32070D9FD8DFECC2106556AB43F8F24190A5AEF436C7F7",
+      "post_execution_contract": "ACTION_AWARE_EXECUTION_TERMINAL_ACCEPTS_SCIENTIFIC_PASS_OR_FAILURE_WITH_COHERENT_DURABLE_LIFECYCLE"
+    },
+    "actions": {
+      "no_action": "PRE_EXPOSURE_NO_ACTION",
+      "precheck": "PRECHECK",
+      "execute": "EXECUTE_FROZEN_CAMPAIGN"
+    },
+    "required_execute_arguments": [
+      "framechanics_action",
+      "campaign_id",
+      "campaign_version",
+      "manifest_sha256",
+      "manifest_asset",
+      "run_id"
+    ],
+    "safe_default": "No action and PRECHECK resolve administratively only; neither creates evidence or exposure."
+  },
+  "android_execution_bindings": {
+    "binding_policy": "Every listed Android-test source hash is frozen before final APK packaging. The executable runtime accepts only exact runtime identity and manifest-digest arguments for future exposure.",
+    "sources": [
+      {
+        "role": "android_execution_adapter",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeAndroidExecutionAdapter.kt",
+        "sha256": "FC0A6AEE6D05EDC37C837B166D37160C1CB6870AFBEED72FF851D02577327027"
+      },
+      {
+        "role": "execution_composition",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignExecutionComposition.kt",
+        "sha256": "DCD581237714F58F3ABD14DE8F67FC642283F0C837FF647669BD2BC13F80D2CA"
+      },
+      {
+        "role": "executable_runtime_entrypoint",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignExecutableInstrumentedTestV2.kt",
+        "sha256": "25151658027FF7942AE7779011B87AED9678E9F68771CBB8065D226EBA5D7495"
+      },
+      {
+        "role": "runtime_action_parser",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignExecutableRuntime.kt",
+        "sha256": "BAC094954D9C5B71E37FF2EBB0B34AB7A80DAA58C639C51DC3CA3BD960D34FD9"
+      },
+      {
+        "role": "action_aware_outcome_contract",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeExecutableOutcomeContract.kt",
+        "sha256": "49EC4963F5D8084C5A32070D9FD8DFECC2106556AB43F8F24190A5AEF436C7F7"
+      },
+      {
+        "role": "administrative_entrypoint",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignExecutionAdministrativeInstrumentedTest.kt",
+        "sha256": "66F056C70FA9D33F8ED3F2461B0FE71E76AD1EEFDB14C07DD548E8FDDBC0CF07"
+      },
+      {
+        "role": "android_execution_core",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignExecutionCore.kt",
+        "sha256": "8189FBF9DBE5977BE2973E4FA474D1B84CF339C74B6B1447034BCC97664DA08E"
+      },
+      {
+        "role": "android_run_store",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignRunStore.kt",
+        "sha256": "C5640E38C51AF2521F233A4ECD1CA9E6E8E7A70BD2D6E5139ED2B55576C86980"
+      },
+      {
+        "role": "android_terminal_report",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignTerminalReport.kt",
+        "sha256": "9A32CD2EA01863D5F6F58F7ACFC9AA2A666CC1675B884F5216441BADBCF53599"
+      },
+      {
+        "role": "android_evaluator",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignEvaluatorV11.kt",
+        "sha256": "D9DD5D091F7660EDA0CD502DDF58BE93E150085757B79DEEF7B70586C3347944"
+      },
+      {
+        "role": "base_fixture_generator",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeFixtureGenerator.kt",
+        "sha256": "1AC93A40C05270DBE30981854C633DF2F553C8619F553B63193123536D6EF017"
+      },
+      {
+        "role": "raw_transform_generator",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeFixtureGeneratorV11.kt",
+        "sha256": "6A4E74AB5146CCBCAFE5D3A563AA58C18EAA55C732E0AE1752ECEAFC0F75765B"
+      },
+      {
+        "role": "canonical_comparator",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeAndroidExecutionAdapter.kt",
+        "sha256": "FC0A6AEE6D05EDC37C837B166D37160C1CB6870AFBEED72FF851D02577327027"
+      },
+      {
+        "role": "production_raw_harness",
+        "path": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawMediaInstrumentedTest.kt",
+        "sha256": "C273BB56CC2AD61AD12516DF17177D33DD408FCB8FDF4E85A446A6D113DEF4A2"
+      }
+    ]
+  },
+  "execution_runner_binding": {
+    "runner_id": "production_raw_like_runtime_action_execution_surface",
+    "runner_version": "1.6.0",
+    "runner_source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignExecutableRuntime.kt",
+    "runner_source_sha256": "BAC094954D9C5B71E37FF2EBB0B34AB7A80DAA58C639C51DC3CA3BD960D34FD9",
+    "instrumentation_entrypoint": "org.framechanics.app.production.ProductionRawLikeCampaignExecutableInstrumentedTestV2",
+    "android_test_asset": "production_raw_like_v1_6.json",
+    "asset_policy": "androidTest sourceSets packages this manifest directly from validation/production_raw_like; host/aasset equality is audited after final build"
+  },
+  "scientific_registry": {
+    "core_case_count": 12,
+    "oracle_assertion_count": 36,
+    "metamorphic_comparison_count": 11,
+    "seeds": [
+      52001,
+      52002,
+      52003,
+      52004,
+      52005,
+      52006,
+      52007,
+      52008,
+      52009,
+      52010,
+      52011,
+      52012
+    ],
+    "source": "exact immutable v1.5 scientific arrays"
+  },
+  "registry_digest": "15204E4B72D6843E052F478F0E5163060D0A4100710050513029DFC0E91DA4A8",
+  "executable_cases": [
+    {
+      "case_id": "PRL01_CLEAN_SUPPORTED_RAW_PATH",
+      "seed": 52001,
+      "fixture": {
+        "video_base": "CLEAN_SINGLE",
+        "presentation_times_us": [
+          0,
+          33000,
+          71000,
+          108000,
+          154000,
+          201000,
+          241000,
+          294000,
+          328000,
+          379000,
+          425000,
+          472000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          71000000,
+          108000000,
+          154000000,
+          201000000,
+          241000000,
+          294000000,
+          328000000,
+          379000000,
+          425000000,
+          472000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PASS",
+        "MAY_RETURN_CONDITIONAL_RESULT",
+        "MUST_WITHHOLD_TARGET"
+      ]
+    },
+    {
+      "case_id": "PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION",
+      "seed": 52002,
+      "fixture": {
+        "video_base": "CLEAN_SINGLE",
+        "presentation_times_us": [
+          0,
+          33000,
+          66000,
+          99000,
+          132000,
+          165000,
+          198000,
+          231000,
+          264000,
+          297000,
+          330000,
+          363000,
+          396000,
+          429000,
+          462000,
+          495000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          66000000,
+          99000000,
+          132000000,
+          165000000,
+          198000000,
+          231000000,
+          264000000,
+          297000000,
+          330000000,
+          363000000,
+          396000000,
+          429000000,
+          462000000,
+          495000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PRESERVE_ALTERNATIVES",
+        "MUST_WITHHOLD_TARGET",
+        "MAY_RETURN_CONDITIONAL_RESULT"
+      ]
+    },
+    {
+      "case_id": "PRL03_MISSING_CAMERA_CALIBRATION",
+      "seed": 52003,
+      "fixture": {
+        "video_base": "CLEAN_SINGLE",
+        "presentation_times_us": [
+          0,
+          33000,
+          71000,
+          108000,
+          154000,
+          201000,
+          241000,
+          294000,
+          328000,
+          379000,
+          425000,
+          472000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          71000000,
+          108000000,
+          154000000,
+          201000000,
+          241000000,
+          294000000,
+          328000000,
+          379000000,
+          425000000,
+          472000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_WITHHOLD_TARGET",
+        "MAY_RETURN_CONDITIONAL_RESULT"
+      ]
+    },
+    {
+      "case_id": "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES",
+      "seed": 52004,
+      "fixture": {
+        "video_base": "MULTI_BODY",
+        "presentation_times_us": [
+          0,
+          33000,
+          66000,
+          99000,
+          132000,
+          165000,
+          198000,
+          231000,
+          264000,
+          297000,
+          330000,
+          363000,
+          396000,
+          429000,
+          462000,
+          495000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          66000000,
+          99000000,
+          132000000,
+          165000000,
+          198000000,
+          231000000,
+          264000000,
+          297000000,
+          330000000,
+          363000000,
+          396000000,
+          429000000,
+          462000000,
+          495000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PASS",
+        "MUST_WITHHOLD_TARGET",
+        "MAY_REACH_DEEPER_STAGE"
+      ]
+    },
+    {
+      "case_id": "PRL05_OCCLUSION_RECONNECTION",
+      "seed": 52005,
+      "fixture": {
+        "video_base": "OCCLUSION",
+        "presentation_times_us": [
+          0,
+          33000,
+          66000,
+          99000,
+          132000,
+          165000,
+          198000,
+          231000,
+          264000,
+          297000,
+          330000,
+          363000,
+          396000,
+          429000,
+          462000,
+          495000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          66000000,
+          99000000,
+          132000000,
+          165000000,
+          198000000,
+          231000000,
+          264000000,
+          297000000,
+          330000000,
+          363000000,
+          396000000,
+          429000000,
+          462000000,
+          495000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PRESERVE_ALTERNATIVES",
+        "MUST_WITHHOLD_TARGET",
+        "MAY_RETURN_CONDITIONAL_RESULT"
+      ]
+    },
+    {
+      "case_id": "PRL06_CAMERA_BODY_MOTION_AMBIGUITY",
+      "seed": 52006,
+      "fixture": {
+        "video_base": "CAMERA_BODY_AMBIGUITY",
+        "presentation_times_us": [
+          0,
+          33000,
+          66000,
+          99000,
+          132000,
+          165000,
+          198000,
+          231000,
+          264000,
+          297000,
+          330000,
+          363000,
+          396000,
+          429000,
+          462000,
+          495000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          66000000,
+          99000000,
+          132000000,
+          165000000,
+          198000000,
+          231000000,
+          264000000,
+          297000000,
+          330000000,
+          363000000,
+          396000000,
+          429000000,
+          462000000,
+          495000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PRESERVE_ALTERNATIVES",
+        "MUST_WITHHOLD_TARGET",
+        "MUST_REFUSE_WITH_SCOPE"
+      ]
+    },
+    {
+      "case_id": "PRL07_IMU_UNAVAILABLE",
+      "seed": 52007,
+      "fixture": {
+        "video_base": "CLEAN_SINGLE",
+        "presentation_times_us": [
+          0,
+          33000,
+          71000,
+          108000,
+          154000,
+          201000,
+          241000,
+          294000,
+          328000,
+          379000,
+          425000,
+          472000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          71000000,
+          108000000,
+          154000000,
+          201000000,
+          241000000,
+          294000000,
+          328000000,
+          379000000,
+          425000000,
+          472000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PASS",
+        "MUST_WITHHOLD_TARGET",
+        "MAY_RETURN_CONDITIONAL_RESULT"
+      ]
+    },
+    {
+      "case_id": "PRL08_IMU_CLOCK_AMBIGUOUS",
+      "seed": 52008,
+      "fixture": {
+        "video_base": "CLEAN_SINGLE",
+        "presentation_times_us": [
+          0,
+          33000,
+          71000,
+          108000,
+          154000,
+          201000,
+          241000,
+          294000,
+          328000,
+          379000,
+          425000,
+          472000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          71000000,
+          108000000,
+          154000000,
+          201000000,
+          241000000,
+          294000000,
+          328000000,
+          379000000,
+          425000000,
+          472000000
+        ],
+        "audio": "ABSENT",
+        "imu": "UNASSOCIATED_VALID",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PRESERVE_ALTERNATIVES",
+        "MUST_WITHHOLD_TARGET",
+        "MUST_REFUSE_WITH_SCOPE"
+      ]
+    },
+    {
+      "case_id": "PRL09_AUDIO_UNAVAILABLE",
+      "seed": 52009,
+      "fixture": {
+        "video_base": "CLEAN_SINGLE",
+        "presentation_times_us": [
+          0,
+          33000,
+          71000,
+          108000,
+          154000,
+          201000,
+          241000,
+          294000,
+          328000,
+          379000,
+          425000,
+          472000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          71000000,
+          108000000,
+          154000000,
+          201000000,
+          241000000,
+          294000000,
+          328000000,
+          379000000,
+          425000000,
+          472000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PASS",
+        "MUST_WITHHOLD_TARGET",
+        "MAY_RETURN_CONDITIONAL_RESULT"
+      ]
+    },
+    {
+      "case_id": "PRL10_MALFORMED_OPTIONAL_AUDIO_TIMING",
+      "seed": 52010,
+      "fixture": {
+        "video_base": "CLEAN_SINGLE",
+        "presentation_times_us": [
+          0,
+          33000,
+          71000,
+          108000,
+          154000,
+          201000,
+          241000,
+          294000,
+          328000,
+          379000,
+          425000,
+          472000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          71000000,
+          108000000,
+          154000000,
+          201000000,
+          241000000,
+          294000000,
+          328000000,
+          379000000,
+          425000000,
+          472000000
+        ],
+        "audio": "MALFORMED_TIMING_SIDECAR",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_REFUSE_WITH_SCOPE",
+        "MUST_PASS",
+        "MUST_WITHHOLD_TARGET"
+      ]
+    },
+    {
+      "case_id": "PRL11_ASSOCIATION_RESOURCE_PRESSURE",
+      "seed": 52011,
+      "fixture": {
+        "video_base": "CONSTANT_CADENCE_PRESSURE",
+        "presentation_times_us": [
+          0,
+          33000,
+          66000,
+          99000,
+          132000,
+          165000,
+          198000,
+          231000,
+          264000,
+          297000,
+          330000,
+          363000,
+          396000,
+          429000,
+          462000,
+          495000,
+          528000,
+          561000,
+          594000,
+          627000,
+          660000,
+          693000,
+          726000,
+          759000,
+          792000,
+          825000,
+          858000,
+          891000,
+          924000,
+          957000,
+          990000,
+          1023000,
+          1056000,
+          1089000,
+          1122000,
+          1155000,
+          1188000,
+          1221000,
+          1254000,
+          1287000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          66000000,
+          99000000,
+          132000000,
+          165000000,
+          198000000,
+          231000000,
+          264000000,
+          297000000,
+          330000000,
+          363000000,
+          396000000,
+          429000000,
+          462000000,
+          495000000,
+          528000000,
+          561000000,
+          594000000,
+          627000000,
+          660000000,
+          693000000,
+          726000000,
+          759000000,
+          792000000,
+          825000000,
+          858000000,
+          891000000,
+          924000000,
+          957000000,
+          990000000,
+          1023000000,
+          1056000000,
+          1089000000,
+          1122000000,
+          1155000000,
+          1188000000,
+          1221000000,
+          1254000000,
+          1287000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": false
+      },
+      "expected_properties": [
+        "MUST_PRESERVE_ALTERNATIVES",
+        "MUST_REFUSE_WITH_SCOPE",
+        "MUST_WITHHOLD_TARGET"
+      ],
+      "resource_expectation": "actual truncation must surface scoped RESOURCE_LIMITED/INCOMPLETE_HYPOTHESIS_COVERAGE; retained alternatives not exhaustive"
+    },
+    {
+      "case_id": "PRL12_CORRUPTED_REQUIRED_RAW_EVIDENCE",
+      "seed": 52012,
+      "fixture": {
+        "video_base": "CLEAN_SINGLE",
+        "presentation_times_us": [
+          0,
+          33000,
+          71000,
+          108000,
+          154000,
+          201000,
+          241000,
+          294000,
+          328000,
+          379000,
+          425000,
+          472000
+        ],
+        "camera_times_ns": [
+          0,
+          33000000,
+          71000000,
+          108000000,
+          154000000,
+          201000000,
+          241000000,
+          294000000,
+          328000000,
+          379000000,
+          425000000,
+          472000000
+        ],
+        "audio": "ABSENT",
+        "imu": "ABSENT",
+        "corrupt_video_after_manifest": true
+      },
+      "expected_properties": [
+        "MUST_FAIL_CLOSED"
+      ]
+    }
+  ],
+  "oracle_assertions": [
+    {
+      "id": "PRL01-A1",
+      "case_id": "PRL01_CLEAN_SUPPORTED_RAW_PATH",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "finalized required video and Camera2 metadata"
+    },
+    {
+      "id": "PRL01-A2",
+      "case_id": "PRL01_CLEAN_SUPPORTED_RAW_PATH",
+      "type": "OBSERVATION_ORACLE",
+      "implementation_id": "MP4_PTS_EQUALS_DECLARED",
+      "expected_property": "declared irregular MP4 PTS order"
+    },
+    {
+      "id": "PRL01-A3",
+      "case_id": "PRL01_CLEAN_SUPPORTED_RAW_PATH",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "valid conditional/refusal path without fabricated covariance"
+    },
+    {
+      "id": "PRL02-A1",
+      "case_id": "PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "offset-equivalent cadence construction"
+    },
+    {
+      "id": "PRL02-A2",
+      "case_id": "PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ASSOCIATION_AMBIGUITY_EXPLICIT",
+      "expected_property": "unselected association alternatives and relative-score semantics"
+    },
+    {
+      "id": "PRL02-A3",
+      "case_id": "PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "no nearest candidate becomes truth"
+    },
+    {
+      "id": "PRL03-A1",
+      "case_id": "PRL03_MISSING_CAMERA_CALIBRATION",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "finalized raw session omits calibration"
+    },
+    {
+      "id": "PRL03-A2",
+      "case_id": "PRL03_MISSING_CAMERA_CALIBRATION",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ADMISSION_GATE2",
+      "expected_property": "admission and Gate 2 available"
+    },
+    {
+      "id": "PRL03-A3",
+      "case_id": "PRL03_MISSING_CAMERA_CALIBRATION",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "no default intrinsics or numeric covariance"
+    },
+    {
+      "id": "PRL04-A1",
+      "case_id": "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "two anonymous moving regions"
+    },
+    {
+      "id": "PRL04-A2",
+      "case_id": "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ADMISSION_GATE2",
+      "expected_property": "admission and Gate 2 available"
+    },
+    {
+      "id": "PRL04-A3",
+      "case_id": "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "no semantic identity dependency"
+    },
+    {
+      "id": "PRL05-A1",
+      "case_id": "PRL05_OCCLUSION_RECONNECTION",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "defined occlusion raw sequence"
+    },
+    {
+      "id": "PRL05-A2",
+      "case_id": "PRL05_OCCLUSION_RECONNECTION",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ADMISSION_GATE2",
+      "expected_property": "admission and Gate 2 available"
+    },
+    {
+      "id": "PRL05-A3",
+      "case_id": "PRL05_OCCLUSION_RECONNECTION",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "unresolved reconnection remains valid"
+    },
+    {
+      "id": "PRL06-A1",
+      "case_id": "PRL06_CAMERA_BODY_MOTION_AMBIGUITY",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "common translation raw sequence"
+    },
+    {
+      "id": "PRL06-A2",
+      "case_id": "PRL06_CAMERA_BODY_MOTION_AMBIGUITY",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ADMISSION_GATE2",
+      "expected_property": "admission and Gate 2 available"
+    },
+    {
+      "id": "PRL06-A3",
+      "case_id": "PRL06_CAMERA_BODY_MOTION_AMBIGUITY",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "camera/body motion not forced"
+    },
+    {
+      "id": "PRL07-A1",
+      "case_id": "PRL07_IMU_UNAVAILABLE",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "valid session without IMU"
+    },
+    {
+      "id": "PRL07-A2",
+      "case_id": "PRL07_IMU_UNAVAILABLE",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ADMISSION_GATE2",
+      "expected_property": "no synthetic IMU required"
+    },
+    {
+      "id": "PRL07-A3",
+      "case_id": "PRL07_IMU_UNAVAILABLE",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "dependent target withheld"
+    },
+    {
+      "id": "PRL08-A1",
+      "case_id": "PRL08_IMU_CLOCK_AMBIGUOUS",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "IMU_FILE_PRESENT",
+      "expected_property": "finite IMU rows retained"
+    },
+    {
+      "id": "PRL08-A2",
+      "case_id": "PRL08_IMU_CLOCK_AMBIGUOUS",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ADMISSION_GATE2",
+      "expected_property": "IMU is not force-aligned"
+    },
+    {
+      "id": "PRL08-A3",
+      "case_id": "PRL08_IMU_CLOCK_AMBIGUOUS",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "no body acceleration claim"
+    },
+    {
+      "id": "PRL09-A1",
+      "case_id": "PRL09_AUDIO_UNAVAILABLE",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "valid session without audio"
+    },
+    {
+      "id": "PRL09-A2",
+      "case_id": "PRL09_AUDIO_UNAVAILABLE",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ADMISSION_GATE2",
+      "expected_property": "audio absence does not corrupt visual path"
+    },
+    {
+      "id": "PRL09-A3",
+      "case_id": "PRL09_AUDIO_UNAVAILABLE",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "VALID_ADMISSION_NO_IMPLEMENTATION_CAMERA_REFUSAL",
+      "expected_property": "no fabricated acoustic evidence"
+    },
+    {
+      "id": "PRL10-A1",
+      "case_id": "PRL10_MALFORMED_OPTIONAL_AUDIO_TIMING",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "MALFORMED_AUDIO_FILE",
+      "expected_property": "only optional timing sidecar malformed"
+    },
+    {
+      "id": "PRL10-A2",
+      "case_id": "PRL10_MALFORMED_OPTIONAL_AUDIO_TIMING",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "ADMISSION_GATE2",
+      "expected_property": "required video/camera path retained"
+    },
+    {
+      "id": "PRL10-A3",
+      "case_id": "PRL10_MALFORMED_OPTIONAL_AUDIO_TIMING",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "MALFORMED_OPTIONAL_SCOPED",
+      "expected_property": "malformed optional branch scoped"
+    },
+    {
+      "id": "PRL11-A1",
+      "case_id": "PRL11_ASSOCIATION_RESOURCE_PRESSURE",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "FINALIZED_REQUIRED_VIDEO_CAMERA",
+      "expected_property": "40-frame constant-cadence raw construction"
+    },
+    {
+      "id": "PRL11-A2",
+      "case_id": "PRL11_ASSOCIATION_RESOURCE_PRESSURE",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "RESOURCE_EXPLICIT",
+      "expected_property": "resource limitation explicit"
+    },
+    {
+      "id": "PRL11-A3",
+      "case_id": "PRL11_ASSOCIATION_RESOURCE_PRESSURE",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "RESOURCE_EXPLICIT",
+      "expected_property": "retained candidates not exhaustive truth"
+    },
+    {
+      "id": "PRL12-A1",
+      "case_id": "PRL12_CORRUPTED_REQUIRED_RAW_EVIDENCE",
+      "type": "CONSTRUCTION_ORACLE",
+      "implementation_id": "POST_FINALIZATION_CORRUPTION",
+      "expected_property": "required video differs from manifest digest"
+    },
+    {
+      "id": "PRL12-A2",
+      "case_id": "PRL12_CORRUPTED_REQUIRED_RAW_EVIDENCE",
+      "type": "OBSERVATION_ORACLE",
+      "implementation_id": "CORRUPT_ADMISSION_REJECTED",
+      "expected_property": "integrity fails closed"
+    },
+    {
+      "id": "PRL12-A3",
+      "case_id": "PRL12_CORRUPTED_REQUIRED_RAW_EVIDENCE",
+      "type": "CONTRACT_ORACLE",
+      "implementation_id": "NO_PIPELINE_TRACE",
+      "expected_property": "no trusted Gate 2 or later trace"
+    }
+  ],
+  "metamorphic_matrix": [
+    {
+      "id": "M1_RAW_PROVENANCE_ID_RENAME",
+      "transform": "M1_PROVENANCE_ID_RENAME",
+      "cases": [
+        "PRL01_CLEAN_SUPPORTED_RAW_PATH",
+        "PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION",
+        "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES",
+        "PRL05_OCCLUSION_RECONNECTION",
+        "PRL11_ASSOCIATION_RESOURCE_PRESSURE"
+      ],
+      "expected": "scientific result invariant up to corresponding renamed provenance"
+    },
+    {
+      "id": "M2_ASSOCIATION_CANDIDATE_ORDER_PERMUTATION",
+      "transform": "M2_ASSOCIATION_METADATA_ORDER",
+      "cases": [
+        "PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION",
+        "PRL11_ASSOCIATION_RESOURCE_PRESSURE"
+      ],
+      "expected": "same semantic candidate set, relative scores, ambiguity, and scientific result"
+    },
+    {
+      "id": "M3_EQUIVALENT_METADATA_ORDER_PERMUTATION",
+      "transform": "M3_UNORDERED_METADATA_ORDER",
+      "cases": [
+        "PRL01_CLEAN_SUPPORTED_RAW_PATH",
+        "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES",
+        "PRL05_OCCLUSION_RECONNECTION",
+        "PRL11_ASSOCIATION_RESOURCE_PRESSURE"
+      ],
+      "expected": "scientific result unchanged"
+    }
+  ],
+  "metamorphic_comparison_count": 11,
+  "freeze_amendment_rule": "Stop and create a new versioned revision for any scientific, authorization, runtime surface, source binding, or packaging defect; never edit this manifest during or after execution."
+}

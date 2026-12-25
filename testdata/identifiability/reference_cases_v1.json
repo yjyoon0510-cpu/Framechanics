@@ -1,0 +1,64 @@
+{
+  "schema_name": "org.framechanics.identifiability.reference_cases",
+  "schema_version": "1.0.0",
+  "method_scope": "local linearized continuous sensitivity models",
+  "cases": [
+    {
+      "case_id": "ID-R01",
+      "parameter_ids": ["x", "y"],
+      "parameter_scales": [1.0, 1.0],
+      "observation_sigmas": [1.0, 1.0],
+      "sensitivity": [[1.0, 0.0], [0.0, 1.0]],
+      "targets": [
+        {"target_id": "x", "coefficients": [1.0, 0.0], "target_scale": 1.0, "maximum_normalized_sigma": 1.1, "expected_status": "IDENTIFIABLE"}
+      ],
+      "expected_rank": 2,
+      "expected_nullity": 0
+    },
+    {
+      "case_id": "ID-R02",
+      "parameter_ids": ["log_mass_a", "log_mass_b"],
+      "parameter_scales": [1.0, 1.0],
+      "observation_sigmas": [1.0],
+      "sensitivity": [[1.0, -1.0]],
+      "gauges": [{"gauge_id": "common_mass_scale", "components": [1.0, 1.0]}],
+      "targets": [
+        {"target_id": "absolute_log_mass_a", "coefficients": [1.0, 0.0], "target_scale": 1.0, "maximum_normalized_sigma": 2.0, "expected_status": "NOT_IDENTIFIABLE"},
+        {"target_id": "log_mass_ratio", "coefficients": [1.0, -1.0], "target_scale": 1.0, "maximum_normalized_sigma": 2.0, "expected_status": "IDENTIFIABLE"}
+      ],
+      "expected_rank": 1,
+      "expected_nullity": 1
+    },
+    {
+      "case_id": "ID-R03",
+      "parameter_ids": ["a", "b", "c", "d"],
+      "parameter_scales": [1.0, 1.0, 1.0, 1.0],
+      "observation_sigmas": [1.0, 1.0],
+      "sensitivity": [[1.0, -1.0, 0.0, 0.0], [0.0, 0.0, 1.0, -1.0]],
+      "gauges": [
+        {"gauge_id": "component_one_scale", "components": [1.0, 1.0, 0.0, 0.0]},
+        {"gauge_id": "component_two_scale", "components": [0.0, 0.0, 1.0, 1.0]}
+      ],
+      "targets": [
+        {"target_id": "within_component_ratio", "coefficients": [1.0, -1.0, 0.0, 0.0], "target_scale": 1.0, "maximum_normalized_sigma": 2.0, "expected_status": "IDENTIFIABLE"},
+        {"target_id": "cross_component_absolute", "coefficients": [1.0, 0.0, -1.0, 0.0], "target_scale": 1.0, "maximum_normalized_sigma": 2.0, "expected_status": "NOT_IDENTIFIABLE"}
+      ],
+      "expected_rank": 2,
+      "expected_nullity": 2
+    },
+    {
+      "case_id": "ID-R04",
+      "parameter_ids": ["stiffness", "mass"],
+      "parameter_scales": [1.0, 1.0],
+      "observation_sigmas": [1.0],
+      "sensitivity": [[1.0, -1.0]],
+      "gauges": [{"gauge_id": "stiffness_mass_common_scale", "components": [1.0, 1.0]}],
+      "targets": [
+        {"target_id": "stiffness_to_mass_log_ratio", "coefficients": [1.0, -1.0], "target_scale": 1.0, "expected_status": "WEAKLY_IDENTIFIABLE"},
+        {"target_id": "mass_alone", "coefficients": [0.0, 1.0], "target_scale": 1.0, "expected_status": "NOT_IDENTIFIABLE"}
+      ],
+      "expected_rank": 1,
+      "expected_nullity": 1
+    }
+  ]
+}

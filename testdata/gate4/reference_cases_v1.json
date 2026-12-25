@@ -1,0 +1,12 @@
+{
+  "schema_name": "org.framechanics.gate4.reference_cases",
+  "schema_version": "1.0.0",
+  "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+  "cases": [
+    {"case_id": "G4-R01", "kind": "smooth_near_pass", "expected_causes": ["NO_PHYSICAL_CONTACT_SUPPORTED"], "physical_contact_established": false},
+    {"case_id": "G4-R02", "kind": "occlusion", "expected_causes": ["OCCLUSION_OR_TRACKING_ARTIFACT", "NO_PHYSICAL_CONTACT_SUPPORTED"], "physical_contact_established": false},
+    {"case_id": "G4-R03", "kind": "single_discontinuity", "expected_causes": ["BODY_ENVIRONMENT_CONTACT_CANDIDATE", "EXTERNAL_OR_COMMON_CAUSE"], "physical_contact_established": false, "reference_time_us": 100000, "top2_participants": ["a", "environment_unresolved"]},
+    {"case_id": "G4-R04", "kind": "joint_change", "expected_causes": ["JOINT_MULTIBODY_CONTACT_CANDIDATE", "EXTERNAL_OR_COMMON_CAUSE", "UNRESOLVED"], "physical_contact_established": false, "reference_time_us": 100000, "top2_participants": ["a", "b", "c"]},
+    {"case_id": "G4-R05", "kind": "two_body_discontinuity", "expected_causes": ["BODY_BODY_CONTACT_CANDIDATE", "EXTERNAL_OR_COMMON_CAUSE", "OCCLUSION_OR_TRACKING_ARTIFACT"], "physical_contact_established": false, "reference_time_us": 100000, "top2_participants": ["a", "b"]}
+  ]
+}

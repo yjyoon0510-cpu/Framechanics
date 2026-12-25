@@ -1,0 +1,48 @@
+package org.framechanics.app.production
+
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.StandardCopyOption.ATOMIC_MOVE
+import java.nio.file.StandardCopyOption.REPLACE_EXISTING
+import java.nio.file.StandardOpenOption.WRITE
+import java.security.MessageDigest
+import org.json.JSONObject
+
+/** Test-only terminal administration report; it consumes no scientific or PRL-specific data. */
+internal class ProductionRawLikeCampaignTerminalReport(private val store: ProductionRawLikeCampaignRunStore, private val root: Path) {
+    companion object { const val SCHEMA_VERSION = "production_raw_like_terminal_report_v2"; const val FILE_NAME = "terminal_campaign_report.json" }
+    class Failure(val code: String) : IllegalStateException(code)
+    data class AdministrativeAudit(val executionScope: String, val oneShotMode: String, val bindingAudit: Boolean, val harnessVerified: Boolean, val covariancePreserved: Boolean, val heldOutUntouched: Boolean)
+    data class Decision(val eligible: Boolean, val reasons: List<String>)
+    data class Report(val bytes: ByteArray, val sha256: String, val decision: Decision)
+
+    fun finalize(runId: String, expected: ProductionRawLikeCampaignExecutionCore.ExpectedCounts, audit: AdministrativeAudit): Report {
+        val state = store.reload(runId); validate(state)
+        if (state.terminalReportSha256 != null) return reload(runId, expected, audit)
+        val report = aggregate(state, expected, audit); val path = root.resolve(runId).resolve(FILE_NAME)
+        if (Files.exists(path)) throw Failure("EXISTING_REPORT_UNBOUND")
+        atomicWrite(path, report.bytes); val read = readAndValidate(path, state); if (!read.contentEquals(report.bytes)) throw Failure("REPORT_READBACK_MISMATCH")
+        store.recordTerminalReport(state, FILE_NAME, report.sha256); return report
+    }
+    fun reload(runId: String, expected: ProductionRawLikeCampaignExecutionCore.ExpectedCounts, audit: AdministrativeAudit): Report {
+        val state = store.reload(runId); validate(state); val digest = state.terminalReportSha256 ?: throw Failure("REPORT_NOT_FINALIZED"); val path = root.resolve(runId).resolve(state.terminalReportPath ?: throw Failure("REPORT_PATH_MISSING")); val bytes = try { Files.readAllBytes(path) } catch (_: Exception) { throw Failure("REPORT_MISSING") }; if (sha256(bytes) != digest) throw Failure("REPORT_DIGEST_MISMATCH"); readAndValidate(path, state); val rebuilt = aggregate(state, expected, audit); if (!bytes.contentEquals(rebuilt.bytes)) throw Failure("REPORT_CONTENT_MISMATCH"); return Report(bytes, digest, rebuilt.decision)
+    }
+    fun aggregate(state: ProductionRawLikeCampaignRunStore.RunState, expected: ProductionRawLikeCampaignExecutionCore.ExpectedCounts, audit: AdministrativeAudit): Report {
+        validate(state); val decision = decision(state, expected, audit); val categories = listOf("PASS_RESULT", "PASS_VALID_REFUSAL", "PASS_FAIL_CLOSED", "FIXTURE_DEFECT", "TEST_ORACLE_DEFECT", "PRODUCTION_INTEGRATION_DEFECT", "SCIENTIFIC_CONTRACT_VIOLATION", "RESOURCE_SEMANTICS_DEFECT", "INFRASTRUCTURE_FAILURE")
+        val counts = categories.associateWith { key -> state.core.count { it.classification.name == key } + state.core.count { it.failureCategory == key } + state.oracles.count { it.classification == key } + state.metamorphic.count { it.classification == key } }
+        val first = state.core.sortedBy { it.ordinal }.firstOrNull { !it.passed }?.id ?: state.oracles.sortedBy { it.ordinal }.firstOrNull { !it.passed }?.id ?: state.metamorphic.sortedBy { it.ordinal }.firstOrNull { !it.passed }?.id
+        val json = buildString { append('{'); field("schema_version", SCHEMA_VERSION); field("campaign_id", state.identity.campaignId); field("campaign_version", state.identity.campaignVersion); field("run_id", state.identity.runId); field("frozen_binding", state.identity.frozenBinding); field("execution_core_version", state.identity.executionCoreVersion); field("run_state_schema_version", state.schemaVersion); field("registry_digest", state.registry.digest); field("execution_scope", audit.executionScope); field("one_shot_mode", audit.oneShotMode); bool("exposure_started", state.exposureStarted); field("terminal_reason", state.terminalReason); number("resume_replay_count", state.recoveries.size); number("expected_core_count", expected.cores); number("committed_core_count", state.core.size); number("expected_oracle_count", expected.oracles); number("committed_oracle_count", state.oracles.size); number("expected_metamorphic_count", expected.comparisons); number("committed_metamorphic_count", state.metamorphic.size); bool("binding_audit_pass", audit.bindingAudit); bool("harness_verified", audit.harnessVerified); bool("covariance_preserved", audit.covariancePreserved); bool("held_out_untouched", audit.heldOutUntouched); field("first_failure", first); bool("milestone_eligible", decision.eligible); array("decision_reasons", decision.reasons.map(::quote)); objectField("failure_counts", counts.entries.joinToString(",") { quote(it.key) + ":" + it.value }); array("core", state.core.sortedBy { it.ordinal }.map { "{\"id\":${quote(it.id)},\"ordinal\":${it.ordinal},\"classification\":${quote(it.classification.name)},\"passed\":${it.passed},\"failure_category\":${quote(it.failureCategory)}}" }); array("oracles", state.oracles.sortedBy { it.ordinal }.map { "{\"id\":${quote(it.id)},\"case_id\":${quote(it.caseId)},\"ordinal\":${it.ordinal},\"passed\":${it.passed},\"classification\":${quote(it.classification)}}" }); array("metamorphic", state.metamorphic.sortedBy { it.ordinal }.map { "{\"id\":${quote(it.id)},\"base_case_id\":${quote(it.baseCaseId)},\"transform_id\":${quote(it.transformId)},\"ordinal\":${it.ordinal},\"passed\":${it.passed},\"first_divergent_field\":${quote(it.firstDivergentField)},\"classification\":${quote(it.classification)}}" }); trimLastComma(); append('}') }
+        val bytes = json.toByteArray(Charsets.UTF_8); return Report(bytes, sha256(bytes), decision)
+    }
+    fun decision(state: ProductionRawLikeCampaignRunStore.RunState, expected: ProductionRawLikeCampaignExecutionCore.ExpectedCounts, audit: AdministrativeAudit): Decision { val reasons = mutableListOf<String>(); if (state.core.size != expected.cores) reasons += "CORE_COUNT_INCOMPLETE"; if (state.oracles.size != expected.oracles) reasons += "ORACLE_COUNT_INCOMPLETE"; if (state.metamorphic.size != expected.comparisons) reasons += "METAMORPHIC_COUNT_INCOMPLETE"; if (state.core.any { !it.passed } || state.oracles.any { !it.passed } || state.metamorphic.any { !it.passed }) reasons += "RECORDED_FAILURE"; if (!audit.bindingAudit) reasons += "BINDING_AUDIT_FAILED"; if (!audit.harnessVerified) reasons += "HARNESS_UNVERIFIED"; if (!audit.covariancePreserved) reasons += "COVARIANCE_AUDIT_FAILED"; if (!audit.heldOutUntouched) reasons += "HELD_OUT_AUDIT_FAILED"; return Decision(reasons.isEmpty(), reasons) }
+    private fun validate(s: ProductionRawLikeCampaignRunStore.RunState) { if (s.lifecycle != ProductionRawLikeCampaignExecutionCore.State.TERMINAL) throw Failure("REPORT_REQUIRES_TERMINAL"); if (!s.exposureStarted || s.current != null || s.core.map { it.id }.distinct().size != s.core.size || s.oracles.map { it.id }.distinct().size != s.oracles.size || s.metamorphic.map { it.id }.distinct().size != s.metamorphic.size || s.metamorphic.any { it.id.isBlank() || it.baseCaseId.isBlank() || it.transformId.isBlank() }) throw Failure("INCONSISTENT_TERMINAL_STATE") }
+    private fun readAndValidate(path: Path, state: ProductionRawLikeCampaignRunStore.RunState): ByteArray { val bytes = try { Files.readAllBytes(path) } catch (_: Exception) { throw Failure("REPORT_MISSING") }; try { val j = JSONObject(bytes.toString(Charsets.UTF_8)); if (j.getString("schema_version") != SCHEMA_VERSION || j.getString("campaign_id") != state.identity.campaignId || j.getString("run_id") != state.identity.runId || j.getString("registry_digest") != state.registry.digest) throw Failure("REPORT_IDENTITY_MISMATCH") } catch (e: Failure) { throw e } catch (_: Exception) { throw Failure("MALFORMED_REPORT") }; return bytes }
+    private fun atomicWrite(path: Path, bytes: ByteArray) { Files.createDirectories(path.parent); val temp = Files.createTempFile(path.parent, "terminal_report_", ".tmp"); try { FileChannel.open(temp, WRITE).use { it.write(ByteBuffer.wrap(bytes)); it.force(true) }; try { Files.move(temp, path, ATOMIC_MOVE, REPLACE_EXISTING) } catch (_: AtomicMoveNotSupportedException) { throw Failure("ATOMIC_MOVE_UNSUPPORTED") } } finally { Files.deleteIfExists(temp) } }
+    private fun sha256(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02X".format(it) }
+    private fun StringBuilder.field(name: String, value: String?) { append(quote(name)).append(':').append(quote(value)).append(',') }; private fun StringBuilder.bool(name: String, value: Boolean) { append(quote(name)).append(':').append(value).append(',') }; private fun StringBuilder.number(name: String, value: Int) { append(quote(name)).append(':').append(value).append(',') }; private fun StringBuilder.array(name: String, values: List<String>) { append(quote(name)).append(':').append('[').append(values.joinToString(",")).append(']').append(',') }; private fun StringBuilder.objectField(name: String, value: String) { append(quote(name)).append(':').append('{').append(value).append("},") }; private fun StringBuilder.trimLastComma() { if (last() == ',') setLength(length - 1) }; private fun quote(value: String?): String = if (value == null) "null" else JSONObject.quote(value)
+}
+
+

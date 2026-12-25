@@ -1,0 +1,36 @@
+{
+  "schema_version": "framechanics_manual_visible_object_evaluator_1.0.0",
+  "purpose": "Evaluator-only development scoring. These annotations must never be loaded by production reconstruction or scientific inference.",
+  "media_sha256": "620EC7E3D392E09ABF731D637FE0936051AB894AE338423D1B42019279CB5BFD",
+  "annotation_method": "One reviewer inspected unannotated, hash-bound native-decoder frames before inspecting a production-region overlay. Boxes are broad visible extents, not centroids, masks, trajectories, or physics truth.",
+  "coordinate_system": {
+    "id": "native_encoded_decoder_raster",
+    "width_px": 1920,
+    "height_px": 1080,
+    "display_rotation_metadata_degrees": 90,
+    "uncertainty": "approximately 60 native pixels at blurred/occluded boundaries; object entry and exit are partially outside the frame"
+  },
+  "positive_visible_object_frames": [
+    { "presentation_time_us": 633211, "visible_extent_xyxy_px": [1400, 0, 1920, 430], "status": "PARTIALLY_VISIBLE" },
+    { "presentation_time_us": 733178, "visible_extent_xyxy_px": [0, 0, 1130, 550], "status": "PARTIALLY_VISIBLE" },
+    { "presentation_time_us": 833144, "visible_extent_xyxy_px": [0, 0, 1500, 650], "status": "PARTIALLY_VISIBLE" },
+    { "presentation_time_us": 933111, "visible_extent_xyxy_px": [180, 0, 1700, 650], "status": "PARTIALLY_VISIBLE" },
+    { "presentation_time_us": 1033078, "visible_extent_xyxy_px": [0, 0, 1300, 760], "status": "PARTIALLY_VISIBLE" },
+    { "presentation_time_us": 1299565, "visible_extent_xyxy_px": [0, 0, 850, 760], "status": "PARTIALLY_VISIBLE" },
+    { "presentation_time_us": 1466267, "visible_extent_xyxy_px": [0, 0, 650, 600], "status": "PARTIALLY_VISIBLE" }
+  ],
+  "negative_static_reference_frames": [
+    { "presentation_time_us": 0, "reason": "no moving bottle visible" },
+    { "presentation_time_us": 499922, "reason": "no moving bottle visible" },
+    { "presentation_time_us": 3598889, "reason": "no visible bottle at the assessed background location" },
+    { "presentation_time_us": 4365300, "reason": "the P26 circle location is static door/wood, not the small floor object" },
+    { "presentation_time_us": 4965100, "reason": "the P26 circle location is static door/wood, not the small floor object" },
+    { "presentation_time_us": 5431611, "reason": "no moving bottle visible" }
+  ],
+  "scoring_policy": {
+    "candidate_recall": "A candidate is recalled only if it has a sample within 55000 us of a positive frame and that sample lies inside the corresponding broad visible extent expanded by the stated boundary uncertainty.",
+    "false_candidate": "A candidate sample within 55000 us of a negative static-reference frame is false for this evaluator when it lies in the inspected static reference region.",
+    "identity_boundary": "Passing this evaluator shows only visible-object candidate correspondence in this development clip. It does not establish a physical-body identity, calibrated localization, camera pose, contact, restitution, metric speed, impulse, or mass.",
+    "independence": "This recording and annotation set are development-only. They must not be described as independent generalization or physical validation."
+  }
+}

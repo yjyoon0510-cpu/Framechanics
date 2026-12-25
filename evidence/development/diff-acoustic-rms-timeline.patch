@@ -1,0 +1,267 @@
+diff --git a/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt b/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
+index edb4e36..c3618cf 100644
+--- a/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
++++ b/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
+@@ -61,7 +61,54 @@ data class P6ProductPresentation(
+                 else -> "No defensible acoustic or visual event evidence was retained. The original local media remains preserved."
+             }
+             val physicalAccuracy = "Physical accuracy status: UNVALIDATED. Digital and synthetic checks do not establish real-world object tracking or physical measurement accuracy."
+-            return P6ProductPresentation(headline, listOf(overview, physicalAccuracy, productSummary(result)).filter { it.isNotBlank() }.joinToString("\n"), persisted)
++            return P6ProductPresentation(headline, listOf(overview, physicalAccuracy, rmsSummary(result.rmsTimeline, result.provenance, result.acousticQuality), productSummary(result)).filter { it.isNotBlank() }.joinToString("\n"), persisted)
++        }
++
++        private fun rmsSummary(timeline: P6RmsTimeline?, provenance: P6MediaProvenance, quality: P6AcousticQuality): String {
++            if (timeline == null || timeline.decodedFrameCount == 0L) {
++                return "Audio RMS timeline unavailable: no decoded audio samples were retained."
++            }
++            val waveformBins = timeline.bins
++            val bars = if (waveformBins.isEmpty()) "(waveform bins unavailable)" else {
++                val glyphs = " ▁▂▃▄▅▆▇█"
++                val width = minOf(32, waveformBins.size)
++                val timelineStart = waveformBins.minOf { it.startTimeUs }
++                val timelineEnd = waveformBins.maxOf { it.endTimeUs }
++                val span = (timelineEnd - timelineStart).coerceAtLeast(timeline.binWidthUs)
++                buildString {
++                    repeat(width) { column ->
++                        val left = timelineStart + span * column / width
++                        val right = timelineStart + span * (column + 1) / width
++                        val inColumn = waveformBins.filter { it.startTimeUs < right && it.endTimeUs > left }
++                        val peakBin = inColumn.maxByOrNull { it.rmsFullScale }
++                        if (peakBin == null) append('?')
++                        else if (timeline.equalMaximumBinCount == 1 && timeline.maximumBin?.startTimeUs == peakBin.startTimeUs) append('^')
++                        else {
++                            val normalized = (peakBin.rmsFullScale / (timeline.maximumBin?.rmsFullScale ?: 1.0)).coerceIn(0.0, 1.0)
++                            append(glyphs[(normalized * (glyphs.lastIndex)).toInt()])
++                        }
++                    }
++                }
++            }
++            val peak = timeline.maximumBin
++            val peakText = when {
++                peak == null -> "no strongest bin"
++                timeline.equalMaximumBinCount > 1 -> {
++                    val intervals = timeline.maximumBins.take(3).joinToString(", ") { "${formatUs(it.startTimeUs)}-${formatUs(it.endTimeUs)}" }
++                    "strongest RMS ${String.format(Locale.US, "%.4f", peak.rmsFullScale)} full scale is tied across ${timeline.equalMaximumBinCount} intervals at $intervals${if (timeline.maximumBinsTruncated) " (additional tied intervals omitted)" else ""}"
++                }
++                else -> "strongest bin ${formatUs(peak.startTimeUs)}-${formatUs(peak.endTimeUs)} RMS ${String.format(Locale.US, "%.4f", peak.rmsFullScale)} full scale (${peak.sampleFrameCount} sample frames${if (peak.partialWindow) ", partial coverage" else ""})"
++            }
++            val hasGaps = timeline.diagnostics.any { it.contains("PTS_GAP") }
++            val partialBins = waveformBins.count { it.partialWindow }
++            val coverage = "decoded ${timeline.decodedFrameCount} sample frames from ${timeline.firstSampleTimeUs?.let(::formatUs) ?: "unknown audio time"}; waveform stores ${waveformBins.size} of the 10 ms bins, including $partialBins partial bins${if (timeline.waveformTruncated) " (truncated)" else ""}${if (hasGaps) "; ? marks unobserved time gaps" else ""}"
++            val clockNote = if (provenance == P6MediaProvenance.CAMERA2_CAPTURE) {
++                "Audio-to-video clock relation is not calibrated for separate capture streams."
++            } else {
++                "Audio and video share container PTS, but physical source/contact offset remains unresolved."
++            }
++            val clippingNote = "Clipped fraction: ${String.format(Locale.US, "%.3g", quality.clippedFraction * 100.0)}% of frames have at least one channel sample at or above 0.999 full scale."
++            return "Audio RMS waveform (each bar summarizes 10 ms bins; normalized sample full scale, not dB SPL):\n$bars\n$peakText; $coverage. $clippingNote $clockNote Peak amplitude is not an onset, contact, resonance, or source identification."
+         }
+ 
+         private fun structuredSummary(result: P6AnalysisResult): String = buildList {
+@@ -203,9 +250,15 @@ class P6ProductSubmitController(
+         val mediaFile = IntegrityVerifier.resolveRelative(sessionDirectory, source.relativePath)
+             ?: return P6ProductPresentation("Media or session integrity invalid", "The original media was preserved, but its artifact path is unsafe.", false)
+         val audio = audioReader.read(sessionDirectory, manifest)
+-        val (quality, candidates) = runCatching { acousticAnalyzer.analyze(audio.chunks) }.getOrElse { failure ->
+-            P6AcousticQuality(null, null, 0, 0, 0.0, null, listOf("AUDIO_DECODING_FAILED: ${failure.javaClass.simpleName}")) to emptyList()
++        val acoustic = runCatching { acousticAnalyzer.analyzeWithRmsTimeline(audio.chunks) }.getOrElse { failure ->
++            P6AcousticAnalysis(
++                P6AcousticQuality(null, null, 0, 0, 0.0, null, listOf("AUDIO_DECODING_FAILED: ${failure.javaClass.simpleName}")),
++                emptyList(), P6RmsTimelineAccumulator().finish(),
++            )
+         }
++        val quality = acoustic.quality
++        val candidates = acoustic.transients
++        val rmsTimeline = acoustic.rmsTimeline
+         // The reader creates a fresh streaming sequence per traversal. This bounded second pass
+         // avoids retaining decoded PCM in memory and cannot alter transient/event timing.
+         val modal = runCatching { modalAnalyzer.analyze(audio.chunks) }.getOrElse { failure ->
+@@ -220,6 +273,7 @@ class P6ProductSubmitController(
+             val result = audioOnly.copy(
+                 measurements = audioOnly.measurements + modal.asMeasurements(),
+                 modalObservations = modal.observations,
++                rmsTimeline = rmsTimeline,
+                 withheld = (listOf("IMAGE_MOTION_INSUFFICIENT_LOW_LIGHT") + audioOnly.withheld +
+                     if (modal.observations.isNotEmpty()) listOf("MODAL_MASS_NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_STIFFNESS_SOURCE_AND_SCALE") else emptyList()).distinct(),
+                 diagnostics = audioOnly.diagnostics + listOf(
+@@ -236,11 +290,9 @@ class P6ProductSubmitController(
+                 )
+             }
+         }
+-        val p12Windows = twoPassPlanner.plan(
+-            visualScan.durationUs,
+-            if (manifest.mediaProvenance == SessionMediaProvenance.IMPORTED_MEDIA) candidates else emptyList(),
+-            visualScan.candidates,
+-        )
++        // Audio can nominate event times, but it must not change which video frames or tracks
++        // are observed. The video-only scan supplies the bounded visual windows for both paths.
++        val p12Windows = twoPassPlanner.planVisualOnly(visualScan.durationUs, visualScan.candidates)
+         val p12Reconstruction = if (p12Windows.isEmpty()) null else runCatching { bodyTrackExtractor.extract(mediaFile, p12Windows) }.getOrNull()
+         val visualModal = p12Reconstruction?.let { reconstruction ->
+             visualAcousticModalFusion.analyze(
+@@ -393,7 +445,7 @@ class P6ProductSubmitController(
+             emptyList()
+         }
+         val p7 = if (manifest.mediaProvenance == SessionMediaProvenance.IMPORTED_MEDIA) {
+-            val windows = twoPassPlanner.plan(visualScan.durationUs, candidates, visualScan.candidates)
++            val windows = twoPassPlanner.planVisualOnly(visualScan.durationUs, visualScan.candidates)
+             val tracklets = runCatching { visualTrackletExtractor.extract(mediaFile, windows) }.getOrElse { emptyList() }
+             val temporal = candidates.map { candidate ->
+                 P7TemporalCandidate(candidate.candidateId, candidate.lowerTimeUs, candidate.upperTimeUs, candidate.candidateId, candidate.relativeSupport, candidate.diagnostics, -150_000L, 150_000L)
+@@ -441,8 +493,9 @@ class P6ProductSubmitController(
+             modalObservations = modal.observations,
+             visualOscillationObservations = visualModal.visualObservations,
+             modalCompatibilities = visualModal.compatibilities,
++            rmsTimeline = rmsTimeline,
+             withheld = (fused.withheld + if (modal.observations.isNotEmpty()) listOf("MODAL_MASS_NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_STIFFNESS_SOURCE_AND_SCALE") else emptyList()).distinct(),
+-            diagnostics = fused.diagnostics + p12.orEmptyDiagnostics() + p22.orEmptyDiagnostics() + p23.orEmptyDiagnostics() + p24.orEmptyDiagnostics() + p23Motion?.diagnostics.orEmpty() + modal.diagnostics + visualModal.diagnostics + audio.diagnostics + when (manifest.mediaProvenance) {
++            diagnostics = fused.diagnostics + listOf("P7_P12_VISUAL_WINDOWS_AUDIO_INDEPENDENT") + p12.orEmptyDiagnostics() + p22.orEmptyDiagnostics() + p23.orEmptyDiagnostics() + p24.orEmptyDiagnostics() + p23Motion?.diagnostics.orEmpty() + modal.diagnostics + visualModal.diagnostics + audio.diagnostics + when (manifest.mediaProvenance) {
+                 SessionMediaProvenance.CAMERA2_CAPTURE -> "SEPARATE_CAPTURE_AUDIO_VIDEO_CLOCKS_NOT_FUSED"
+                 SessionMediaProvenance.IMPORTED_MEDIA -> "CONTAINER_AUDIO_VIDEO_PTS_SHARED_BUT_PHYSICAL_OFFSET_UNRESOLVED"
+             },
+diff --git a/android/app/src/main/java/org/framechanics/app/p6/P6RmsTimeline.kt b/android/app/src/main/java/org/framechanics/app/p6/P6RmsTimeline.kt
+new file mode 100644
+index 0000000..5186c3b
+--- /dev/null
++++ b/android/app/src/main/java/org/framechanics/app/p6/P6RmsTimeline.kt
+@@ -0,0 +1,140 @@
++package org.framechanics.app.p6
++
++import kotlin.math.sqrt
++import kotlin.math.abs
++
++/** A 10 ms decoded-PCM measurement. Amplitude is normalized sample full scale, not Pa or dB SPL. */
++data class P6RmsBin(
++    val startTimeUs: Long,
++    val endTimeUs: Long,
++    val rmsFullScale: Double,
++    val sampleFrameCount: Long,
++    val partialWindow: Boolean = false,
++)
++
++/**
++ * Bounded, audio-time-indexed RMS timeline. The strongest interval is maintained over the entire
++ * decoded stream even if the persisted waveform reaches its explicit bin limit.
++ */
++data class P6RmsTimeline(
++    val binWidthUs: Long,
++    val timelineOrigin: String,
++    val sampleRateHz: Int?,
++    val channelCount: Int?,
++    val decodedFrameCount: Long,
++    val firstSampleTimeUs: Long?,
++    val lastSampleEndTimeUs: Long?,
++    val bins: List<P6RmsBin>,
++    val maximumBin: P6RmsBin?,
++    val equalMaximumBinCount: Int,
++    val waveformTruncated: Boolean,
++    val diagnostics: List<String>,
++    val maximumBins: List<P6RmsBin> = maximumBin?.let { listOf(it) }.orEmpty(),
++    val maximumBinsTruncated: Boolean = false,
++) {
++    companion object {
++        const val BIN_WIDTH_US = 10_000L
++        const val MAXIMUM_STORED_BINS = 60_000
++    }
++}
++
++/** Accumulates channel-mean-square samples without retaining decoded PCM. */
++internal class P6RmsTimelineAccumulator(
++    private val maximumStoredBins: Int = P6RmsTimeline.MAXIMUM_STORED_BINS,
++) {
++    init { require(maximumStoredBins > 0) }
++
++    private val bins = ArrayList<P6RmsBin>(minOf(maximumStoredBins, 4096))
++    private val diagnostics = linkedSetOf<String>()
++    private var currentIndex: Long? = null
++    private var sumSquares = 0.0
++    private var sampleFrames = 0L
++    private var peak: P6RmsBin? = null
++    private var tiedMaxima = 0
++    private val maximumBins = mutableListOf<P6RmsBin>()
++    private var maximumBinsTruncated = false
++    private var frameCount = 0L
++    private var truncated = false
++    private var rate: Int? = null
++    private var channels: Int? = null
++    private var firstUs: Long? = null
++    private var lastEndUs: Long? = null
++
++    fun observe(timeUs: Long, channelMeanSquare: Double, sampleRateHz: Int, channelCount: Int) {
++        require(channelMeanSquare.isFinite() && channelMeanSquare >= 0.0)
++        if (rate == null) rate = sampleRateHz
++        if (channels == null) channels = channelCount
++        if (rate != sampleRateHz || channels != channelCount) {
++            if (rate != sampleRateHz) diagnostics += "AUDIO_SAMPLE_RATE_CHANGED"
++            if (channels != channelCount) diagnostics += "AUDIO_CHANNEL_COUNT_CHANGED"
++            flush()
++            currentIndex = null
++            rate = sampleRateHz
++            channels = channelCount
++        }
++        val index = Math.floorDiv(timeUs, P6RmsTimeline.BIN_WIDTH_US)
++        val active = currentIndex
++        if (active != null && index != active) {
++            flush()
++            if (index < active) diagnostics += "AUDIO_PTS_REORDERED_RMS_SEGMENTED"
++            else if (index > active + 1L) diagnostics += "AUDIO_PTS_GAP_RMS_BINS_ABSENT"
++        }
++        currentIndex = index
++        sumSquares += channelMeanSquare
++        sampleFrames += 1L
++        frameCount += 1L
++        if (firstUs == null || timeUs < firstUs!!) firstUs = timeUs
++        val endUs = timeUs + 1_000_000L / sampleRateHz
++        if (lastEndUs == null || endUs > lastEndUs!!) lastEndUs = endUs
++    }
++
++    fun finish(): P6RmsTimeline {
++        flush()
++        val notes = diagnostics.toMutableList()
++        if (frameCount == 0L) notes += "NO_DECODABLE_AUDIO_SAMPLES"
++        if (truncated) notes += "RMS_WAVEFORM_BIN_LIMIT_REACHED"
++        return P6RmsTimeline(
++            binWidthUs = P6RmsTimeline.BIN_WIDTH_US,
++            timelineOrigin = "audio_stream_time_zero",
++            sampleRateHz = rate.takeUnless { "AUDIO_SAMPLE_RATE_CHANGED" in diagnostics },
++            channelCount = channels.takeUnless { "AUDIO_CHANNEL_COUNT_CHANGED" in diagnostics },
++            decodedFrameCount = frameCount,
++            firstSampleTimeUs = firstUs,
++            lastSampleEndTimeUs = lastEndUs,
++            bins = bins.toList(),
++            maximumBin = peak,
++            equalMaximumBinCount = tiedMaxima,
++            waveformTruncated = truncated,
++            diagnostics = notes,
++            maximumBins = maximumBins.toList(),
++            maximumBinsTruncated = maximumBinsTruncated,
++        )
++    }
++
++    private fun flush() {
++        val index = currentIndex ?: return
++        if (sampleFrames == 0L) return
++        val bin = P6RmsBin(
++            startTimeUs = index * P6RmsTimeline.BIN_WIDTH_US,
++            endTimeUs = (index + 1L) * P6RmsTimeline.BIN_WIDTH_US,
++            rmsFullScale = sqrt(sumSquares / sampleFrames),
++            sampleFrameCount = sampleFrames,
++            partialWindow = abs(sampleFrames - (requireNotNull(rate) * P6RmsTimeline.BIN_WIDTH_US / 1_000_000.0)) > 1.0,
++        )
++        if (peak == null || bin.rmsFullScale > peak!!.rmsFullScale + 1e-12) {
++            peak = bin
++            tiedMaxima = 1
++            maximumBins.clear()
++            maximumBinsTruncated = false
++            maximumBins += bin
++        } else if (kotlin.math.abs(bin.rmsFullScale - peak!!.rmsFullScale) <= 1e-12) {
++            tiedMaxima += 1
++            if (maximumBins.size < MAXIMUM_TIED_MAXIMA_RETAINED) maximumBins += bin else maximumBinsTruncated = true
++        }
++        if (bins.size < maximumStoredBins) bins += bin else truncated = true
++        sumSquares = 0.0
++        sampleFrames = 0L
++    }
++
++    private companion object { const val MAXIMUM_TIED_MAXIMA_RETAINED = 8 }
++}

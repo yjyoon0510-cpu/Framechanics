@@ -1,0 +1,185 @@
+diff --git a/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt b/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
+index 4f72554..4f2b57d 100644
+--- a/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
++++ b/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
+@@ -137,6 +137,7 @@ data class P6ProductPresentation(
+             "ABSOLUTE_ENERGY_NOT_IDENTIFIABLE" -> "Unavailable: absolute energy is not identifiable from this evidence."
+             "MATERIAL_IDENTITY_NOT_INFERRED" -> "Unavailable: material identity was not inferred."
+             "CALIBRATED_EVENT_PROBABILITY_NOT_AVAILABLE" -> "Unavailable: no calibrated event probability is available."
++            "IMAGE_MOTION_INSUFFICIENT_LOW_LIGHT" -> "Image motion unavailable: sampled decoded frames are near black, so apparent feature motion cannot be separated from image noise."
+             else -> "Unavailable: ${value.replace('_', ' ').lowercase(Locale.US)}."
+         }
+ 
+@@ -204,11 +205,34 @@ class P6ProductSubmitController(
+             P6ModalAnalysis(emptyList(), listOf("MODAL_AUDIO_ANALYSIS_FAILED:${failure.javaClass.simpleName}"))
+         }
+         val provenance = P6MediaProvenance.valueOf(manifest.mediaProvenance.name)
+-        val visualScan = runCatching { visualActivitySampler.scan(mediaFile) }.getOrDefault(null to emptyList())
++        val visualScan = runCatching { visualActivitySampler.scan(mediaFile) }.getOrDefault(
++            P7VisualScanResult(null, emptyList(), P7VisualSignalStatus.UNASSESSED, null, 0),
++        )
++        if (visualScan.signalStatus == P7VisualSignalStatus.NEAR_BLACK_UNINFORMATIVE) {
++            val audioOnly = fusion.fuse(provenance, quality, candidates, emptyList())
++            val result = audioOnly.copy(
++                measurements = audioOnly.measurements + modal.asMeasurements(),
++                modalObservations = modal.observations,
++                withheld = (listOf("IMAGE_MOTION_INSUFFICIENT_LOW_LIGHT") + audioOnly.withheld +
++                    if (modal.observations.isNotEmpty()) listOf("MODAL_MASS_NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_STIFFNESS_SOURCE_AND_SCALE") else emptyList()).distinct(),
++                diagnostics = audioOnly.diagnostics + listOf(
++                    "P7_NEAR_BLACK_IMAGE_MOTION_REFUSAL_MAX_P99_CODE=${visualScan.maximumLumaP99Code}",
++                    "P7_NEAR_BLACK_IMAGE_MOTION_REFUSAL_ASSESSED_FRAMES=${visualScan.assessedFrameCount}",
++                    "P7_NEAR_BLACK_IMAGE_MOTION_REFUSAL_THRESHOLD_P99_CODE=${P7NearBlackScreen.MAXIMUM_UNINFORMATIVE_P99_CODE}",
++                ) + modal.diagnostics + audio.diagnostics,
++            )
++            return runCatching { store.persist(files, manifest, result).presentation }.getOrElse { failure ->
++                P6ProductPresentation(
++                    "Analysis stopped safely",
++                    "Observations were not presented because the local result could not be integrity-persisted (${failure.javaClass.simpleName}).",
++                    false,
++                )
++            }
++        }
+         val p12Windows = twoPassPlanner.plan(
+-            visualScan.first,
++            visualScan.durationUs,
+             if (manifest.mediaProvenance == SessionMediaProvenance.IMPORTED_MEDIA) candidates else emptyList(),
+-            visualScan.second,
++            visualScan.candidates,
+         )
+         val p12Reconstruction = if (p12Windows.isEmpty()) null else runCatching { bodyTrackExtractor.extract(mediaFile, p12Windows) }.getOrNull()
+         val visualModal = p12Reconstruction?.let { reconstruction ->
+@@ -224,7 +248,7 @@ class P6ProductSubmitController(
+             val comparableAudioTemporal = if (manifest.mediaProvenance == SessionMediaProvenance.IMPORTED_MEDIA) candidates.map { candidate ->
+                 P7TemporalCandidate(candidate.candidateId, candidate.lowerTimeUs, candidate.upperTimeUs, candidate.candidateId, candidate.relativeSupport, candidate.diagnostics, -150_000L, 150_000L)
+             } else emptyList()
+-            comparableAudioTemporal + visualScan.second.map { visualCandidate ->
++            comparableAudioTemporal + visualScan.candidates.map { visualCandidate ->
+                 P7TemporalCandidate(visualCandidate.candidateId, (visualCandidate.centerTimeUs - 150_000L).coerceAtLeast(0L), visualCandidate.centerTimeUs + 150_000L, null, 0.0, visualCandidate.diagnostics)
+             }
+         }.orEmpty()
+@@ -362,11 +386,11 @@ class P6ProductSubmitController(
+             emptyList()
+         }
+         val p7 = if (manifest.mediaProvenance == SessionMediaProvenance.IMPORTED_MEDIA) {
+-            val windows = twoPassPlanner.plan(visualScan.first, candidates, visualScan.second)
++            val windows = twoPassPlanner.plan(visualScan.durationUs, candidates, visualScan.candidates)
+             val tracklets = runCatching { visualTrackletExtractor.extract(mediaFile, windows) }.getOrElse { emptyList() }
+             val temporal = candidates.map { candidate ->
+                 P7TemporalCandidate(candidate.candidateId, candidate.lowerTimeUs, candidate.upperTimeUs, candidate.candidateId, candidate.relativeSupport, candidate.diagnostics, -150_000L, 150_000L)
+-            } + visualScan.second.filter { visualCandidate -> candidates.none { acoustic -> kotlin.math.abs(acoustic.centerTimeUs - visualCandidate.centerTimeUs) <= 250_000L } }.map { visualCandidate ->
++            } + visualScan.candidates.filter { visualCandidate -> candidates.none { acoustic -> kotlin.math.abs(acoustic.centerTimeUs - visualCandidate.centerTimeUs) <= 250_000L } }.map { visualCandidate ->
+                 P7TemporalCandidate(
+                     candidateId = visualCandidate.candidateId,
+                     lowerTimeUs = (visualCandidate.centerTimeUs - 150_000L).coerceAtLeast(0L),
+diff --git a/android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualActivitySampler.kt b/android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualActivitySampler.kt
+index f95149d..403df8f 100644
+--- a/android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualActivitySampler.kt
++++ b/android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualActivitySampler.kt
+@@ -5,6 +5,43 @@ import android.media.MediaMetadataRetriever
+ import java.io.File
+ import kotlin.math.abs
+ 
++enum class P7VisualSignalStatus {
++    NOT_NEAR_BLACK,
++    NEAR_BLACK_UNINFORMATIVE,
++    UNASSESSED,
++}
++
++data class P7VisualScanResult(
++    val durationUs: Long?,
++    val candidates: List<P7VisualScanCandidate>,
++    val signalStatus: P7VisualSignalStatus,
++    val maximumLumaP99Code: Int?,
++    val assessedFrameCount: Int,
++)
++
++/** A deliberately narrow refusal: these code values cannot support motion from this decoder. */
++internal object P7NearBlackScreen {
++    const val MAXIMUM_UNINFORMATIVE_P99_CODE = 24
++    private const val MINIMUM_ASSESSED_FRAMES = 4
++
++    fun status(upperCodes: List<Int>): P7VisualSignalStatus = when {
++        upperCodes.size < MINIMUM_ASSESSED_FRAMES -> P7VisualSignalStatus.UNASSESSED
++        upperCodes.max() <= MAXIMUM_UNINFORMATIVE_P99_CODE -> P7VisualSignalStatus.NEAR_BLACK_UNINFORMATIVE
++        else -> P7VisualSignalStatus.NOT_NEAR_BLACK
++    }
++
++    fun upperCode(histogram: IntArray, count: Int): Int {
++        require(histogram.size == 256 && count > 0)
++        val rank = (count * 99 + 99) / 100
++        var seen = 0
++        for (code in histogram.indices) {
++            seen += histogram[code]
++            if (seen >= rank) return code
++        }
++        return 255
++    }
++}
++
+ /**
+  * Pass-one visual activity sampler for an imported container.  It retains neither decoded
+  * frames nor a body claim: its only purpose is to nominate bounded pass-two windows when
+@@ -23,19 +60,22 @@ class P7BoundedVisualActivitySampler(
+         require(sampleWidthPx > 0 && sampleHeightPx > 0)
+     }
+ 
+-    fun scan(media: File): Pair<Long?, List<P7VisualScanCandidate>> {
++    fun scan(media: File): P7VisualScanResult {
+         val retriever = MediaMetadataRetriever()
+         return try {
+             retriever.setDataSource(media.absolutePath)
+             val durationUs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                 ?.toLongOrNull()?.times(1_000L)
+-            if (durationUs == null || durationUs <= 0L) return null to emptyList()
++            if (durationUs == null || durationUs <= 0L) return P7VisualScanResult(null, emptyList(), P7VisualSignalStatus.UNASSESSED, null, 0)
+             val pairCount = maximumSamplePairs.coerceAtMost((durationUs / 80_000L).toInt().coerceAtLeast(2))
+             val times = (0 until pairCount).map { index -> durationUs * index / (pairCount - 1) }
++            val upperCodes = mutableListOf<Int>()
+             val candidates = times.zipWithNext().mapNotNull { (leftTime, rightTime) ->
+                 val left = frame(retriever, leftTime)
+                 val right = frame(retriever, rightTime)
+                 try {
++                    left?.let { upperCodes += upperLumaCode(it) }
++                    right?.let { upperCodes += upperLumaCode(it) }
+                     if (left == null || right == null) null else {
+                         val support = difference(left, right)
+                         // This is a bounded relative activity ranking, never a calibrated score.
+@@ -54,7 +94,7 @@ class P7BoundedVisualActivitySampler(
+                     right?.recycle()
+                 }
+             }.sortedByDescending { it.relativeMotionSupport }.take(MAXIMUM_VISUAL_CANDIDATES).sortedBy { it.centerTimeUs }
+-            durationUs to candidates
++            P7VisualScanResult(durationUs, candidates, P7NearBlackScreen.status(upperCodes), upperCodes.maxOrNull(), upperCodes.size)
+         } finally {
+             retriever.release()
+         }
+@@ -63,6 +103,21 @@ class P7BoundedVisualActivitySampler(
+     private fun frame(retriever: MediaMetadataRetriever, timeUs: Long): Bitmap? =
+         retriever.getScaledFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST, sampleWidthPx, sampleHeightPx)
+ 
++    private fun upperLumaCode(frame: Bitmap): Int {
++        val histogram = IntArray(256)
++        var count = 0
++        for (y in 0 until frame.height step QUALITY_SAMPLE_STRIDE_PX) for (x in 0 until frame.width step QUALITY_SAMPLE_STRIDE_PX) {
++            val pixel = frame.getPixel(x, y)
++            val red = (pixel shr 16) and 0xff
++            val green = (pixel shr 8) and 0xff
++            val blue = pixel and 0xff
++            val luma = (77 * red + 150 * green + 29 * blue + 128) shr 8
++            histogram[luma] += 1
++            count += 1
++        }
++        return P7NearBlackScreen.upperCode(histogram, count)
++    }
++
+     private fun difference(left: Bitmap, right: Bitmap): Double {
+         val width = minOf(left.width, right.width)
+         val height = minOf(left.height, right.height)
+@@ -82,6 +137,7 @@ class P7BoundedVisualActivitySampler(
+ 
+     private companion object {
+         const val SAMPLE_STRIDE_PX = 8
++        const val QUALITY_SAMPLE_STRIDE_PX = 4
+         const val MINIMUM_ACTIVITY = 0.015
+         const val MAXIMUM_VISUAL_CANDIDATES = 6
+     }

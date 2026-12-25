@@ -1,0 +1,11 @@
+{
+  "schema_name": "org.framechanics.gate8.reference_cases",
+  "schema_version": "1.0.0",
+  "cases": [
+    {"case_id": "G8-R01", "ratio": {"numerator": "a", "denominator": "b", "value": 2.0, "sigma": 0.1, "dependency_group": "dynamic_ratio"}, "expected_status": "ABSOLUTE_MASS_NOT_IDENTIFIABLE"},
+    {"case_id": "G8-R02", "ratio": {"numerator": "a", "denominator": "b", "value": 2.0, "sigma": 0.1, "dependency_group": "dynamic_ratio"}, "anchor": {"body": "a", "kg": 1.0, "sigma": 0.1, "calibrated": true, "dependency_group": "calibrated_anchor"}, "channels": [{"id": "geometry", "body": "a", "kg": 1.05, "sigma": 0.1}], "expected_status": "ABSOLUTE_MASS_IDENTIFIABLE", "expected_masses": {"a": 1.0, "b": 0.5}, "expected_mass_standard_deviations": {"a": 0.1, "b": 0.05590169943749474}},
+    {"case_id": "G8-R03", "ratio": {"numerator": "a", "denominator": "b", "value": 2.0, "sigma": 0.1, "dependency_group": "dynamic_ratio"}, "anchor": {"body": "a", "kg": 1.0, "sigma": 0.01, "calibrated": true, "dependency_group": "calibrated_anchor"}, "channels": [{"id": "acoustic", "body": "a", "kg": 2.0, "sigma": 0.01}], "expected_status": "CHANNELS_INCOMPATIBLE"},
+    {"case_id": "G8-R04", "ratio": {"numerator": "a", "denominator": "b", "value": 2.0, "sigma": 0.1, "dependency_group": "dynamic_ratio"}, "anchor": {"body": "a", "kg": 1.0, "sigma": 0.1, "calibrated": true, "dependency_group": "calibrated_anchor"}, "blockers": ["METRIC_SCALE_UNKNOWN", "UNKNOWN_EXTERNAL_IMPULSE"], "expected_status": "ABSOLUTE_MASS_NOT_IDENTIFIABLE"},
+    {"case_id": "G8-R05", "ratio": {"numerator": "a", "denominator": "b", "value": 2.0, "sigma": 0.1, "dependency_group": "dynamic_ratio"}, "material_constraints": [{"body": "a", "parameter_id": "youngs_modulus", "value": 2100000000.0, "unit": "Pa", "status": "MODEL_DEPENDENT", "dependency_group_id": "geometry_and_mode"}], "expected_status": "ABSOLUTE_MASS_NOT_IDENTIFIABLE", "expected_material_constraint_count": 1}
+  ]
+}

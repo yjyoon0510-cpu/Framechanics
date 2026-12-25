@@ -1,0 +1,53 @@
+{
+  "schema_version": "framechanics_p12_sequential_relative_mass_fixture_1.0.0",
+  "purpose": "Independent synthetic scale-free relative-mass graph reference. No trajectory or velocity from this fixture enters Android production inference.",
+  "cases": [
+    {
+      "id": "connected_three_body_exact",
+      "constraints": [
+        { "first": "body_a", "second": "body_b", "ratio_first_over_second": 2.0, "sigma_log_ratio": 0.02, "dependency_group": "event_one", "provenance_ids": ["event_one", "pair_a_b"] },
+        { "first": "body_b", "second": "body_c", "ratio_first_over_second": 3.0, "sigma_log_ratio": 0.02, "dependency_group": "event_two", "provenance_ids": ["event_two", "pair_b_c"] }
+      ],
+      "expected_anchor": "body_a",
+      "expected_normalized_mass": { "body_a": 1.0, "body_b": 0.5, "body_c": 0.16666666666666666 },
+      "expected_admitted": true
+    },
+    {
+      "id": "inconsistent_cycle_refuses",
+      "constraints": [
+        { "first": "body_a", "second": "body_b", "ratio_first_over_second": 2.0, "sigma_log_ratio": 0.01, "dependency_group": "event_one", "provenance_ids": ["event_one"] },
+        { "first": "body_b", "second": "body_c", "ratio_first_over_second": 3.0, "sigma_log_ratio": 0.01, "dependency_group": "event_two", "provenance_ids": ["event_two"] },
+        { "first": "body_a", "second": "body_c", "ratio_first_over_second": 1.0, "sigma_log_ratio": 0.01, "dependency_group": "event_three", "provenance_ids": ["event_three"] }
+      ],
+      "expected_admitted": false,
+      "expected_diagnostic": "P12_MASS_GRAPH_CONSTRAINTS_INCONSISTENT"
+    },
+    {
+      "id": "reused_dependency_group_refuses",
+      "constraints": [
+        { "first": "body_a", "second": "body_b", "ratio_first_over_second": 2.0, "sigma_log_ratio": 0.02, "dependency_group": "shared_raw_block", "provenance_ids": ["shared_raw_block", "pair_a_b"] },
+        { "first": "body_b", "second": "body_c", "ratio_first_over_second": 3.0, "sigma_log_ratio": 0.02, "dependency_group": "shared_raw_block", "provenance_ids": ["shared_raw_block", "pair_b_c"] }
+      ],
+      "expected_admitted": false,
+      "expected_diagnostic": "P12_MASS_GRAPH_DEPENDENCY_GROUPS_NOT_INDEPENDENT"
+    },
+    {
+      "id": "disconnected_components_refuse",
+      "constraints": [
+        { "first": "body_a", "second": "body_b", "ratio_first_over_second": 2.0, "sigma_log_ratio": 0.02, "dependency_group": "event_one", "provenance_ids": ["event_one"] },
+        { "first": "body_c", "second": "body_d", "ratio_first_over_second": 3.0, "sigma_log_ratio": 0.02, "dependency_group": "event_two", "provenance_ids": ["event_two"] }
+      ],
+      "expected_admitted": false,
+      "expected_diagnostic": "P12_MASS_GRAPH_DISCONNECTED_COMPONENTS"
+    },
+    {
+      "id": "missing_provenance_refuses",
+      "constraints": [
+        { "first": "body_a", "second": "body_b", "ratio_first_over_second": 2.0, "sigma_log_ratio": 0.02, "dependency_group": "event_one", "provenance_ids": [] },
+        { "first": "body_b", "second": "body_c", "ratio_first_over_second": 3.0, "sigma_log_ratio": 0.02, "dependency_group": "event_two", "provenance_ids": ["event_two"] }
+      ],
+      "expected_admitted": false,
+      "expected_diagnostic": "P12_MASS_GRAPH_INVALID_CONSTRAINT"
+    }
+  ]
+}

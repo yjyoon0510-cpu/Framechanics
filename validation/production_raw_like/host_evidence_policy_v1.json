@@ -1,0 +1,30 @@
+{
+  "schema_version": "production_raw_like_host_evidence_policy_v1",
+  "evidence_manifest_schema": "production_raw_like_host_evidence_manifest_v1",
+  "host_receipt_schema": "production_raw_like_host_export_receipt_v1",
+  "required_roles": [
+    "RUN_STATE",
+    "TERMINAL_REPORT",
+    "FROZEN_MANIFEST",
+    "SOURCE_BINDING_SUMMARY",
+    "EXECUTION_ENVIRONMENT"
+  ],
+  "host_export_statuses": [
+    "NOT_STAGED",
+    "DEVICE_EXPORT_STAGED",
+    "HOST_EXPORT_INCOMPLETE",
+    "HOST_EVIDENCE_EXPORT_VERIFIED"
+  ],
+  "host_export_required_for_milestone": true,
+  "synthetic_milestone_promotion": {
+    "requires_scientific_milestone_eligible": true,
+    "requires_host_evidence_export_status": "HOST_EVIDENCE_EXPORT_VERIFIED",
+    "forbidden_without_both": true
+  },
+  "scientific_terminal_is_not_host_verification": true,
+  "future_binding_requirements": [
+    "staging_implementation_sha256",
+    "host_exporter_verifier_sha256",
+    "terminal_report_locator_sha256"
+  ]
+}

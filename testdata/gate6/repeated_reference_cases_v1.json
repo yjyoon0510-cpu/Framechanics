@@ -1,0 +1,11 @@
+{
+  "schema_name": "org.framechanics.gate6.repeated_reference_cases",
+  "schema_version": "1.0.0",
+  "sample_rate_hz": 4096,
+  "sample_count": 1024,
+  "cases": [
+    {"case_id": "G6-Q01", "generator": "repeated_damped_tone", "frequency_hz": 512.0, "dampings_per_second": [2.8, 3.0, 3.2], "expected_frequencies_hz": [512.0]},
+    {"case_id": "G6-Q02", "generator": "repeated_two_tone", "frequencies_hz": [512.0, 768.0], "amplitudes": [1.0, 0.7], "repeat_count": 3, "expected_frequencies_hz": [512.0, 768.0]},
+    {"case_id": "G6-Q03", "generator": "changing_contaminated_tones", "frequencies_hz": [340.0, 620.0, 980.0], "declared_contamination": true, "expected_frequencies_hz": []}
+  ]
+}

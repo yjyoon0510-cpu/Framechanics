@@ -1,0 +1,3437 @@
+{
+  "cases": [
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_01",
+      "expected": {
+        "body_count": 1,
+        "identity": "IDENTIFIABLE"
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "anonymous",
+          "body_id": "body_001",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 3,
+          "vy": 0,
+          "x0": 25,
+          "y0": 55
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "anonymous",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 25.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 28.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 31.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 34.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 37.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 40.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 43.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 46.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 49.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 52.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 55.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 58.0,
+          "y": 55.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "one body no occlusion"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_02",
+      "expected": {
+        "body_count": 2,
+        "identity": "IDENTIFIABLE"
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "a",
+          "body_id": "body_001",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 2,
+          "vy": 0,
+          "x0": 20,
+          "y0": 35
+        },
+        {
+          "appearance": "b",
+          "body_id": "body_002",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": -2,
+          "vy": 0,
+          "x0": 130,
+          "y0": 80
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "a",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 20.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 130.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 22.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 128.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 24.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 126.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 26.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 124.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 28.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 122.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 30.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 120.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 32.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 118.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 34.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 116.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 36.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 114.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 38.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 112.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 40.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 110.0,
+          "y": 80.0
+        },
+        {
+          "appearance": "a",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 42.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "b",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 108.0,
+          "y": 80.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "two separated bodies"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_03",
+      "expected": {
+        "body_count": 2,
+        "event_count": 0,
+        "identity": "IDENTIFIABLE"
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "a",
+          "body_id": "body_001",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 7,
+          "vy": 0,
+          "x0": 25,
+          "y0": 45
+        },
+        {
+          "appearance": "b",
+          "body_id": "body_002",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": -7,
+          "vy": 0,
+          "x0": 135,
+          "y0": 55
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "a",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 25.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 135.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 32.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 128.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 39.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 121.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 46.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 114.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 53.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 107.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 60.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 100.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 67.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 93.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 74.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 86.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 81.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 79.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 88.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 72.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 95.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 65.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "a",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 102.0,
+          "y": 45.0
+        },
+        {
+          "appearance": "b",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 58.0,
+          "y": 55.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "distinguishable crossing without contact"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_04",
+      "expected": {
+        "body_count": 2,
+        "identity": "NOT_IDENTIFIABLE",
+        "minimum_top_k": 2
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "same",
+          "body_id": "body_001",
+          "end": 11,
+          "hidden": [
+            5,
+            6
+          ],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 5,
+          "vy": 0,
+          "x0": 30,
+          "y0": 48
+        },
+        {
+          "appearance": "same",
+          "body_id": "body_002",
+          "end": 11,
+          "hidden": [
+            5,
+            6
+          ],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": -5,
+          "vy": 0,
+          "x0": 100,
+          "y0": 48
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "same",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 30.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 100.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 35.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 95.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 40.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 90.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 45.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 85.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 50.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 80.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 65.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 65.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 70.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 60.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 75.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 55.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 80.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 50.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 85.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 45.0,
+          "y": 48.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_001_post"
+          },
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_002_post"
+          },
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_002_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_001_post"
+          },
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_002_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_002_post"
+          }
+        ],
+        "identifiability": "NOT_IDENTIFIABLE",
+        "top_k": [
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_001_post"
+          },
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_002_post"
+          }
+        ]
+      },
+      "title": "indistinguishable crossing"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_05",
+      "expected": {
+        "body_count": 1,
+        "identity": "WEAKLY_IDENTIFIABLE",
+        "uncertainty_non_decreasing": true
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "unique_a",
+          "body_id": "body_001",
+          "end": 11,
+          "hidden": [
+            4,
+            5
+          ],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 4,
+          "vy": 0,
+          "x0": 20,
+          "y0": 65
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "unique_a",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 20.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 24.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 28.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 32.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 44.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 48.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 52.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 56.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 60.0,
+          "y": 65.0
+        },
+        {
+          "appearance": "unique_a",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 64.0,
+          "y": 65.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_001_post"
+          }
+        ],
+        "identifiability": "WEAKLY_IDENTIFIABLE",
+        "top_k": [
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_001_post"
+          }
+        ]
+      },
+      "title": "short uniquely recoverable occlusion"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_06",
+      "expected": {
+        "body_count": 2,
+        "identity": "NOT_IDENTIFIABLE",
+        "minimum_top_k": 2
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "same",
+          "body_id": "body_001",
+          "end": 11,
+          "hidden": [
+            5,
+            6
+          ],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 5,
+          "vy": 0,
+          "x0": 30,
+          "y0": 48
+        },
+        {
+          "appearance": "same",
+          "body_id": "body_002",
+          "end": 11,
+          "hidden": [
+            5,
+            6
+          ],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": -5,
+          "vy": 0,
+          "x0": 100,
+          "y0": 48
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "same",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 30.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 100.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 35.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 95.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 40.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 90.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 45.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 85.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 50.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 80.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 65.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 65.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 70.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 60.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 75.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 55.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 80.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 50.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_001_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 85.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_002_post",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 45.0,
+          "y": 48.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_001_post"
+          },
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_002_post"
+          },
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_002_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_001_post"
+          },
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_002_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_002_post"
+          }
+        ],
+        "identifiability": "NOT_IDENTIFIABLE",
+        "top_k": [
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_001_post"
+          },
+          {
+            "position_residual_px": 0.0,
+            "predecessor": "body_001_pre",
+            "relative_score": 1.0,
+            "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+            "successor": "body_002_post"
+          }
+        ]
+      },
+      "title": "symmetric ambiguous occlusion"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_07",
+      "expected": {
+        "birth": "ENTERED_FRAME",
+        "termination": "LEFT_FRAME"
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "anonymous",
+          "body_id": "body_001",
+          "end": 8,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 5,
+          "vy": 0,
+          "x0": -8,
+          "y0": 35
+        },
+        {
+          "appearance": "anonymous",
+          "body_id": "body_002",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 2,
+          "vx": 4,
+          "vy": 0,
+          "x0": 145,
+          "y0": 75
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "anonymous",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": -8.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": -3.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 2.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 153.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 7.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 157.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 12.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 161.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 17.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 165.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 22.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 169.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 27.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 173.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 32.0,
+          "y": 35.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 177.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 181.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 185.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 189.0,
+          "y": 75.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "entry and exit"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        4,
+        0.0
+      ],
+      "case_id": "case_08",
+      "expected": {
+        "body_count": 0,
+        "false_body_maximum": 1,
+        "global_motion": "TRANSLATION"
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [],
+      "observations": [],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "camera pan"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        2,
+        0.0
+      ],
+      "case_id": "case_09",
+      "expected": {
+        "global_motion_quality": "POOR"
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "anonymous",
+          "body_id": "depth_layer_near",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BACKGROUND_CANDIDATE",
+          "start": 0,
+          "vx": 5,
+          "vy": 0,
+          "x0": 30,
+          "y0": 30
+        },
+        {
+          "appearance": "anonymous",
+          "body_id": "depth_layer_far",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BACKGROUND_CANDIDATE",
+          "start": 0,
+          "vx": 1,
+          "vy": 0,
+          "x0": 90,
+          "y0": 75
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "anonymous",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 30.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 90.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 37.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 93.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 44.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 96.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 51.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 99.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 58.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 102.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 65.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 105.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 72.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 108.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 79.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 111.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 86.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 114.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 93.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 117.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 100.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 120.0,
+          "y": 75.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "depth_layer_near_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_near"
+          ],
+          "visibility": "VISIBLE",
+          "x": 107.0,
+          "y": 30.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "depth_layer_far_pre",
+          "role": "BACKGROUND_CANDIDATE",
+          "supporting_body_ids": [
+            "depth_layer_far"
+          ],
+          "visibility": "VISIBLE",
+          "x": 123.0,
+          "y": 75.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "parallax"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_10",
+      "expected": {
+        "persistent_experimental_body_required": false
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "anonymous",
+          "body_id": "nuisance_001",
+          "end": 11,
+          "hidden": [],
+          "radius": 10,
+          "role": "NUISANCE_MOTION",
+          "start": 0,
+          "vx": 4,
+          "vy": 0,
+          "x0": 20,
+          "y0": 70
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "anonymous",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 20.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 24.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 28.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 32.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 36.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 40.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 44.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 48.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 52.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 56.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 60.0,
+          "y": 70.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "nuisance_001_pre",
+          "role": "NUISANCE_MOTION",
+          "supporting_body_ids": [
+            "nuisance_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 64.0,
+          "y": 70.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "distractor motion"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_11",
+      "expected": {
+        "maximum_permanent_bodies": 1
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "anonymous",
+          "body_id": "body_001",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 3,
+          "vy": 0,
+          "x0": 30,
+          "y0": 55
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "anonymous",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 30.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 33.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 36.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 39.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre_fragment_a",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 42.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre_fragment_b",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 44.0,
+          "y": 57.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_001_pre_fragment_a",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 45.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 5,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 166665,
+          "region_id": "body_001_pre_fragment_b",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 47.0,
+          "y": 57.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 6,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 199998,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 48.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 51.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 54.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 57.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 60.0,
+          "y": 55.0
+        },
+        {
+          "appearance": "anonymous",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 63.0,
+          "y": 55.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "temporary fragmentation"
+    },
+    {
+      "camera_motion_px_per_frame": [
+        0.0,
+        0.0
+      ],
+      "case_id": "case_12",
+      "expected": {
+        "identity": "NOT_IDENTIFIABLE",
+        "visibility_state": "MERGED_OBSERVATION"
+      },
+      "frame_count": 12,
+      "ground_truth_bodies": [
+        {
+          "appearance": "same",
+          "body_id": "body_001",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": 5,
+          "vy": 0,
+          "x0": 30,
+          "y0": 48
+        },
+        {
+          "appearance": "same",
+          "body_id": "body_002",
+          "end": 11,
+          "hidden": [],
+          "radius": 5,
+          "role": "BODY_CANDIDATE",
+          "start": 0,
+          "vx": -5,
+          "vy": 0,
+          "x0": 100,
+          "y0": 48
+        }
+      ],
+      "observations": [
+        {
+          "appearance": "same",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 30.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 0,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 0,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 100.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 35.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 1,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 33333,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 95.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 40.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 2,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 66666,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 90.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 45.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 3,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 99999,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 85.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 50.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 4,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 133332,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 80.0,
+          "y": 48.0
+        },
+        {
+          "frame": 5,
+          "location_interval_radius_px": 8.0,
+          "presentation_time_us": 166665,
+          "region_id": "merged_5",
+          "supporting_body_ids": [
+            "body_001",
+            "body_002"
+          ],
+          "visibility": "MERGED_OBSERVATION",
+          "x": 65.0,
+          "y": 48.0
+        },
+        {
+          "frame": 6,
+          "location_interval_radius_px": 8.0,
+          "presentation_time_us": 199998,
+          "region_id": "merged_6",
+          "supporting_body_ids": [
+            "body_001",
+            "body_002"
+          ],
+          "visibility": "MERGED_OBSERVATION",
+          "x": 65.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 65.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 7,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 233331,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 65.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 70.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 8,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 266664,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 60.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 75.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 9,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 299997,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 55.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 80.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 10,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 333330,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 50.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_001_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_001"
+          ],
+          "visibility": "VISIBLE",
+          "x": 85.0,
+          "y": 48.0
+        },
+        {
+          "appearance": "same",
+          "frame": 11,
+          "location_interval_radius_px": 0.75,
+          "presentation_time_us": 366663,
+          "region_id": "body_002_pre",
+          "role": "BODY_CANDIDATE",
+          "supporting_body_ids": [
+            "body_002"
+          ],
+          "visibility": "VISIBLE",
+          "x": 45.0,
+          "y": 48.0
+        }
+      ],
+      "reference_identity": {
+        "candidates": [],
+        "identifiability": "INSUFFICIENT_DATA",
+        "top_k": []
+      },
+      "title": "temporary merge"
+    }
+  ],
+  "deterministic": true,
+  "schema": "org.framechanics.gate3.synthetic_reference",
+  "score_semantics": "RELATIVE_SCORE_NOT_PROBABILITY",
+  "version": "1.0.0"
+}

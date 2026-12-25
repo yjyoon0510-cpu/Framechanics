@@ -1,0 +1,21 @@
+{
+  "schema_name": "org.framechanics.validation.production_raw_like_campaign_authorization_revision",
+  "schema_version": "1.3.0",
+  "campaign_id": "production_raw_like_v1_3",
+  "campaign_version": "1.3.0",
+  "status": "PREREGISTERED_FROZEN_DEVELOPMENT_ONLY_NOT_EXECUTED",
+  "revision_delta": ["SATISFIABLE_FROZEN_EXECUTION_AUTHORIZATION"],
+  "supersedes_pre_exposure_attempt": {"campaign_id": "production_raw_like_v1_2", "manifest_sha256": "DDD5CDA619AB09A3E945A55897E3C4785BF1700107D67C3F1AE8E81631288AB8", "run_id": "run_20260907_02", "result": "PRE_EXPOSURE_AUTHORIZATION_FAILURE"},
+  "scientific_definition_parent": {"campaign_id": "production_raw_like_v1_2", "campaign_version": "1.2.0", "manifest_asset": "production_raw_like_v1_2.json", "manifest_source": "validation/production_raw_like/production_raw_like_v1_2.json", "manifest_sha256": "DDD5CDA619AB09A3E945A55897E3C4785BF1700107D67C3F1AE8E81631288AB8", "scientific_content": "UNCHANGED"},
+  "execution_authorization": {"execution_authorized": true, "execution_scope": "DEVELOPMENT", "execution_mode": "ONE_SHOT", "maximum_terminal_runs": 1, "campaign_exposure_started": false, "meaning": "Eligible only when explicitly invoked after pre-exposure readiness; authorization never auto-starts exposure."},
+  "held_out_access_authorized": false,
+  "physical_validation_authorized": false,
+  "fixture_freeze_strategy": {"generator_id": "production_raw_like_fixture_generator", "generator_version": "1.1.1", "generator_source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeFixtureGeneratorV11.kt", "generator_source_sha256": "6A4E74AB5146CCBCAFE5D3A563AA58C18EAA55C732E0AE1752ECEAFC0F75765B"},
+  "evaluator": {"version": "1.1.0", "source": "android/app/src/test/java/org/framechanics/app/production/ProductionRawLikeCampaignEvaluatorV11.kt", "source_sha256": "E81FB276B5881453EA4F8DF959470293305BDB73E50CAE1AB42106838786A818"},
+  "production_harness": {"instrumentation_class": "org.framechanics.app.production.ProductionRawMediaInstrumentedTest", "source_sha256": "C273BB56CC2AD61AD12516DF17177D33DD408FCB8FDF4E85A446A6D113DEF4A2", "raw_only": true},
+  "production_resource_binding": {"binding_id": "gate2_association_resource_semantics_v1_1", "source_tree_sha256": "E7665724B9F0545F538E4A7966E889051DB37F93F88CC2E081110BF559F69482"},
+  "execution_runner_binding": {"runner_id": "production_raw_like_campaign_runner", "runner_version": "1.1.0", "runner_source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeCampaignRunnerV13.kt", "runner_source_sha256": "181C9C41EABBB5F39612168A9CC91CDC5EAB53F6777F6D14A31FD211B96FF7AD", "instrumentation_entrypoint": "org.framechanics.app.production.ProductionRawLikeCampaignRunnerV13InstrumentedTest", "android_test_asset": "production_raw_like_v1_3.json"},
+  "scientific_registry": {"core_case_count": 12, "oracle_assertion_count": 36, "metamorphic_comparison_count": 11, "seeds": [52001,52002,52003,52004,52005,52006,52007,52008,52009,52010,52011,52012], "source": "immutable scientific_definition_parent asset"},
+  "global_freezes": {"numeric_camera_covariance": "NUMERIC_CAMERA_COVARIANCE_NOT_ADMISSIBLE_WITH_CURRENT_RAW_EVIDENCE", "valid_refusal_counts_as_pass": true, "stage_depth_is_not_success_metric": true},
+  "freeze_amendment_rule": "Any scientific, authorization-policy, runner, or binding correction requires a new versioned revision; this manifest is never edited during or after execution."
+}

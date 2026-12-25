@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="817.56pt" height="350.759609pt" viewBox="0 0 817.56 350.759609" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 350.759609 
+L 817.56 350.759609 
+L 817.56 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 102.78 111.1775 
+L 228.33 111.1775 
+L 228.33 85.9775 
+L 102.78 85.9775 
+z
+" style="fill: #183748; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="165.555" y="101.175547" transform="rotate(-0 165.555 101.175547)">Fixture</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 228.33 111.1775 
+L 367.83 111.1775 
+L 367.83 85.9775 
+L 228.33 85.9775 
+z
+" style="fill: #183748; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="298.08" y="101.175547" transform="rotate(-0 298.08 101.175547)">Constructed truth</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 367.83 111.1775 
+L 709.605 111.1775 
+L 709.605 85.9775 
+L 367.83 85.9775 
+z
+" style="fill: #183748; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="538.7175" y="101.175547" transform="rotate(-0 538.7175 101.175547)">Test assertion</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 709.605 111.1775 
+L 800.28 111.1775 
+L 800.28 85.9775 
+L 709.605 85.9775 
+z
+" style="fill: #183748; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="754.9425" y="101.175547" transform="rotate(-0 754.9425 101.175547)">RC9 log</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 102.78 136.3775 
+L 228.33 136.3775 
+L 228.33 111.1775 
+L 102.78 111.1775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="115.335" y="126.375156" transform="rotate(-0 115.335 126.375156)">P12 1:1</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 228.33 136.3775 
+L 367.83 136.3775 
+L 367.83 111.1775 
+L 228.33 111.1775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="242.28" y="126.375547" transform="rotate(-0 242.28 126.375547)">ratio 1.0</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 367.83 136.3775 
+L 709.605 136.3775 
+L 709.605 111.1775 
+L 367.83 111.1775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="402.0075" y="126.375547" transform="rotate(-0 402.0075 126.375547)">admitted within declared tolerance/interval</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 709.605 136.3775 
+L 800.28 136.3775 
+L 800.28 111.1775 
+L 709.605 111.1775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="718.6725" y="126.375156" transform="rotate(-0 718.6725 126.375156)">PASS</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 102.78 161.5775 
+L 228.33 161.5775 
+L 228.33 136.3775 
+L 102.78 136.3775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="115.335" y="151.575156" transform="rotate(-0 115.335 151.575156)">P12 2:1</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 228.33 161.5775 
+L 367.83 161.5775 
+L 367.83 136.3775 
+L 228.33 136.3775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="242.28" y="151.575547" transform="rotate(-0 242.28 151.575547)">ratio 2.0</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 367.83 161.5775 
+L 709.605 161.5775 
+L 709.605 136.3775 
+L 367.83 136.3775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="402.0075" y="151.575547" transform="rotate(-0 402.0075 151.575547)">admitted within declared tolerance/interval</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 709.605 161.5775 
+L 800.28 161.5775 
+L 800.28 136.3775 
+L 709.605 136.3775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="718.6725" y="151.575156" transform="rotate(-0 718.6725 151.575156)">PASS</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 102.78 186.7775 
+L 228.33 186.7775 
+L 228.33 161.5775 
+L 102.78 161.5775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="115.335" y="176.775156" transform="rotate(-0 115.335 176.775156)">P12 3:1</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 228.33 186.7775 
+L 367.83 186.7775 
+L 367.83 161.5775 
+L 228.33 161.5775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="242.28" y="176.775547" transform="rotate(-0 242.28 176.775547)">ratio 3.0</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 367.83 186.7775 
+L 709.605 186.7775 
+L 709.605 161.5775 
+L 367.83 161.5775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="402.0075" y="176.775547" transform="rotate(-0 402.0075 176.775547)">admitted within declared tolerance/interval</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 709.605 186.7775 
+L 800.28 186.7775 
+L 800.28 161.5775 
+L 709.605 161.5775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="718.6725" y="176.775156" transform="rotate(-0 718.6725 176.775156)">PASS</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 102.78 211.9775 
+L 228.33 211.9775 
+L 228.33 186.7775 
+L 102.78 186.7775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="115.335" y="201.975547" transform="rotate(-0 115.335 201.975547)">P12 three bodies</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 228.33 211.9775 
+L 367.83 211.9775 
+L 367.83 186.7775 
+L 228.33 186.7775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="242.28" y="201.975547" transform="rotate(-0 242.28 201.975547)">no two-body ratio</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 367.83 211.9775 
+L 709.605 211.9775 
+L 709.605 186.7775 
+L 367.83 186.7775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="402.0075" y="201.975547" transform="rotate(-0 402.0075 201.975547)">explicit ambiguity refusal</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 709.605 211.9775 
+L 800.28 211.9775 
+L 800.28 186.7775 
+L 709.605 186.7775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="718.6725" y="201.975156" transform="rotate(-0 718.6725 201.975156)">PASS</text>
+    </g>
+    <g id="patch_22">
+     <path d="M 102.78 237.1775 
+L 228.33 237.1775 
+L 228.33 211.9775 
+L 102.78 211.9775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="115.335" y="227.175547" transform="rotate(-0 115.335 227.175547)">P22 rebound</text>
+    </g>
+    <g id="patch_23">
+     <path d="M 228.33 237.1775 
+L 367.83 237.1775 
+L 367.83 211.9775 
+L 228.33 211.9775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="242.28" y="227.175547" transform="rotate(-0 242.28 227.175547)">effective e = 0.5</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 367.83 237.1775 
+L 709.605 237.1775 
+L 709.605 211.9775 
+L 367.83 211.9775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="402.0075" y="227.175547" transform="rotate(-0 402.0075 227.175547)">admitted within declared tolerance/interval</text>
+    </g>
+    <g id="patch_25">
+     <path d="M 709.605 237.1775 
+L 800.28 237.1775 
+L 800.28 211.9775 
+L 709.605 211.9775 
+z
+" style="fill: #ffffff; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="718.6725" y="227.175156" transform="rotate(-0 718.6725 227.175156)">PASS</text>
+    </g>
+    <g id="patch_26">
+     <path d="M 102.78 262.3775 
+L 228.33 262.3775 
+L 228.33 237.1775 
+L 102.78 237.1775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_25">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="115.335" y="252.375547" transform="rotate(-0 115.335 252.375547)">P22 two bodies</text>
+    </g>
+    <g id="patch_27">
+     <path d="M 228.33 262.3775 
+L 367.83 262.3775 
+L 367.83 237.1775 
+L 228.33 237.1775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="242.28" y="252.375547" transform="rotate(-0 242.28 252.375547)">no one-body wall model</text>
+    </g>
+    <g id="patch_28">
+     <path d="M 367.83 262.3775 
+L 709.605 262.3775 
+L 709.605 237.1775 
+L 367.83 237.1775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="402.0075" y="252.375547" transform="rotate(-0 402.0075 252.375547)">explicit ambiguity refusal</text>
+    </g>
+    <g id="patch_29">
+     <path d="M 709.605 262.3775 
+L 800.28 262.3775 
+L 800.28 237.1775 
+L 709.605 237.1775 
+z
+" style="fill: #f4f7f7; stroke: #d1dcdd; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_28">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="718.6725" y="252.375156" transform="rotate(-0 718.6725 252.375156)">PASS</text>
+    </g>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="102.78" y="29.4375" transform="rotate(-0 102.78 29.4375)">Constructed media fixtures: recorded device test outcomes</text>
+   </g>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ad5a1a" x="17.28" y="331.3175" transform="rotate(-0 17.28 331.3175)">Logs do not retain exact output values; PASS means the assertion accepted them. Synthetic scenes, not real-world accuracy.</text>
+  </g>
+ </g>
+</svg>

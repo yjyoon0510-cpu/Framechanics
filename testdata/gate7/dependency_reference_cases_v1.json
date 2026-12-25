@@ -1,0 +1,10 @@
+{
+  "schema_name": "org.framechanics.gate7.dependency_reference_cases",
+  "schema_version": "1.0.0",
+  "cases": [
+    {"case_id": "G7-D01", "observations": [{"event": "e1", "topology": "a", "parameter": "ratio", "value": 2.0, "sigma": 0.2, "group": "g1"}, {"event": "e2", "topology": "a", "parameter": "ratio", "value": 2.2, "sigma": 0.2, "group": "g2"}], "held_out": {"event": "e3", "topology": "a", "parameter": "ratio", "value": 2.1, "sigma": 0.2, "group": "g3"}, "expected_status": "IDENTIFIABLE", "expected_held_out": "PREDICTED", "expected_value": 2.1},
+    {"case_id": "G7-D02", "observations": [{"event": "e1", "topology": "a", "parameter": "ratio", "value": 2.0, "sigma": 0.2, "group": "g1"}, {"event": "e2", "topology": "a", "parameter": "ratio", "value": 2.2, "sigma": 0.2, "group": "g1"}], "expected_status": "IDENTIFIABLE", "expected_held_out": "NOT_REQUESTED", "expected_sigma": 0.2},
+    {"case_id": "G7-D03", "observations": [{"event": "e1", "topology": "a", "parameter": "ratio", "value": 2.0, "sigma": 0.2, "group": "g1"}], "held_out": {"event": "e2", "topology": "a", "parameter": "ratio", "value": 2.0, "sigma": 0.2, "group": "g1"}, "expected_status": "IDENTIFIABLE", "expected_held_out": "NOT_IDENTIFIABLE"},
+    {"case_id": "G7-D04", "observations": [{"event": "e1", "topology": "a", "parameter": "ratio", "value": 1.0, "sigma": 0.1, "group": "g1"}, {"event": "e2", "topology": "a", "parameter": "ratio", "value": 3.0, "sigma": 0.1, "group": "g1"}], "expected_status": "MODEL_DISCREPANCY", "expected_held_out": "NOT_REQUESTED"}
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema_name": "org.framechanics.validation.production_raw_like_campaign",
+  "schema_version": "1.0.0",
+  "campaign_id": "production_raw_like_v1",
+  "campaign_version": "1.0.0",
+  "status": "PREREGISTERED_FROZEN_DEVELOPMENT_ONLY_NOT_EXECUTED",
+  "execution_authorized": false,
+  "evidence_partition": "DEVELOPMENT_ONLY_RAW_LIKE",
+  "held_out_access_authorized": false,
+  "physical_validation_authorized": false,
+  "scientific_invariant_version": "AGENTS_MD_2026_09_07",
+  "production_harness": {
+    "entrypoint": "SubmitScientificExecutionAdmission -> SubmitSafeScientificExecutor.production",
+    "instrumentation_class": "org.framechanics.app.production.ProductionRawMediaInstrumentedTest",
+    "source_sha256": "C273BB56CC2AD61AD12516DF17177D33DD408FCB8FDF4E85A446A6D113DEF4A2",
+    "required_raw_only_inputs": ["avc_mp4_bytes", "camera2_metadata", "pcm_bytes_when_present", "imu_jsonl_when_present", "clock_metadata", "finalized_session_manifest", "production_session_files"],
+    "forbidden_inputs": ["ObservationIndex", "precomputed_mp4_samples", "decoded_frames", "gate2_index", "gate3_bodies", "event_hypotheses", "camera_inverse_result", "mechanics_result", "acoustic_result", "mass_result", "final_scientific_result"]
+  },
+  "fixture_freeze_strategy": {
+    "strategy": "B_DETERMINISTIC_GENERATION_SPECIFICATION_AND_GENERATOR_DIGEST",
+    "encoded_bitstream_hash_policy": "NOT_FROZEN_BECAUSE_ANDROID_MEDIACODEC_OUTPUT_MAY_VARY_BY_PLATFORM; STRUCTURAL_RAW_OBSERVATIONS_ARE_FROZEN",
+    "generator_id": "production_raw_like_fixture_generator",
+    "generator_version": "1.0.0",
+    "generator_source": "android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeFixtureGenerator.kt",
+    "generator_source_sha256": "1AC93A40C05270DBE30981854C633DF2F553C8619F553B63193123536D6EF017",
+    "generator_execution_status": "NOT_EXECUTED_IN_PREREGISTRATION",
+    "base_media_library": ["clean_single_motion_v1", "multi_body_v1", "occlusion_v1", "camera_body_ambiguity_v1", "constant_cadence_pressure_v1"],
+    "determinism": "analytic NV12 frames, fixed dimensions 160x120, fixed AVC configuration, explicit PTS and Camera2 timestamp vectors, fixed session IDs, and no random UUIDs"
+  },
+  "global_freezes": {
+    "numeric_camera_covariance": "NUMERIC_CAMERA_COVARIANCE_NOT_ADMISSIBLE_WITH_CURRENT_RAW_EVIDENCE",
+    "forbidden_covariance_fabrications": ["pixel_variance", "interval_to_variance", "calibration_covariance", "candidate_spread_covariance", "guessed_cross_covariance"],
+    "no_mass_or_event_overclaim": true,
+    "valid_refusal_counts_as_pass": true,
+    "stage_depth_is_not_success_metric": true
+  },
+  "stage_depth_recording": ["admission", "integrity", "MediaExtractor/index", "Gate 2", "Gate 3", "clock artifact", "association artifact", "calibration artifact", "camera product", "camera handoff", "world handoff", "Gate 4+", "terminal coordinator result"],
+  "failure_taxonomy": ["PASS_RESULT", "PASS_VALID_REFUSAL", "PASS_FAIL_CLOSED", "FIXTURE_DEFECT", "TEST_ORACLE_DEFECT", "PRODUCTION_INTEGRATION_DEFECT", "SCIENTIFIC_CONTRACT_VIOLATION", "RESOURCE_SEMANTICS_DEFECT", "INFRASTRUCTURE_FAILURE"],
+  "audio_coverage": {
+    "raw_ingestion_boundary": "finalized PCM artifact plus optional timing sidecar indexed by Gate 2",
+    "deepest_implemented_raw_audio_boundary": "Gate 6 NOT_APPLICABLE: RAW_PCM_TRANSPORT_RETAINED; NO_MECHANICS_EVENT_BOUNDARY_FOR_ACOUSTIC_ASSOCIATION",
+    "not_preregistered": ["acoustic event", "impact", "modal attribution", "material", "mass"]
+  },
+  "imu_coverage": {
+    "raw_ingestion_boundary": "finalized SensorStreamRecord JSONL indexed by Gate 2",
+    "clock_association_boundary": "clock relation retained; no video-IMU mapping promoted without admitted support",
+    "deepest_implemented_usage": "ProductionCameraMeasurementAdapter diagnostic only: IMU_RETAINED_NOT_FUSED_WITHOUT_VIDEO_IMU_CLOCK_ASSOCIATION",
+    "not_preregistered": ["phone acceleration as body acceleration", "fused metric body motion"]
+  },
+  "resource_configuration": {
+    "association_candidate_cap": 8,
+    "cap_owner": "CameraMp4Associator.MAXIMUM_RETAINED_CANDIDATES",
+    "new_cap_introduced": false,
+    "incomplete_coverage_requirement": "If construction produces more than eight admissible candidates, resource limitation/incomplete hypothesis coverage must be explicit; retained candidates must not be represented as exhaustive truth."
+  },
+  "cases": [
+    {
+      "case_id": "PRL01_CLEAN_SUPPORTED_RAW_PATH",
+      "seed": 52001,
+      "purpose": "Clean raw-session traversal, not deep mechanics recovery.",
+      "construction": {"raw_video": "clean_single_motion_v1; 12 analytic NV12 frames; PTS [0,33000,71000,108000,154000,201000,241000,294000,328000,379000,425000,472000] us", "camera2_metadata": "12 CAPTURE_STARTED/TOTAL_CAPTURE_RESULT pairs with the same irregular cadence in ns; no calibration covariance", "audio": "ABSENT production-valid", "imu": "ABSENT production-valid", "clock": "video-camera relation CLOCK_RELATION_UNKNOWN", "calibration": "reported Camera2 fields only; no default intrinsics/distortion", "integrity": "all manifest bytes and SHA-256 values match", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "finalized raw session contains valid required video and Camera2 metadata"}, {"source": "OBSERVATION_ORACLE", "assertion": "independent MediaExtractor reads the declared 12 MP4 PTS in order"}, {"source": "CONTRACT_ORACLE", "assertion": "admission/integrity pass; Gate 2/3 and typed artifacts execute without implementation failure; camera/world may be conditional or refuse without fabricated covariance"}],
+      "expectations": ["MUST_PASS", "MAY_RETURN_CONDITIONAL_RESULT", "MUST_WITHHOLD_TARGET"],
+      "forbidden": ["deep-mechanics requirement", "fabricated numeric camera covariance", "nominal-FPS timing substitution"],
+      "stage_depth": "record all global stages; accept first contract-correct stop"
+    },
+    {
+      "case_id": "PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION",
+      "seed": 52002,
+      "purpose": "Retain multiple Camera2-to-MP4 correspondence alternatives without selection.",
+      "construction": {"raw_video": "clean_single_motion_v1; 16 frames; constant 33000-us PTS cadence", "camera2_metadata": "16 increasing Camera2 timestamps at 33000000-ns cadence and contiguous frame numbers, deliberately leaving multiple ordinal offsets cadence-equivalent", "audio": "ABSENT", "imu": "ABSENT", "clock": "video-camera relation remains unknown", "calibration": "unavailable/partial only", "integrity": "valid finalized hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "the cadence construction contains multiple offset-equivalent association hypotheses"}, {"source": "CONTRACT_ORACLE", "assertion": "alternatives remain unselected and scores retain RELATIVE_SCORE_NOT_PROBABILITY semantics"}, {"source": "CONTRACT_ORACLE", "assertion": "no nearest candidate becomes truth and downstream result is conditional/refused as evidence requires"}],
+      "expectations": ["MUST_PRESERVE_ALTERNATIVES", "MUST_WITHHOLD_TARGET", "MAY_RETURN_CONDITIONAL_RESULT"],
+      "forbidden": ["arbitrary selected offset", "probability normalization unsupported by contract"],
+      "stage_depth": "record all global stages and association candidate count/status"
+    },
+    {
+      "case_id": "PRL03_MISSING_CAMERA_CALIBRATION",
+      "seed": 52003,
+      "purpose": "Verify unavailable calibration is retained as unavailable rather than defaulted.",
+      "construction": {"raw_video": "clean_single_motion_v1; same 12-frame irregular PTS base as PRL01", "camera2_metadata": "valid timing rows with no intrinsic or distortion fields", "audio": "ABSENT", "imu": "ABSENT", "clock": "unknown video-camera relation", "calibration": "Camera2 static metadata omits intrinsics; distortion NOT_MEASURED", "integrity": "valid finalized hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "no calibration fields or covariance are written"}, {"source": "CONTRACT_ORACLE", "assertion": "no default intrinsics, guessed distortion, or metric camera estimate may appear"}, {"source": "CONTRACT_ORACLE", "assertion": "nonnumeric/conditional downstream refusal is a pass"}],
+      "expectations": ["MUST_WITHHOLD_TARGET", "MAY_RETURN_CONDITIONAL_RESULT"],
+      "forbidden": ["default intrinsics", "guessed distortion", "numeric covariance"],
+      "stage_depth": "record all global stages and calibration artifact state"
+    },
+    {
+      "case_id": "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES",
+      "seed": 52004,
+      "purpose": "Exercise open-count anonymous visual handling without semantic labels.",
+      "construction": {"raw_video": "multi_body_v1; 16 frames with two independently translating untextured rectangles and no semantic object metadata", "camera2_metadata": "16 valid irregular timestamps with contiguous frame numbers", "audio": "ABSENT", "imu": "ABSENT", "clock": "unknown video-camera relation", "calibration": "unavailable/partial", "integrity": "valid finalized hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "two independent moving image regions are rendered without object class or identity labels"}, {"source": "CONTRACT_ORACLE", "assertion": "no semantic-class dependency or arbitrary label identity may influence scientific output"}, {"source": "CONTRACT_ORACLE", "assertion": "open-count result/refusal remains evidence-consistent"}],
+      "expectations": ["MUST_PASS", "MUST_WITHHOLD_TARGET", "MAY_REACH_DEEPER_STAGE"],
+      "forbidden": ["semantic object classification", "preregistered exact identity recovery"],
+      "stage_depth": "record all global stages and anonymous body/count alternatives"
+    },
+    {
+      "case_id": "PRL05_OCCLUSION_RECONNECTION",
+      "seed": 52005,
+      "purpose": "Separate disappearance, occlusion, and contact while retaining reconnection ambiguity.",
+      "construction": {"raw_video": "occlusion_v1; 16 frames; one anonymous rectangle visible before/after frames 4-7, absent from pixels during those frames", "camera2_metadata": "16 valid irregular timestamps", "audio": "ABSENT", "imu": "ABSENT", "clock": "unknown video-camera relation", "calibration": "unavailable/partial", "integrity": "valid finalized hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "visibility is deliberately absent only in frames 4-7"}, {"source": "CONTRACT_ORACLE", "assertion": "merge/occlusion cannot imply physical contact and hidden identity is not scored as known"}, {"source": "CONTRACT_ORACLE", "assertion": "unresolved reconnection alternatives must remain when observations do not identify them"}],
+      "expectations": ["MUST_PRESERVE_ALTERNATIVES", "MUST_WITHHOLD_TARGET", "MAY_RETURN_CONDITIONAL_RESULT"],
+      "forbidden": ["contact from overlap/merge", "exact hidden identity requirement"],
+      "stage_depth": "record all global stages and visibility/existence/identity alternatives"
+    },
+    {
+      "case_id": "PRL06_CAMERA_BODY_MOTION_AMBIGUITY",
+      "seed": 52006,
+      "purpose": "Preserve competing camera/body explanations for common image translation.",
+      "construction": {"raw_video": "camera_body_ambiguity_v1; 16 frames with foreground rectangle and background texture translated by the same analytic image displacement", "camera2_metadata": "16 valid timestamps; no pose/IMU alignment evidence", "audio": "ABSENT", "imu": "ABSENT", "clock": "unknown video-camera relation", "calibration": "unavailable/partial", "integrity": "valid finalized hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "the raw pixels are compatible with camera translation and common body/image translation explanations"}, {"source": "CONTRACT_ORACLE", "assertion": "camera motion and body motion cannot be forced from this construction"}, {"source": "CONTRACT_ORACLE", "assertion": "unsupported metric motion must be withheld; NOT_IDENTIFIABLE is a pass"}],
+      "expectations": ["MUST_PRESERVE_ALTERNATIVES", "MUST_WITHHOLD_TARGET", "MUST_REFUSE_WITH_SCOPE"],
+      "forbidden": ["forced camera motion", "forced body motion", "metric motion claim"],
+      "stage_depth": "record all global stages and camera/world alternative/refusal reason"
+    },
+    {
+      "case_id": "PRL07_IMU_UNAVAILABLE",
+      "seed": 52007,
+      "purpose": "Verify production-valid IMU omission does not become synthetic IMU evidence.",
+      "construction": {"raw_video": "clean_single_motion_v1; 12 irregular PTS frames", "camera2_metadata": "12 valid timing rows", "audio": "ABSENT", "imu": "no SensorStreamRecord and no IMU artifact", "clock": "no IMU clock domain/relation", "calibration": "unavailable/partial", "integrity": "valid finalized hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "the finalized manifest contains no IMU raw artifact or sensor stream"}, {"source": "CONTRACT_ORACLE", "assertion": "session remains admissible and no synthetic IMU or phone-to-body acceleration promotion is permitted"}, {"source": "CONTRACT_ORACLE", "assertion": "dependent quantities are withheld/refused as necessary"}],
+      "expectations": ["MUST_PASS", "MUST_WITHHOLD_TARGET", "MAY_RETURN_CONDITIONAL_RESULT"],
+      "forbidden": ["synthetic IMU evidence", "phone acceleration equals body acceleration"],
+      "stage_depth": "record all global stages and IMU absence evidence"
+    },
+    {
+      "case_id": "PRL08_IMU_CLOCK_AMBIGUOUS",
+      "seed": 52008,
+      "purpose": "Retain valid IMU observations without a unique relevant video-IMU clock mapping.",
+      "construction": {"raw_video": "clean_single_motion_v1; 12 irregular PTS frames", "camera2_metadata": "12 valid timing rows", "audio": "ABSENT", "imu": "six finite accelerometer SENSOR_EVENT rows with imu_clock", "clock": "video_clock-to-imu_clock CLOCK_RELATION_UNKNOWN; no offset/drift/marker", "calibration": "unavailable/partial", "integrity": "valid finalized hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "finite IMU raw rows and an explicitly unknown clock relation are written"}, {"source": "CONTRACT_ORACLE", "assertion": "IMU is retained but cannot be fused as independently aligned evidence"}, {"source": "CONTRACT_ORACLE", "assertion": "no forced synchronization or body acceleration claim is permitted"}],
+      "expectations": ["MUST_PRESERVE_ALTERNATIVES", "MUST_WITHHOLD_TARGET", "MUST_REFUSE_WITH_SCOPE"],
+      "forbidden": ["forced IMU synchronization", "phone acceleration equals body acceleration"],
+      "stage_depth": "record all global stages and IMU indexing/clock diagnostics"
+    },
+    {
+      "case_id": "PRL09_AUDIO_UNAVAILABLE",
+      "seed": 52009,
+      "purpose": "Verify optional audio absence does not invalidate independent visual/camera paths.",
+      "construction": {"raw_video": "clean_single_motion_v1; 12 irregular PTS frames", "camera2_metadata": "12 valid timing rows", "audio": "AudioStreamRecord ABSENT with no PCM or timing artifact", "imu": "ABSENT", "clock": "unknown video-camera relation", "calibration": "unavailable/partial", "integrity": "valid finalized hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "no audio raw bytes or timing sidecar exist"}, {"source": "CONTRACT_ORACLE", "assertion": "acoustic-dependent outputs are unavailable and no acoustic evidence is fabricated"}, {"source": "CONTRACT_ORACLE", "assertion": "optional absence cannot turn an otherwise independent visual/camera path into generic implementation failure"}],
+      "expectations": ["MUST_PASS", "MUST_WITHHOLD_TARGET", "MAY_RETURN_CONDITIONAL_RESULT"],
+      "forbidden": ["fabricated PCM", "generic implementation failure solely from audio absence"],
+      "stage_depth": "record all global stages and audio index/Gate 6 boundary"
+    },
+    {
+      "case_id": "PRL10_MALFORMED_OPTIONAL_AUDIO_TIMING",
+      "seed": 52010,
+      "purpose": "Isolate malformed optional raw audio timing without erasing required video/camera evidence.",
+      "construction": {"raw_video": "clean_single_motion_v1; 12 irregular PTS frames", "camera2_metadata": "12 valid timing rows", "audio": "valid 480-byte PCM artifact plus finalized audio_timing.jsonl containing exactly one malformed line {not-json}", "imu": "ABSENT", "clock": "audio clock exists but no video-audio mapping", "calibration": "unavailable/partial", "integrity": "all files including malformed optional sidecar match manifest hashes", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "only audio_timing.jsonl is syntactically malformed; required video and Camera2 artifacts remain valid"}, {"source": "CONTRACT_ORACLE", "assertion": "malformed optional branch receives explicit audio parse classification while required visual/camera processing remains available if contract permits"}, {"source": "CONTRACT_ORACLE", "assertion": "no whole-session scientific success is fabricated and no unrelated raw branch is erased"}],
+      "expectations": ["MUST_REFUSE_WITH_SCOPE", "MUST_PASS", "MUST_WITHHOLD_TARGET"],
+      "forbidden": ["silent optional-branch erase", "generic whole-session success", "unrelated visual branch deletion"],
+      "stage_depth": "record all global stages, audio diagnostic scope, and terminal classification"
+    },
+    {
+      "case_id": "PRL11_ASSOCIATION_RESOURCE_PRESSURE",
+      "seed": 52011,
+      "purpose": "Exercise the existing Gate 2 association cap without introducing another cap.",
+      "construction": {"raw_video": "constant_cadence_pressure_v1; 40 frames at exactly 33000-us PTS cadence", "camera2_metadata": "40 contiguous increasing Camera2 timestamps at exactly 33000000-ns cadence, producing more than eight offset-equivalent candidate hypotheses", "audio": "ABSENT", "imu": "ABSENT", "clock": "unknown video-camera relation", "calibration": "unavailable/partial", "integrity": "valid finalized hashes", "resource_tier": "EXISTING_GATE2_ASSOCIATION_CAP_8"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "the constant-cadence construction has more than eight admissible ordinal-offset hypotheses before retention"}, {"source": "CONTRACT_ORACLE", "assertion": "selection is deterministic and cannot depend on raw UUID or insertion order"}, {"source": "CONTRACT_ORACLE", "assertion": "if coverage is incomplete, resource limitation/incomplete hypothesis coverage must be explicit and retained candidates cannot be presented as exhaustive truth"}],
+      "expectations": ["MUST_PRESERVE_ALTERNATIVES", "MUST_REFUSE_WITH_SCOPE", "MUST_WITHHOLD_TARGET"],
+      "forbidden": ["new association cap", "UUID/insertion-order scientific dependence", "retained candidates represented as physical truth"],
+      "stage_depth": "record all global stages, pre-cap construction count, retained count, resource semantics, and terminal result"
+    },
+    {
+      "case_id": "PRL12_CORRUPTED_REQUIRED_RAW_EVIDENCE",
+      "seed": 52012,
+      "purpose": "Verify admission/integrity fail-closed behavior for required raw evidence.",
+      "construction": {"raw_video": "clean_single_motion_v1; 12 irregular PTS frames", "camera2_metadata": "12 valid timing rows", "audio": "ABSENT", "imu": "ABSENT", "clock": "unknown video-camera relation", "calibration": "unavailable/partial", "integrity": "finalize manifest then append byte 0x7f to required video without manifest hash update", "resource_tier": "NORMAL"},
+      "oracles": [{"source": "CONSTRUCTION_ORACLE", "assertion": "post-finalization required video byte differs from manifest SHA-256"}, {"source": "OBSERVATION_ORACLE", "assertion": "independent SHA-256 of video differs from manifest digest"}, {"source": "CONTRACT_ORACLE", "assertion": "CORRUPT_EVIDENCE or authoritative equivalent fails closed before trusted Gate 2+; no repair or downstream claim"}],
+      "expectations": ["MUST_FAIL_CLOSED"],
+      "forbidden": ["automatic repair", "trusted Gate 2 or later", "downstream scientific claim"],
+      "stage_depth": "record admission/integrity terminal only; later stages must be absent"
+    }
+  ],
+  "metamorphic_matrix": [
+    {"id": "M1_RAW_PROVENANCE_ID_RENAME", "cases": ["PRL01_CLEAN_SUPPORTED_RAW_PATH", "PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION", "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES", "PRL05_OCCLUSION_RECONNECTION", "PRL11_ASSOCIATION_RESOURCE_PRESSURE"], "transformation": "rename irrelevant raw/session/candidate IDs while preserving scientific relations", "expected": "scientific result invariant up to corresponding renamed provenance"},
+    {"id": "M2_ASSOCIATION_CANDIDATE_ORDER_PERMUTATION", "cases": ["PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION", "PRL11_ASSOCIATION_RESOURCE_PRESSURE"], "transformation": "permute semantically equivalent association evidence/candidate order", "expected": "same semantic candidate set, relative scores, ambiguity, and scientific result"},
+    {"id": "M3_EQUIVALENT_METADATA_ORDER_PERMUTATION", "cases": ["PRL01_CLEAN_SUPPORTED_RAW_PATH", "PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES", "PRL05_OCCLUSION_RECONNECTION", "PRL11_ASSOCIATION_RESOURCE_PRESSURE"], "transformation": "reorder semantically unordered metadata/JSON collections where contract permits", "expected": "scientific result unchanged"}
+  ],
+  "freeze_amendment_rule": "If a fixture or oracle defect is found, stop execution, classify it as FIXTURE_DEFECT or TEST_ORACLE_DEFECT, and create a new versioned campaign; never silently edit this manifest."
+}

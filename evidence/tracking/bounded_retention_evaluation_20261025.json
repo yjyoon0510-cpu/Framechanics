@@ -1,0 +1,92 @@
+{
+  "schema_version": "framechanics_bounded_hypothesis_retention_evaluation_1.0.0",
+  "evaluator_only": true,
+  "audit_sha256": "F3474341AD4C506C57A8C4CB1B15C3638272B43B5B43826E2C7523A8A674C9DB",
+  "stage_evaluation_sha256": "987BD4FEB59552778EB504FD049BCCE8420D0ED5E93079D52B73703A98DBCA2E",
+  "media_sha256": "620EC7E3D392E09ABF731D637FE0936051AB894AE338423D1B42019279CB5BFD",
+  "policy": {
+    "maximum_candidates": 16,
+    "input_eligible_candidates": 15,
+    "retained_candidates": 15,
+    "truncated": false,
+    "creates_new_observations": false,
+    "uses_frame_difference_fragments": false,
+    "candidate_ids_in_existing_production_score_order": [
+      "p23_region_45",
+      "p23_region_21",
+      "p23_region_40",
+      "p23_region_14",
+      "p23_region_42",
+      "p23_region_29",
+      "p23_region_38",
+      "p23_region_34",
+      "p23_region_2",
+      "p23_region_8",
+      "p23_region_16",
+      "p23_region_36",
+      "p23_region_12",
+      "p23_region_4",
+      "p23_region_19"
+    ]
+  },
+  "recall_comparison": {
+    "reviewed_visible_frames": 7,
+    "p26_single_winner_recall": 0,
+    "bounded_retention_recall": 3,
+    "per_frame": [
+      {
+        "presentation_time_us": 633211,
+        "retained_visible_extent_candidate_ids": [],
+        "retained_candidate_present": false
+      },
+      {
+        "presentation_time_us": 733178,
+        "retained_visible_extent_candidate_ids": [
+          "p23_region_8"
+        ],
+        "retained_candidate_present": true
+      },
+      {
+        "presentation_time_us": 833144,
+        "retained_visible_extent_candidate_ids": [
+          "p23_region_8"
+        ],
+        "retained_candidate_present": true
+      },
+      {
+        "presentation_time_us": 933111,
+        "retained_visible_extent_candidate_ids": [
+          "p23_region_8"
+        ],
+        "retained_candidate_present": true
+      },
+      {
+        "presentation_time_us": 1033078,
+        "retained_visible_extent_candidate_ids": [],
+        "retained_candidate_present": false
+      },
+      {
+        "presentation_time_us": 1299565,
+        "retained_visible_extent_candidate_ids": [],
+        "retained_candidate_present": false
+      },
+      {
+        "presentation_time_us": 1466267,
+        "retained_visible_extent_candidate_ids": [],
+        "retained_candidate_present": false
+      }
+    ]
+  },
+  "selection_failure": {
+    "discarded_winner_alternative_count": 14,
+    "selected_static_track_id": "p23_region_45",
+    "selected_static_track_score": 4694.530130685659,
+    "known_static_track_is_retained_as_anonymous": true,
+    "interpretation": "Retention does not validate or prefer the static track; it prevents that track's score from deleting the other eligible observations."
+  },
+  "upstream_limit": {
+    "earliest_reviewed_frame_without_residual_overlap_us": 633211,
+    "interpretation": "Candidate retention cannot recover a visible-object frame that did not form a residual region. The audit cannot distinguish feature admission, patch survival, or affine residual absorption before that stage because it preserves global link counts, not evaluator-attributed link coordinates."
+  },
+  "scientific_boundary": "Retained entries are anonymous image-motion hypotheses, not physical-body identities, bottle tracks, contacts, restitution, metric velocities, impulses, or mass measurements. Development-only annotations are used only after reconstruction for scoring."
+}

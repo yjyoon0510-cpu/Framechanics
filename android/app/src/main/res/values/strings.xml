@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Framechanics</string>
+    <string name="record">Record</string>
+    <string name="upload">Upload</string>
+    <string name="analyze">Analyze</string>
+    <string name="status_initial">Camera permission is required. Microphone audio is optional but scientifically valuable.</string>
+</resources>

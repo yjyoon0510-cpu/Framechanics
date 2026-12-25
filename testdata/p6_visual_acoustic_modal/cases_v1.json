@@ -1,0 +1,34 @@
+{
+  "schema_version": "framechanics_p6_visual_acoustic_modal_fixture_1.0.0",
+  "purpose": "Independent analytic checks for PTS visual-oscillation and acoustic-frequency compatibility. These cases do not identify an acoustic source, stiffness, modal mass, or whole-object mass.",
+  "cases": [
+    {
+      "id": "compatible_intervals_retained_not_assigned",
+      "audio_video_clock_comparable": true,
+      "visual_frequency_interval_hz": [4.5, 5.5],
+      "acoustic_frequency_interval_hz": [4.7, 5.3],
+      "expected": "COMPATIBLE_UNRESOLVED"
+    },
+    {
+      "id": "disjoint_intervals_refuse_association",
+      "audio_video_clock_comparable": true,
+      "visual_frequency_interval_hz": [4.5, 5.5],
+      "acoustic_frequency_interval_hz": [7.0, 8.0],
+      "expected": "NO_COMPATIBILITY"
+    },
+    {
+      "id": "unresolved_clock_refuses_cross_modal_association",
+      "audio_video_clock_comparable": false,
+      "visual_frequency_interval_hz": [4.5, 5.5],
+      "acoustic_frequency_interval_hz": [4.7, 5.3],
+      "expected": "CLOCK_UNRESOLVED"
+    },
+    {
+      "id": "no_visual_oscillation_refuses_association",
+      "audio_video_clock_comparable": true,
+      "visual_frequency_interval_hz": null,
+      "acoustic_frequency_interval_hz": [4.7, 5.3],
+      "expected": "NO_VISUAL_OBSERVATION"
+    }
+  ]
+}

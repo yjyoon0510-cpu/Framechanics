@@ -1,0 +1,46 @@
+{
+  "schema_name": "org.framechanics.camera.reference_cases",
+  "schema_version": "1.0.0",
+  "intrinsics": {"fx_px": 500.0, "fy_px": 500.0, "cx_px": 320.0, "cy_px": 240.0},
+  "projection_cases": [
+    {
+      "case_id": "static_projection",
+      "world_point": [1.0, 0.0, 5.0],
+      "time_seconds": 0.0,
+      "camera_velocity": [0.0, 0.0, 0.0],
+      "angular_velocity": [0.0, 0.0, 0.0],
+      "expected_pixel": [420.0, 240.0]
+    },
+    {
+      "case_id": "translation_projection",
+      "world_point": [0.0, 0.0, 5.0],
+      "time_seconds": 1.0,
+      "camera_velocity": [1.0, 0.0, 0.0],
+      "angular_velocity": [0.0, 0.0, 0.0],
+      "expected_pixel": [220.0, 240.0]
+    },
+    {
+      "case_id": "pure_rotation_projection",
+      "world_point": [1.0, 0.0, 5.0],
+      "time_seconds": 1.0,
+      "camera_velocity": [0.0, 0.0, 0.0],
+      "angular_velocity": [0.0, 0.1, 0.0],
+      "expected_pixel": [473.24244207781555, 240.0]
+    }
+  ],
+  "rolling_shutter_case": {
+    "exposure_start_us": 1000000,
+    "exposure_duration_us": 10000,
+    "rolling_shutter_skew_us": 20000,
+    "active_rows": 101,
+    "row": 100.0,
+    "expected_interval_seconds": [1.02, 1.03]
+  },
+  "finite_exposure_case": {
+    "world_point": [0.0, 0.0, 5.0],
+    "camera_velocity": [1.0, 0.0, 0.0],
+    "interval_seconds": [1.0, 1.01],
+    "expected_centroid_pixel": [219.5, 240.0],
+    "expected_blur_extent_px": 1.0
+  }
+}

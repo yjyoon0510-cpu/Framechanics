@@ -1,0 +1,105 @@
+{
+  "scope": "Synthetic test media verification only. No Android or physical tests.",
+  "audio_definition": "First decoded sample above 10 percent of peak magnitude, on 48 kHz timeline. Codec dependent.",
+  "video_definition": "Independent color centroid fits excluding 50 ms around closest approach. Only for these renders.",
+  "shared_h264": [
+    "A",
+    "B"
+  ],
+  "shared_aac": [
+    "A",
+    "C",
+    "D"
+  ],
+  "decoded_B_minus_A_s": 0.4,
+  "inputs": {
+    "A": {
+      "sha256": "6bd2b8bf44d5ce18a2938fe7bdf30e70f3b5b5843c018b7b7b29fcab603a5672",
+      "h264_sha256": "4be7759d3cc637ccb0266e2d02bcc1cc82e379810c5d93518fee4eae33b3c858",
+      "aac_sha256": "cd982bd34326f49df1113cf66024d113bf5099f12842fe16ac0f5dd7a6b4825a",
+      "frames": 90,
+      "rms_peak_10ms_interval_ms": [
+        1500,
+        1510
+      ],
+      "decoded_onset_s": 1.500021,
+      "decoded_dominant_Hz": 1000,
+      "minimum_center_gap_s": 1.5,
+      "horizontal_px_per_s_at_640x360": {
+        "teal_before_after": [
+          149.993,
+          30.007
+        ],
+        "orange_before_after": [
+          -90.003,
+          150.01
+        ]
+      },
+      "derived_ideal_teal_over_orange": 2.00036,
+      "derived_speed_ratio_out_over_in": 0.50002
+    },
+    "B": {
+      "sha256": "ff383e35b8975c22731bef894f814df71800f6dbe24fc559b5b4e53716887091",
+      "h264_sha256": "4be7759d3cc637ccb0266e2d02bcc1cc82e379810c5d93518fee4eae33b3c858",
+      "aac_sha256": "9cf87e3d00c3ed8f0b841aeee0d02cd54653bff220f77304e45448f7971926f4",
+      "frames": 90,
+      "rms_peak_10ms_interval_ms": [
+        1900,
+        1910
+      ],
+      "decoded_onset_s": 1.900021,
+      "decoded_dominant_Hz": 1000,
+      "minimum_center_gap_s": 1.5,
+      "horizontal_px_per_s_at_640x360": {
+        "teal_before_after": [
+          149.993,
+          30.007
+        ],
+        "orange_before_after": [
+          -90.003,
+          150.01
+        ]
+      },
+      "derived_ideal_teal_over_orange": 2.00036,
+      "derived_speed_ratio_out_over_in": 0.50002
+    },
+    "C": {
+      "sha256": "00bcf9e8cff43fb9cca182cd289842019ba681952174d61ee050fbb3a861cad5",
+      "h264_sha256": "7698b98f0bfe7be2456589731d94dfd52445fe39f7f1f0ef9efd6e4c9ce40887",
+      "aac_sha256": "cd982bd34326f49df1113cf66024d113bf5099f12842fe16ac0f5dd7a6b4825a",
+      "frames": 90,
+      "rms_peak_10ms_interval_ms": [
+        1500,
+        1510
+      ],
+      "decoded_onset_s": 1.500021,
+      "decoded_dominant_Hz": 1000,
+      "minimum_center_gap_s": 1.5,
+      "horizontal_px_per_s_at_640x360": {
+        "teal_before_after": [
+          149.995,
+          -30.004
+        ],
+        "orange_before_after": [
+          -89.998,
+          90.029
+        ]
+      },
+      "derived_ideal_teal_over_orange": 1.00016,
+      "derived_speed_ratio_out_over_in": 0.50015
+    },
+    "D": {
+      "sha256": "e1748e086c4dbe315ca588ff27f133fa93e3056db445caa413019b3ab018d888",
+      "h264_sha256": "7a963c365f1cd5ea9455d0d6bdea4fa06f296b3154816043c88c085cec30bc58",
+      "aac_sha256": "cd982bd34326f49df1113cf66024d113bf5099f12842fe16ac0f5dd7a6b4825a",
+      "frames": 90,
+      "rms_peak_10ms_interval_ms": [
+        1500,
+        1510
+      ],
+      "decoded_onset_s": 1.500021,
+      "decoded_dominant_Hz": 1000,
+      "max_8bit_channel": 2
+    }
+  }
+}

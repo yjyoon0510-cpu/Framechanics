@@ -1,0 +1,63 @@
+name: Bounded source build and reference checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out publication snapshot
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check archived reference and fixture hashes
+        run: python3 tools/verify_archived_ab.py
+      - name: Set up Java 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947 # v4.4.3
+      - name: Install Android SDK 36
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Build debug APK and lint
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Selected deterministic host tests
+        working-directory: android
+        run: |
+          ./gradlew --no-daemon :app:testDebugUnitTest \
+            --tests org.framechanics.app.p12.P12BodyReconstructionTest \
+            --tests org.framechanics.app.p6.BoundedAcousticAnalyzerTest \
+            --tests org.framechanics.app.p6.P6RmsTimelineTest \
+            --tests org.framechanics.app.p6.P6ProductPresentationTest \
+            --tests org.framechanics.app.p6.P6AnalysisStoreTest \
+            --tests org.framechanics.app.p6.P6ModalObservationAnalyzerTest \
+            --tests org.framechanics.app.p6.P6VisualAcousticModalFusionTest \
+            --tests org.framechanics.app.p6.P7BoundedTwoPassPlannerTest \
+            --tests org.framechanics.app.p22.P22WallImpactEngineTest \
+            --tests org.framechanics.app.p23.P23DominantMotionAssemblerTest \
+            --tests org.framechanics.app.ui.ProductNavigationStateTest \
+            --tests org.framechanics.app.gate3.motion.MotionEvidenceBuilderTest \
+            --tests org.framechanics.app.gate3.visual.StridedLumaSamplerTest
+      - name: Upload debug APK
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: framechanics-snapshot-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+# This is a selected source/build gate. It does not run device instrumentation,
+# the omitted private-evidence tests, or the unreconciled complete JVM suite.
+# It has not run remotely as of preparation of this source snapshot.

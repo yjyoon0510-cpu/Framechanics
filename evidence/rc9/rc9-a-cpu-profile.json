@@ -1,0 +1,25 @@
+{
+  "schema_name": "org.framechanics.validation.device_cpu_profile",
+  "schema_version": "1.0.0",
+  "date_local": "2026-12-18",
+  "candidate": "0.9.0-release-candidate.9",
+  "version_code": 42,
+  "device_model": "Nokia C300",
+  "input": "synthetic A.mp4 imported through normal Android picker",
+  "method": "simpleperf cpu-cycles sampling of the installed debuggable application during a fresh Analyze run",
+  "sampling_duration_seconds": 65,
+  "samples": 6485,
+  "lost_samples": 0,
+  "self_overhead_percent": {
+    "art_jni_trampoline": 18.86,
+    "GrayFrame.value": 5.60,
+    "SparseFeatureTracker.patchResidual": 2.90,
+    "java.lang.String.indexOf": 2.85,
+    "org.json.JSONTokener.nextCleanInternal": 1.50,
+    "java.nio.DirectByteBuffer.get": 0.68,
+    "StridedLumaSampler.sample": 0.60,
+    "BoundedAcousticAnalyzer.analyzeWithRmsTimeline": 0.32
+  },
+  "interpretation": "The largest named production visual costs are sampled-pixel access and sparse feature patch comparison. The sampler changed in RC9 is 0.60% of self samples. JNI and string/JSON work are also substantial, but the unexpanded JNI symbol is not attributable to one stage. These self percentages are not an additive end-to-end stage timing breakdown; this one profiled run cannot justify another safe production optimization before portfolio freeze.",
+  "release_decision": "Retain verified RC9 code and disclose observed 44-64 second bright-scene analysis time."
+}

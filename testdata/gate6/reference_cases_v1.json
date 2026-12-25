@@ -1,0 +1,14 @@
+{
+  "schema_name": "org.framechanics.gate6.reference_cases",
+  "schema_version": "1.0.0",
+  "sample_rate_hz": 4096,
+  "sample_count": 1024,
+  "cases": [
+    {"case_id": "G6-R01", "generator": "silence", "expected_frequencies_hz": []},
+    {"case_id": "G6-R02", "generator": "damped_tone", "frequency_hz": 512.0, "damping_per_second": 3.0, "expected_frequencies_hz": [512.0]},
+    {"case_id": "G6-R03", "generator": "two_tone", "frequencies_hz": [512.0, 768.0], "amplitudes": [1.0, 0.7], "expected_frequencies_hz": [512.0, 768.0]},
+    {"case_id": "G6-R04", "generator": "tone_with_unrelated_transient", "frequency_hz": 512.0, "transient_sample_index": 320, "transient_amplitude": 50.0, "expected_frequencies_hz": [512.0], "minimum_transient_count": 1},
+    {"case_id": "G6-R05", "generator": "broadband_noise_lcg", "seed": 6007, "expected_frequencies_hz": []},
+    {"case_id": "G6-R06", "generator": "tone_with_speech_like_proxy", "frequency_hz": 512.0, "proxy_frequencies_hz": [184.0, 268.0, 372.0], "proxy_amplitudes": [0.25, 0.20, 0.15], "declared_contamination": "SPEECH_LIKE_SYNTHETIC_PROXY", "expected_frequencies_hz": [512.0]}
+  ]
+}

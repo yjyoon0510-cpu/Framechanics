@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="Framechanics P8 fixture">
+        <provider
+            android:name=".P8FixtureProvider"
+            android:authorities="org.framechanics.fixture.p8fixtures"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

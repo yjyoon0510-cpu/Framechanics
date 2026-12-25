@@ -1,0 +1,31 @@
+{
+  "schema_name": "org.framechanics.validation.production_raw_like_campaign",
+  "schema_version": "1.1.0",
+  "campaign_id": "production_raw_like_v1_1",
+  "campaign_version": "1.1.0",
+  "status": "PREREGISTERED_FROZEN_DEVELOPMENT_ONLY_NOT_EXECUTED",
+  "execution_authorized": false,
+  "supersedes_immutable_evidence": {"campaign_id":"production_raw_like_v1","manifest_sha256":"7B3714719D3B65950C762B6D93C6CA2EAEDC303945ABFC77D5B361CBCED8BDBB","terminal_report_sha256":"24E484490B8D15624C1EFB8F2BC315C8061BD37876D6C9CFAD4AA3AFD7EB7208"},
+  "evidence_partition": "DEVELOPMENT_ONLY_RAW_LIKE",
+  "held_out_access_authorized": false,
+  "physical_validation_authorized": false,
+  "fixture_freeze_strategy": {"strategy":"B_DETERMINISTIC_GENERATION_SPECIFICATION_AND_GENERATOR_DIGEST","generator_id":"production_raw_like_fixture_generator","generator_version":"1.1.1","generator_source":"android/app/src/androidTest/java/org/framechanics/app/production/ProductionRawLikeFixtureGeneratorV11.kt","generator_source_sha256":"6A4E74AB5146CCBCAFE5D3A563AA58C18EAA55C732E0AE1752ECEAFC0F75765B","encoded_bitstream_hash_policy":"STRUCTURAL_RAW_OBSERVATIONS_FROZEN_NOT_MEDIACODEC_BYTES"},
+  "evaluator": {"version":"1.1.0","source":"android/app/src/test/java/org/framechanics/app/production/ProductionRawLikeCampaignEvaluatorV11.kt","source_sha256":"E81FB276B5881453EA4F8DF959470293305BDB73E50CAE1AB42106838786A818","rule":"eligible status is any status except NOT_STARTED; select greatest repository lifecycle rank; rejected integrity remains ADMISSION_INTEGRITY"},
+  "production_harness": {"instrumentation_class":"org.framechanics.app.production.ProductionRawMediaInstrumentedTest","source_sha256":"C273BB56CC2AD61AD12516DF17177D33DD408FCB8FDF4E85A446A6D113DEF4A2","raw_only":true},
+  "resource_semantics": {"version":"1.1.0","candidate_cap":8,"coverage_rule":"INCOMPLETE_HYPOTHESIS_COVERAGE only when authoritative pre-cap reporting set exceeds 8; exactly 8 is COMPLETE","resource_status":"RESOURCE_LIMITED","no_selection":true,"scores":"RELATIVE_SCORE_NOT_PROBABILITY","production_source_binding_id":"gate2_association_resource_semantics_v1_1"},
+  "production_resource_binding": {"binding_id":"gate2_association_resource_semantics_v1_1","algorithm":"SHA-256 of LF-joined lexicographically sorted path:SHA256 rows","source_tree_sha256":"E7665724B9F0545F538E4A7966E889051DB37F93F88CC2E081110BF559F69482","sources":["android/app/src/main/java/org/framechanics/app/gate2/association/CameraMp4Associator.kt","android/app/src/main/java/org/framechanics/app/gate2/contract/Gate2Contract.kt","android/app/src/main/java/org/framechanics/app/gate2/contract/ObservationIndexJsonCodec.kt","android/app/src/main/java/org/framechanics/app/production/ProductionCameraMeasurementAdapter.kt","android/app/src/main/java/org/framechanics/app/production/ProductionRawEvidenceAdapter.kt","android/app/src/main/java/org/framechanics/app/production/ProductionRawPipeline.kt","android/app/src/main/java/org/framechanics/app/production/ProductionTypedCameraEvidence.kt"]},
+  "global_freezes": {"numeric_camera_covariance":"NUMERIC_CAMERA_COVARIANCE_NOT_ADMISSIBLE_WITH_CURRENT_RAW_EVIDENCE","valid_refusal_counts_as_pass":true,"stage_depth_is_not_success_metric":true},
+  "core_cases": [
+    {"id":"PRL01_CLEAN_SUPPORTED_RAW_PATH","seed":52001},{"id":"PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION","seed":52002},{"id":"PRL03_MISSING_CAMERA_CALIBRATION","seed":52003},{"id":"PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES","seed":52004},{"id":"PRL05_OCCLUSION_RECONNECTION","seed":52005},{"id":"PRL06_CAMERA_BODY_MOTION_AMBIGUITY","seed":52006},{"id":"PRL07_IMU_UNAVAILABLE","seed":52007},{"id":"PRL08_IMU_CLOCK_AMBIGUOUS","seed":52008},{"id":"PRL09_AUDIO_UNAVAILABLE","seed":52009},{"id":"PRL10_MALFORMED_OPTIONAL_AUDIO_TIMING","seed":52010},{"id":"PRL11_ASSOCIATION_RESOURCE_PRESSURE","seed":52011,"requirement":"actual truncation must surface scoped RESOURCE_LIMITED/INCOMPLETE_HYPOTHESIS_COVERAGE; retained alternatives not exhaustive"},{"id":"PRL12_CORRUPTED_REQUIRED_RAW_EVIDENCE","seed":52012}
+  ],
+  "oracle_contract": {"assertion_count":36,"v1_semantic_contract":"retained unchanged except corrected deepest-stage evaluator rule","forbidden":"no post-output expectation tuning"},
+  "contract_inheritance": {"source_manifest":"validation/production_raw_like/production_raw_like_v1.json","source_manifest_sha256":"7B3714719D3B65950C762B6D93C6CA2EAEDC303945ABFC77D5B361CBCED8BDBB","retained_case_contract":"all 12 raw constructions, oracle classes/assertions, expected properties, forbidden behavior, valid-refusal scoring, stage-depth recording, and failure taxonomy","permitted_v1_1_differences":["corrected resource-coverage representation","raw-only M1-M3 construction support","corrected deepest-stage evaluator rule"]},
+  "stage_depth_recording": ["admission","integrity","MediaExtractor/index","Gate 2","Gate 3","clock artifact","association artifact","calibration artifact","camera product","camera handoff","world handoff","Gate 4+","terminal coordinator result"],
+  "metamorphic_matrix": [
+    {"id":"M1_RAW_PROVENANCE_ID_RENAME","transform":"M1_PROVENANCE_ID_RENAME","cases":["PRL01_CLEAN_SUPPORTED_RAW_PATH","PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION","PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES","PRL05_OCCLUSION_RECONNECTION","PRL11_ASSOCIATION_RESOURCE_PRESSURE"]},
+    {"id":"M2_ASSOCIATION_CANDIDATE_ORDER_PERMUTATION","transform":"M2_ASSOCIATION_METADATA_ORDER","cases":["PRL02_AMBIGUOUS_CAMERA2_MP4_ASSOCIATION","PRL11_ASSOCIATION_RESOURCE_PRESSURE"]},
+    {"id":"M3_EQUIVALENT_METADATA_ORDER_PERMUTATION","transform":"M3_UNORDERED_METADATA_ORDER","cases":["PRL01_CLEAN_SUPPORTED_RAW_PATH","PRL04_MULTIPLE_ANONYMOUS_MOVING_BODIES","PRL05_OCCLUSION_RECONNECTION","PRL11_ASSOCIATION_RESOURCE_PRESSURE"]}
+  ],
+  "metamorphic_comparison_count": 11,
+  "freeze_amendment_rule":"Stop and version a new revision for any fixture/oracle defect; never edit this manifest during evaluation."
+}

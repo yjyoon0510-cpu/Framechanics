@@ -1,0 +1,47 @@
+{
+  "schema_name": "org.framechanics.validation.harsh_scene_adapter_field_audit",
+  "schema_version": "1.1.0",
+  "campaign_revision": "1.7.0",
+  "inherits_boundary": "testdata/harsh_scene/adapter_field_audit_v1_6.json",
+  "allowed_top_level_fields": {
+    "schema_name": "DERIVED_EVALUATION_ONLY",
+    "schema_version": "DERIVED_EVALUATION_ONLY",
+    "partition": "PASS_THROUGH_PRODUCTION",
+    "pipeline_version": "PASS_THROUGH_PRODUCTION",
+    "adapter_version": "DERIVED_EVALUATION_ONLY",
+    "scenes": "PASS_THROUGH_PRODUCTION",
+    "oracle_paths_accessed": "DERIVED_EVALUATION_ONLY"
+  },
+  "allowed_scene_fields": {
+    "scene_id": "PASS_THROUGH_PRODUCTION",
+    "seed": "PASS_THROUGH_PRODUCTION",
+    "family": "PASS_THROUGH_PRODUCTION",
+    "input_sha256": "DERIVED_EVALUATION_ONLY",
+    "evidence_class": "PASS_THROUGH_PRODUCTION",
+    "stages": "PASS_THROUGH_PRODUCTION",
+    "adapter_record": "DERIVED_EVALUATION_ONLY"
+  },
+  "allowed_stage_fields": {
+    "status": "PASS_THROUGH_PRODUCTION",
+    "product": "PASS_THROUGH_PRODUCTION",
+    "result_node_id": "PASS_THROUGH_PRODUCTION",
+    "result_sha256": "PASS_THROUGH_PRODUCTION",
+    "lineage_summary": "PASS_THROUGH_PRODUCTION",
+    "explicit_refusal": "PASS_THROUGH_PRODUCTION",
+    "validation_time_contract": "VALIDATION_ADAPTER_PROVENANCE_NO_ORACLE"
+  },
+  "evaluation_only_fields": [
+    "anonymous_fragment_oracle_join",
+    "oracle_equivalence_partitions",
+    "uncertainty_ledger",
+    "metamorphic_comparison",
+    "determinism_field_classification"
+  ],
+  "forbidden_synthesized_production_metric_fields": [
+    "expected_categories", "categories", "passed", "classification",
+    "hypothesis_survival", "oracle_compatibility", "ambiguity_or_refusal_retained",
+    "false_confidence_collapse", "first_divergence", "safety", "numeric_values"
+  ],
+  "pass_fail_influence_allowed": false,
+  "production_receives_oracle_join": false
+}

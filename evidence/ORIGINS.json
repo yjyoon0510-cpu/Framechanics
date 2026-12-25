@@ -1,0 +1,275 @@
+[
+  {
+    "path": "evidence/development/diff-acoustic-rms-timeline.patch",
+    "origin": "git:8de5905^..8de5905 paths=android/app/src/main/java/org/framechanics/app/p6/P6RmsTimeline.kt,android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt",
+    "sha256": "F365B5143306F372E436066F9D4930BF07B4647FA53EBAF0668A8D18B4715F0B",
+    "significance": "Actual RC8 production change exposing bounded RMS timeline data.",
+    "evidence_class": "implementation",
+    "treatment": "new evidence guide or exact Git patch"
+  },
+  {
+    "path": "evidence/development/diff-near-black-refusal.patch",
+    "origin": "git:0e94a64^..0e94a64 paths=android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt,android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualActivitySampler.kt",
+    "sha256": "0BF95985CE80866CE5D5AE4BA37D7B34F8C36CCA60C34076637B24D7001EEDD6",
+    "significance": "Actual production correction to withhold visual inference for near-black video.",
+    "evidence_class": "implementation",
+    "treatment": "new evidence guide or exact Git patch"
+  },
+  {
+    "path": "evidence/development/diff-rc9-direct-luma.patch",
+    "origin": "git:a453352^..a453352 paths=android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualTrackletExtractor.kt",
+    "sha256": "FCE8965E043EE39977C2C6E7F3853141A2AD943FF244253ED94D16B2649373D9",
+    "significance": "Actual RC9 source diff replacing full-frame Y copy with direct analysis-raster sampling.",
+    "evidence_class": "implementation",
+    "treatment": "new evidence guide or exact Git patch"
+  },
+  {
+    "path": "evidence/development/RC6-analysis-interface.png",
+    "origin": "repo:archive/local/standalone-build-results/release-candidates/RC6-device/analysis-in-progress.png",
+    "sha256": "8A8FC975D2086F48766485C238A7DA79F2ADB40AE2A392DA313DD0A48BD9E572",
+    "significance": "Original pre-RC9 phone UI during recording/finalizing; original screenshot, not a mockup.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/development/RC6-results-interface.png",
+    "origin": "repo:archive/local/standalone-build-results/release-candidates/RC6-device/completed-results.png",
+    "sha256": "6606BEA52A21D985A4603AD2EFC8C17C9CC0779024E87C8E8FB8A520D092F029",
+    "significance": "Original pre-RC9 Results screen showing acoustic observations and low-light visual refusal.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/tracking/manual_visible_object_annotations_v1.json",
+    "origin": "repo:validation/evidence/real_object_discovery/20261025_bottle_development_evaluator/manual_visible_object_annotations_v1.json",
+    "sha256": "98866E5715F9D70A92063969B588504E45F72BF3A793E71F39E37D60F0E07085",
+    "significance": "Independent manual visible-bottle annotations for seven positive frames and negative controls.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/tracking/evaluation_report_v1.json",
+    "origin": "repo:validation/evidence/real_object_discovery/20261025_bottle_development_evaluator/evaluation_report_v1.json",
+    "sha256": "3D067B01790257166FE4B3FA5147B43AEE80C7913C5DF04380127515D03C2354",
+    "significance": "Scores P26 selected track: 0/7 visible-frame recall and two static-door samples.",
+    "evidence_class": "unresolved claim",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/tracking/p26_stage_audit_detailed_20261025.json",
+    "origin": "repo:validation/evidence/real_object_discovery/20261025_bottle_development_evaluator/p26_stage_audit_detailed_20261025.json",
+    "sha256": "1806F12BDB42A9DFAF14356AA633488166A97B060A3EF71467108EAB0E219E90",
+    "significance": "Original detailed P26 Android-stage numeric audit.",
+    "evidence_class": "unresolved claim",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/tracking/bounded_retention_evaluation_20261025.json",
+    "origin": "repo:validation/evidence/real_object_discovery/20261025_bottle_development_evaluator/bounded_retention_evaluation_20261025.json",
+    "sha256": "66AB4DC89EE3CBB788B7CB9D7BB85C665C12AD2F374152357F0184BE733F05C1",
+    "significance": "Evaluator-only 15-candidate retention: 3/7 positive-frame overlap; not production integration.",
+    "evidence_class": "unresolved claim",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/tracking/P27-original-feature-attribution-audit.json",
+    "origin": "repo:archive/local/standalone-build-results/P27Audit/20261025_reused_exact_test_apk/p27_feature_attribution_audit.json",
+    "sha256": "2FC81EEFFCB1A2B43295E5C2356F5724D583F3B9C93E6538FE0EFA6001419BAA",
+    "significance": "Original full P27 feature/link/region stage audit on the preserved recording.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/tracking/P27-original-feature-attribution-evaluation.json",
+    "origin": "repo:archive/local/standalone-build-results/P27Audit/20261025_reused_exact_test_apk/p27_feature_attribution_evaluation.json",
+    "sha256": "9983F03FB4ADC80FE826483137B786EEDBE04FEAAA44B7EC3DE1C147DD3D60A4",
+    "significance": "Original evaluator stage attrition: 7 visible frames, 3 eligible-candidate frames, 0 final-selected frames.",
+    "evidence_class": "unresolved claim",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/tracking/P26-original-candidate-contact-sheet.png",
+    "origin": "repo:archive/local/standalone-build-results/P26/20261025_003914/real-world-visual-diagnostic/candidate-contact-sheet.png",
+    "sha256": "BAE737CA0C9D491A977CE03D9917890D6A21CEF9DE2917D3B99DC605F2060E9E",
+    "significance": "Original candidate overlay contact sheet from the bottle recording, including background selections.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/tracking/temporal-foreground-exploratory-overlay.png",
+    "origin": "repo:validation/evidence/real_object_discovery/20261025_bottle_development_evaluator/temporal_foreground_exploration_v1_top_candidates_overlay.png",
+    "sha256": "73A6AB2B348DCB1EA5B87FF7D99EF3D4CFBCBB7D9BEF3334A69A0E8504965648",
+    "significance": "Original exploratory region overlay; not production tracking evidence.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/RC9-A-Results-screen.png",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/evidence/RC9-A-results.png",
+    "sha256": "940AD5A82600AF8EC4BE398670B5D5E624584A8AE6CB526B1B634C6AD4CAED3E",
+    "significance": "Original Nokia RC9 Results screenshot for synthetic clip A; actual application UI.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/RC9-B-Results-screen.png",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/evidence/RC9-B-results.png",
+    "sha256": "3A6A13CE2E5E0E16618545342C4F25D913105A5ED10E40C78ABBA96A6C9C04D4",
+    "significance": "Original Nokia RC9 Results screenshot for synthetic clip B; actual application UI.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/RC9-C-Results-screen.png",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/evidence/RC9-C-results.png",
+    "sha256": "0B6AB56F89F519D6BC2A6584CB28088AFA2146518913F663CC32D19902F17210",
+    "significance": "Original Nokia RC9 Results screenshot for synthetic clip C; actual application UI.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/RC9-D-Results-screen.png",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/evidence/RC9-D-dark-refusal.png",
+    "sha256": "27E9BFD8B40C6F8A1E06ACAB3DF827B7BEE7EA304E802B9E94A32664C5971950",
+    "significance": "Original Nokia RC9 Results screenshot for synthetic clip D; actual application UI.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/RC9-A-B-C-D-RESULTS.md",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/RESULTS.md",
+    "sha256": "75663B03DD6E6FD4B659724D98DD484526FF5AE1C4EFA1C7D40035E36C62974B",
+    "significance": "Actual RC9 numerical output audit compared with independent synthetic references; explicitly separates them.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/physics/P12MassRatioMediaEndToEndTest-RC9-device-log.txt",
+    "origin": "repo:archive/local/standalone-build-results/P34-device-tests/20261218/org_framechanics_app_p12_P12MassRatioMediaEndToEndTest.txt",
+    "sha256": "FA69A09F7F6E3E980863AE42C4E43FB3C9FF01FAC8D2047BEB77B2C15CF15C4A",
+    "significance": "Original RC9 device log showing selected synthetic fixture tests passed.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/physics/P22WallImpactMediaEndToEndTest-RC9-device-log.txt",
+    "origin": "repo:archive/local/standalone-build-results/P34-device-tests/20261218/org_framechanics_app_p22_P22WallImpactMediaEndToEndTest.txt",
+    "sha256": "858739966C7D8FC3A36E2BCFC7335903D83431B2F9F55361FDD2CD2B44463634",
+    "significance": "Original RC9 device log showing selected synthetic fixture tests passed.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/RC9-device-validation.json",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/RC9-device-validation.json",
+    "sha256": "E952376A7AF62DD22F6AEBBCD2DCCD94EAFD7C380E43B350FFE87A98467EFF63",
+    "significance": "RC9 package, signer, selected tests, elapsed time, memory samples, and preservation receipt.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/RC9-device-tests-summary.json",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/RC9-device-tests-summary.json",
+    "sha256": "CD678F2A3AE945EB98C6B85299776D421BD07D1008C8732D8C9969791B0EC4B7",
+    "significance": "Class-by-class 24-test selected instrumentation receipt.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/VALIDATION_PERFORMANCE.md",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/VALIDATION_PERFORMANCE.md",
+    "sha256": "4C051CBFC9F7069204D6969105B953D66862A354220A77CFB7A11A0BE2B37C67",
+    "significance": "Measured RC8/RC9 timing, sample memory, CPU profile and unresolved complete-suite failures.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/P34-build-receipt-path-sanitized-extract.json",
+    "origin": "repo:archive/local/standalone-build-results/P34/20261218_124702/result.json",
+    "sha256": "BF7364A1D686CCC4838E650EC77C7713AA16367B1F4385039B0794376E29BB16",
+    "significance": "Path-sanitized exact-field extract from original P34 build receipt; original SHA recorded.",
+    "evidence_class": "physical observation",
+    "treatment": "new evidence guide or exact Git patch"
+  },
+  {
+    "path": "evidence/rc9/RC9-History-restored-D.png",
+    "origin": "downloads:Framechanics_FINAL_Portfolio/evidence/RC9-history-restored-D.png",
+    "sha256": "2AF3923A56A9EEA7B7E5E818E8C26BE587DACABFAB79299F86B02635DDB546BB",
+    "significance": "Original Nokia screenshot of reopening synthetic D from History after lifecycle restoration.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "evidence/rc9/rc9-a-cpu-profile.json",
+    "origin": "repo:validation/performance/rc9_a_cpu_profile.json",
+    "sha256": "804FC44A4B8692F9310FBDFEF60AC4A0AB4CD79A57C0955E31B97D598B0C0290",
+    "significance": "Actual Nokia CPU-cycle sample summary; self percentages are not stage wall times.",
+    "evidence_class": "physical observation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "testdata/synthetic_abcd/media/A.mp4",
+    "origin": "downloads:Framechanics_Finish/media/A.mp4",
+    "sha256": "6BD2B8BF44D5CE18A2938FE7BDF30E70F3B5B5843C018B7B7B29FCAB603A5672",
+    "significance": "Original supplied synthetic A.mp4 input; not a physical experiment.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "testdata/synthetic_abcd/media/B.mp4",
+    "origin": "downloads:Framechanics_Finish/media/B.mp4",
+    "sha256": "FF383E35B8975C22731BEF894F814DF71800F6DBE24FC559B5B4E53716887091",
+    "significance": "Original supplied synthetic B.mp4 input; not a physical experiment.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "testdata/synthetic_abcd/media/C.mp4",
+    "origin": "downloads:Framechanics_Finish/media/C.mp4",
+    "sha256": "00BCF9E8CFF43FB9CCA182CD289842019BA681952174D61EE050FBB3A861CAD5",
+    "significance": "Original supplied synthetic C.mp4 input; not a physical experiment.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "testdata/synthetic_abcd/media/D.mp4",
+    "origin": "downloads:Framechanics_Finish/media/D.mp4",
+    "sha256": "E1748E086C4DBE315CA588FF27F133FA93E3056DB445CAA413019B3AB018D888",
+    "significance": "Original supplied synthetic D.mp4 input; not a physical experiment.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "testdata/synthetic_abcd/verification/encoded_inputs.json",
+    "origin": "downloads:Framechanics_Finish/verification/encoded_inputs.json",
+    "sha256": "62217F56E4F0E771F1F92FD8C981D6364A4ABA84A71A393B9AFF8CDBCAB6048B",
+    "significance": "Original independent synthetic input specification or verification utility.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "testdata/synthetic_abcd/verification/check_inputs.py",
+    "origin": "downloads:Framechanics_Finish/verification/check_inputs.py",
+    "sha256": "F58C54F6A4D8191187794FE6E981F63F0FA423BDDC242E1D9A3C188AD8912C2D",
+    "significance": "Original independent synthetic input specification or verification utility.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "testdata/synthetic_abcd/verification/make_inputs.py",
+    "origin": "downloads:Framechanics_Finish/verification/make_inputs.py",
+    "sha256": "867E9686C739F0A65255A1EFB2777557DD933F3DD5D5186BBC017D72477CCC8E",
+    "significance": "Original independent synthetic input specification or verification utility.",
+    "evidence_class": "synthetic validation",
+    "treatment": "byte-identical copy"
+  },
+  {
+    "path": "testdata/synthetic_abcd/ORIGINAL_KIT_README.md",
+    "origin": "downloads:Framechanics_Finish/README.md",
+    "sha256": "7BAF76CCB10FD6938E239D64A4EFA92B6E25B6840D2EC357591578C44D7AF2F3",
+    "significance": "Original kit description, limitations, and AI-assistance statement.",
+    "evidence_class": "synthetic validation",
+    "treatment": "Original retained outside this public snapshot; omitted local agent instructions and absent-file references. See testdata/synthetic_abcd/KIT_PROVENANCE.md.",
+    "included": false
+  }
+]

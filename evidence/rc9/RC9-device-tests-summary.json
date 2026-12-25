@@ -1,0 +1,82 @@
+﻿{
+    "candidate":  "RC9",
+    "deviceModel":  "Nokia C300",
+    "classes":  8,
+    "tests":  24,
+    "passed":  24,
+    "failed":  0,
+    "classResults":  [
+                         {
+                             "class":  "org.framechanics.app.p6.P8ImportedMediaEndToEndTest",
+                             "startUtc":  "2026-12-18T18:03:06.8197456Z",
+                             "exitCode":  0,
+                             "reportedTests":  5,
+                             "passed":  true,
+                             "log":  "org_framechanics_app_p6_P8ImportedMediaEndToEndTest.txt",
+                             "sha256":  "2CC7B0E0A8A07CF4D2410203A34C91A99B9C2B4CB6E69DFE8A77CE8D0DC97654"
+                         },
+                         {
+                             "class":  "org.framechanics.app.p12.P12MassRatioMediaEndToEndTest",
+                             "startUtc":  "2026-12-18T18:06:14.7028916Z",
+                             "exitCode":  0,
+                             "reportedTests":  4,
+                             "passed":  true,
+                             "log":  "org_framechanics_app_p12_P12MassRatioMediaEndToEndTest.txt",
+                             "sha256":  "FA69A09F7F6E3E980863AE42C4E43FB3C9FF01FAC8D2047BEB77B2C15CF15C4A"
+                         },
+                         {
+                             "class":  "org.framechanics.app.p22.P22WallImpactMediaEndToEndTest",
+                             "startUtc":  "2026-12-18T18:08:57.7970139Z",
+                             "exitCode":  0,
+                             "reportedTests":  2,
+                             "passed":  true,
+                             "log":  "org_framechanics_app_p22_P22WallImpactMediaEndToEndTest.txt",
+                             "sha256":  "858739966C7D8FC3A36E2BCFC7335903D83431B2F9F55361FDD2CD2B44463634"
+                         },
+                         {
+                             "class":  "org.framechanics.app.p23.P23PreservedCameraReplayTest",
+                             "startUtc":  "2026-12-18T18:10:24.2459654Z",
+                             "exitCode":  0,
+                             "reportedTests":  1,
+                             "passed":  true,
+                             "log":  "org_framechanics_app_p23_P23PreservedCameraReplayTest.txt",
+                             "sha256":  "E08F6CB748F8B7C33E490DD680DB61E865B9E96E8ADF49C126A41103B543C44E"
+                         },
+                         {
+                             "class":  "org.framechanics.app.P29CameraReturnInstrumentedTest",
+                             "startUtc":  "2026-12-18T18:12:06.9707930Z",
+                             "exitCode":  0,
+                             "reportedTests":  1,
+                             "passed":  true,
+                             "log":  "org_framechanics_app_P29CameraReturnInstrumentedTest.txt",
+                             "sha256":  "4EE2D9482FF3AADD907731C728B945121D08671E08E9D0AFE88AB13589DEEF77"
+                         },
+                         {
+                             "class":  "org.framechanics.app.P30HistoryRefreshLifecycleInstrumentedTest",
+                             "startUtc":  "2026-12-18T18:12:13.1904705Z",
+                             "exitCode":  0,
+                             "reportedTests":  2,
+                             "passed":  true,
+                             "log":  "org_framechanics_app_P30HistoryRefreshLifecycleInstrumentedTest.txt",
+                             "sha256":  "D8E605A3C32D94004BBB03C54CCEC2230F882EAB2A17993817B04B744B1170BC"
+                         },
+                         {
+                             "class":  "org.framechanics.app.storage.AppStorageManifestInstrumentedTest",
+                             "startUtc":  "2026-12-18T18:12:24.3389771Z",
+                             "exitCode":  0,
+                             "reportedTests":  1,
+                             "passed":  true,
+                             "log":  "org_framechanics_app_storage_AppStorageManifestInstrumentedTest.txt",
+                             "sha256":  "99908B3DBF9671DF9D0279485B12FA0BCB7F5D17209A9B17AD5A0C3F16B9363F"
+                         },
+                         {
+                             "class":  "org.framechanics.app.production.ProductionRawMediaInstrumentedTest",
+                             "startUtc":  "2026-12-18T18:12:27.4527750Z",
+                             "exitCode":  0,
+                             "reportedTests":  8,
+                             "passed":  true,
+                             "log":  "org_framechanics_app_production_ProductionRawMediaInstrumentedTest.txt",
+                             "sha256":  "3C2B201B2DD23BADFA3052785E53BDBC1D1440982FE299169E5E0B886BE7D3EC"
+                         }
+                     ]
+}

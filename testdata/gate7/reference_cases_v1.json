@@ -1,0 +1,10 @@
+{
+  "schema_name": "org.framechanics.gate7.reference_cases",
+  "schema_version": "1.0.0",
+  "cases": [
+    {"case_id": "G7-R01", "observations": [{"event_id": "e1", "topology": "a", "value": 2.0, "sigma": 0.2, "dependency_group": "g1"}, {"event_id": "e2", "topology": "a", "value": 2.2, "sigma": 0.2, "dependency_group": "g2"}], "held_out": {"event_id": "e3", "topology": "a", "value": 2.1, "sigma": 0.2, "dependency_group": "g3"}, "expected_status": "IDENTIFIABLE", "expected_held_out": "PREDICTED", "expected_value": 2.1},
+    {"case_id": "G7-R02", "observations": [{"event_id": "e1", "topology": "a", "value": 2.0, "sigma": 0.2, "dependency_group": "g1"}, {"event_id": "e2", "topology": "b", "value": 3.0, "sigma": 0.2, "dependency_group": "g2"}], "expected_status": "NOT_IDENTIFIABLE", "expected_held_out": "NOT_REQUESTED", "expected_topologies": ["a", "b"]},
+    {"case_id": "G7-R03", "observations": [{"event_id": "e1", "topology": "a", "value": 1.0, "sigma": 0.1, "dependency_group": "g1"}, {"event_id": "e2", "topology": "a", "value": 3.0, "sigma": 0.1, "dependency_group": "g2"}], "expected_status": "MODEL_DISCREPANCY", "expected_held_out": "NOT_REQUESTED"},
+    {"case_id": "G7-R04", "observations": [{"event_id": "e1", "topology": "a", "value": 2.0, "sigma": 0.2, "dependency_group": "g1"}, {"event_id": "e2", "topology": "a", "value": 2.2, "sigma": 0.2, "dependency_group": "g2"}], "held_out": {"event_id": "e3", "topology": "b", "value": 2.1, "sigma": 0.2, "dependency_group": "g3"}, "expected_status": "IDENTIFIABLE", "expected_held_out": "NOT_IDENTIFIABLE"}
+  ]
+}

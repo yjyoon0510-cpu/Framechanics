@@ -1,0 +1,11 @@
+{
+  "schema_name": "org.framechanics.gate5.vector_reference_cases",
+  "schema_version": "1.0.0",
+  "units": {"linear_velocity": "m/s", "angular_velocity": "rad/s", "time": "s"},
+  "cases": [
+    {"case_id": "G5-V01", "changes": [{"body_id": "a", "before": [0.0, 0.0, 0.0], "after": [-2.0, -1.0, 0.0]}, {"body_id": "b", "before": [0.0, 0.0, 0.0], "after": [1.0, 0.5, 0.0]}], "expected_ratio": 0.5, "expected_restitution": null, "expected_restitution_identifiability": "NOT_IDENTIFIABLE"},
+    {"case_id": "G5-V02", "changes": [{"body_id": "a", "before": [1.0, 0.0, 0.0], "after": [-1.0, 0.0, 0.0]}, {"body_id": "b", "before": [-1.0, 0.0, 0.0], "after": [1.0, 0.0, 0.0]}], "normal": [1.0, 0.0, 0.0], "contact_resolved": true, "regime_rotation_resolved": true, "contact_point_relative_normal_before_m_per_s": -2.0, "contact_point_relative_normal_after_m_per_s": 2.0, "expected_ratio": 1.0, "expected_restitution": 1.0, "expected_restitution_identifiability": "MODEL_DEPENDENT"},
+    {"case_id": "G5-V03", "changes": [{"body_id": "a", "before": [0.0, 0.0, 0.0], "after": [-2.0, 0.0, 0.0]}, {"body_id": "b", "before": [0.0, 0.0, 0.0], "after": [1.0, 1.0, 0.0]}], "expected_ratio": null, "expected_restitution": null, "expected_restitution_identifiability": "NOT_IDENTIFIABLE"},
+    {"case_id": "G5-V04", "changes": [{"body_id": "a", "before": [0.0, 0.0, 0.0], "after": [-1.0, 0.0, 0.0]}, {"body_id": "b", "before": [0.0, 0.0, 0.0], "after": [1.0, 0.0, 0.0]}], "normal": [1.0, 0.0, 0.0], "contact_resolved": true, "regime_rotation_resolved": true, "expected_ratio": 1.0, "expected_restitution": null, "expected_restitution_identifiability": "NOT_IDENTIFIABLE"}
+  ]
+}

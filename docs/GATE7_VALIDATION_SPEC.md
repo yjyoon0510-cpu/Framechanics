@@ -1,0 +1,7 @@
+# Gate 7 validation specification — `framechanics_gate7_shared_body_v1`
+
+Frozen 2026-08-17. Required cases: repeated identifiable observations of one anonymous body reduce the uncertainty of a shared ratio/combination; held-out repeated observation is predicted within declared synthetic error; alternate identity topology preserves multiple global alternatives and refuses a collapsed body parameter; incompatible repeated evidence produces model-discrepancy rather than an averaged precise value. The implementation also requires a declared graph edge to connect a known topology and parameter node whose anonymous body sets are compatible before dependency-aware pooling; invalid/unknown graph links return `NOT_IDENTIFIABLE`. This is a structural boundary, not a calibrated posterior or a physical repeated-event claim. P7 is mandatory for physical global-inference claims.
+
+Audit correction: every pooling path now requires a nonblank evidence-dependency group. Only distinct groups may reduce uncertainty; a repeated group is refused by the legacy ratio API and must use the explicit dependency-aware representation. A held-out observation sharing a training group is not predictive evidence.
+
+Lineage admission revision: accepted Gate 7 inputs are exact Gate 5 result nodes, not caller-entered copies of their values. Their event/topology/body scope and complete dependency-group sets are read from the lineage graph. Any shared dependency causes refusal or conservative treatment rather than artificial uncertainty reduction.

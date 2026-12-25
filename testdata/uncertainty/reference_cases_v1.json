@@ -1,0 +1,44 @@
+{
+  "schema_name": "org.framechanics.uncertainty.reference_cases",
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "correlated_affine",
+      "kind": "AFFINE_GAUSSIAN",
+      "mean": [1.0, 2.0],
+      "covariance": [[1.0, 0.5], [0.5, 4.0]],
+      "coefficients": [1.0, 2.0],
+      "expected_mean": 5.0,
+      "expected_variance": 19.0
+    },
+    {
+      "case_id": "nonlinear_square",
+      "kind": "SCALAR_SQUARE_GAUSSIAN",
+      "mean": [2.0],
+      "covariance": [[0.25]],
+      "expected_mean": 4.25,
+      "expected_variance": 4.125
+    },
+    {
+      "case_id": "near_singular_correlation",
+      "kind": "COVARIANCE_VALIDITY",
+      "mean": [0.0, 0.0],
+      "covariance": [[1.0, 0.999999999999], [0.999999999999, 1.0]],
+      "expected_valid": true
+    },
+    {
+      "case_id": "indefinite_covariance",
+      "kind": "COVARIANCE_VALIDITY",
+      "mean": [0.0, 0.0],
+      "covariance": [[1.0, 2.0], [2.0, 1.0]],
+      "expected_valid": false
+    },
+    {
+      "case_id": "positive_domain_boundary",
+      "kind": "DOMAIN_BOUNDARY",
+      "mean": [0.5],
+      "covariance": [[1.0]],
+      "expected_gaussian_propagation": "REFUSED"
+    }
+  ]
+}

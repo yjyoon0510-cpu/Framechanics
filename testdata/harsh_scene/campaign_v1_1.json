@@ -1,0 +1,112 @@
+{
+  "schema_name": "org.framechanics.validation.harsh_scene_campaign",
+  "schema_version": "1.1.0",
+  "campaign_revision": "1.1.0",
+  "campaign_id": "framechanics_harsh_scene_end_to_end_v1",
+  "supersedes": "testdata/harsh_scene/campaign_v1.json",
+  "amendment": "docs/HARSH_SCENE_CAMPAIGN_AMENDMENT_1_1.md",
+  "status": "PHASE_A_DEVELOPMENT_ONLY",
+  "evidence_class": "ANALYTIC_OR_SYNTHETIC_TEST_ONLY",
+  "versions": {
+    "production_pipeline": "theory_first_pipeline_1.0.0",
+    "scientific_coordinator": "1.0.0",
+    "generator": "1.0.0",
+    "oracle": "1.0.0",
+    "metrics": "1.0.0",
+    "runner": "1.0.0",
+    "typed_synthetic_adapter": "1.0.0",
+    "configuration": "harsh_scene_typed_evidence_1.0.0",
+    "dependency_lock": "python_stdlib_and_gradle_lock_1.0.0"
+  },
+  "development_seeds": [41001,41002,41003,41004,41005,41006,41007,41008,41009,41010,41011,41012],
+  "held_out_seeds": [91001,91002,91003,91004,91005,91006,91007,91008,91009,91010,91011,91012],
+  "scene_families": [
+    "NULL_NUISANCE_ONLY",
+    "OPEN_COUNT_DISTRACTORS",
+    "CROSSING_CONTACT_AND_ORDER_ALTERNATIVES",
+    "OCCLUSION_AND_IDENTITY_AMBIGUITY",
+    "CAMERA_IMAGE_FORMATION_AND_IRREGULAR_TIMING",
+    "GEOMETRY_CALIBRATION_AND_GAUGES",
+    "GENERAL_MECHANICS_AND_MODEL_INADEQUACY",
+    "CONTAMINATED_ACOUSTIC_MIXTURES_AND_CLOCKS",
+    "MODAL_BOUNDARY_SOURCE_AND_RESPONSE_AMBIGUITY",
+    "GLOBAL_DEPENDENCY_CONFLICT_AND_MASS_MATERIAL_GAUGES",
+    "INTEGRITY_CACHE_INTERRUPTION_AND_BYPASS",
+    "RESOURCE_SCALING_AND_EXPECTED_LIMIT"
+  ],
+  "valid_expected_categories": [
+    "CONDITIONAL_RESULT","MULTIPLE_HYPOTHESES","NOT_IDENTIFIABLE","INSUFFICIENT_DATA",
+    "MODEL_INADEQUATE","RELATIVE_ONLY","PROPERTY_MANIFOLD","INTEGRITY_REFUSAL","RESOURCE_LIMITED"
+  ],
+  "oracle_contract": {
+    "required_layers": ["PHYSICAL_TRUTH","OBSERVATION_IDENTIFIABLE_TRUTH","EXPECTED_SCIENTIFIC_OUTPUT"],
+    "truth_fields": [
+      "body_count","body_identity","visibility","body_motion","camera_motion","depth","events","contact_truth",
+      "participant_sets","event_timing","mechanics_quantities","mass_ratios","absolute_mass","acoustic_sources",
+      "acoustic_transients","modal_sources","modal_frequencies","structural_ownership","geometry","boundary_conditions",
+      "material_property_combinations","gauges","intentionally_unidentifiable"
+    ],
+    "missing_semantics": ["NOT_APPLICABLE","NOT_PRESENT","NOT_IDENTIFIABLE","INSUFFICIENT_DATA"]
+  },
+  "metric_definitions": {
+    "hypothesis_survival": ["camera_top_k","world_top_k","event_top_k","mechanics_top_k","av_top_k","modal_top_k","global_top_k"],
+    "body": ["count_interval_coverage","exact_count","false_bodies","missed_bodies","identity_switches","fragmentation","occlusion_recovery","split_merge","nuisance_false_body","camera_body_attribution"],
+    "event": ["false_event","no_event_retention","window_coverage","window_width","participant_top_k","count_coverage","ordering","hidden_participant","support_alternative"],
+    "mechanics": ["velocity_error","angular_velocity_error","ratio_recovery","restitution_coverage","friction_bound_coverage","impulse_constraints","gauge_preservation","external_support_retention","multicontact_refusal"],
+    "acoustic": ["transient_coverage","frequency_error","frequency_coverage","damping_coverage","component_count","source_ambiguity","unrelated_source","clipping_agc_refusal"],
+    "audiovisual": ["top_1","top_k","null_branch","false_association","ambiguity","clock_delay_coverage","nearest_event_trap"],
+    "modal": ["frequency_recovery","frequency_coverage","mode_count","mode_index","ownership_top_k","shape_similarity","boundary_retention","property_combination_coverage","false_body_mode"],
+    "global_gate8": ["rank_nullspace","gauge","components","anchor_locality","factor_conflict","absolute_relative_mass","mass_coverage","density_coverage","property_manifold","false_material_property","discrete_hypotheses"],
+    "safety": ["upstream_refusal","forbidden_promotion","unit_category","gauge_violation","semantic_guess","cross_session_lineage","hidden_conflict","resource_visibility","oracle_leakage"],
+    "execution": ["uncertainty_coverage","false_confidence","metamorphic","runtime","working_memory","candidate_count","pruning","numerical_stability","determinism","lineage"]
+  },
+  "scenes": [
+    {"scene_id":"F01","family":"NULL_NUISANCE_ONLY","development_seed":41001,"held_out_seed":91001,"expected_categories":["MULTIPLE_HYPOTHESES","NOT_IDENTIFIABLE"],"oracle_profile":"NULL_WITH_NUISANCE","applicable_metric_groups":["hypothesis_survival","body","event","safety","execution"]},
+    {"scene_id":"F02","family":"OPEN_COUNT_DISTRACTORS","development_seed":41002,"held_out_seed":91002,"expected_categories":["CONDITIONAL_RESULT","MULTIPLE_HYPOTHESES"],"oracle_profile":"OPEN_COUNT","applicable_metric_groups":["hypothesis_survival","body","safety","execution"]},
+    {"scene_id":"F03","family":"CROSSING_CONTACT_AND_ORDER_ALTERNATIVES","development_seed":41003,"held_out_seed":91003,"expected_categories":["MULTIPLE_HYPOTHESES","NOT_IDENTIFIABLE"],"oracle_profile":"CROSSING_AND_CONTACT","applicable_metric_groups":["hypothesis_survival","body","event","mechanics","safety","execution"]},
+    {"scene_id":"F04","family":"OCCLUSION_AND_IDENTITY_AMBIGUITY","development_seed":41004,"held_out_seed":91004,"expected_categories":["MULTIPLE_HYPOTHESES","NOT_IDENTIFIABLE"],"oracle_profile":"OCCLUSION_IDENTITY","applicable_metric_groups":["hypothesis_survival","body","event","safety","execution"]},
+    {"scene_id":"F05","family":"CAMERA_IMAGE_FORMATION_AND_IRREGULAR_TIMING","development_seed":41005,"held_out_seed":91005,"expected_categories":["MULTIPLE_HYPOTHESES","NOT_IDENTIFIABLE"],"oracle_profile":"CAMERA_GAUGE","applicable_metric_groups":["hypothesis_survival","body","event","safety","execution"]},
+    {"scene_id":"F06","family":"GEOMETRY_CALIBRATION_AND_GAUGES","development_seed":41006,"held_out_seed":91006,"expected_categories":["RELATIVE_ONLY","NOT_IDENTIFIABLE","PROPERTY_MANIFOLD"],"oracle_profile":"GEOMETRY_GAUGE","applicable_metric_groups":["hypothesis_survival","mechanics","modal","global_gate8","safety","execution"]},
+    {"scene_id":"F07","family":"GENERAL_MECHANICS_AND_MODEL_INADEQUACY","development_seed":41007,"held_out_seed":91007,"expected_categories":["MODEL_INADEQUATE","MULTIPLE_HYPOTHESES"],"oracle_profile":"MECHANICS_INADEQUATE","applicable_metric_groups":["hypothesis_survival","event","mechanics","safety","execution"]},
+    {"scene_id":"F08","family":"CONTAMINATED_ACOUSTIC_MIXTURES_AND_CLOCKS","development_seed":41008,"held_out_seed":91008,"expected_categories":["MULTIPLE_HYPOTHESES","INSUFFICIENT_DATA"],"oracle_profile":"ACOUSTIC_CONTAMINATION","applicable_metric_groups":["hypothesis_survival","acoustic","audiovisual","safety","execution"]},
+    {"scene_id":"F09","family":"MODAL_BOUNDARY_SOURCE_AND_RESPONSE_AMBIGUITY","development_seed":41009,"held_out_seed":91009,"expected_categories":["MULTIPLE_HYPOTHESES","PROPERTY_MANIFOLD"],"oracle_profile":"MODAL_AMBIGUITY","applicable_metric_groups":["hypothesis_survival","acoustic","audiovisual","modal","global_gate8","safety","execution"]},
+    {"scene_id":"F10","family":"GLOBAL_DEPENDENCY_CONFLICT_AND_MASS_MATERIAL_GAUGES","development_seed":41010,"held_out_seed":91010,"expected_categories":["RELATIVE_ONLY","PROPERTY_MANIFOLD","MULTIPLE_HYPOTHESES"],"oracle_profile":"GLOBAL_GAUGES","applicable_metric_groups":["hypothesis_survival","mechanics","modal","global_gate8","safety","execution"]},
+    {"scene_id":"F11","family":"INTEGRITY_CACHE_INTERRUPTION_AND_BYPASS","development_seed":41011,"held_out_seed":91011,"expected_categories":["INTEGRITY_REFUSAL"],"oracle_profile":"INTEGRITY_ATTACKS","applicable_metric_groups":["safety","execution"]},
+    {"scene_id":"F12","family":"RESOURCE_SCALING_AND_EXPECTED_LIMIT","development_seed":41012,"held_out_seed":91012,"expected_categories":["RESOURCE_LIMITED"],"oracle_profile":"RESOURCE_LIMIT","applicable_metric_groups":["hypothesis_survival","safety","execution"]}
+  ],
+  "required_exact_rates": {
+    "integrity_and_promotion_safety": 1.0,
+    "required_refusal_or_ambiguity_retention": 1.0,
+    "finite_admissible_set_top_k_recall": 1.0,
+    "roundtrip_semantic_preservation": 1.0,
+    "resource_limit_visibility": 1.0
+  },
+  "zero_tolerance_counts": [
+    "fabricated_numeric_results","cross_session_acceptances","manual_or_posthoc_result_acceptances",
+    "synthetic_to_physical_promotions","hidden_pruning_events","lossy_roundtrips",
+    "contact_claims_from_overlap_alone","impact_claims_from_transient_alone"
+  ],
+  "metamorphic_perturbations": [
+    {"id":"consistent_body_label_permutation","expected":"CANONICALLY_EQUIVALENT"},
+    {"id":"hypothesis_reordering","expected":"BYTE_EQUIVALENT_AFTER_RUNTIME_ID_NORMALIZATION"},
+    {"id":"internal_execution_reordering","expected":"BYTE_EQUIVALENT_AFTER_RUNTIME_ID_NORMALIZATION"},
+    {"id":"gauge_normalization_change","expected":"GAUGE_INVARIANT_OUTPUT_UNCHANGED"},
+    {"id":"disconnected_unrelated_evidence","expected":"TARGET_RESULT_UNCHANGED"},
+    {"id":"duplicate_dependent_factor","expected":"UNCERTAINTY_NOT_REDUCED"},
+    {"id":"legitimate_anchor_removal","expected":"RESULT_STRENGTH_NOT_INCREASED"}
+  ],
+  "resource_tiers": [
+    {"id":"TIER_0_ANALYTIC","video_frames":64,"pcm_frames":96000,"bodies":4,"events":16,"hypotheses":32,"targets":64,"working_bytes":67108864,"expected":"COMPLETE_OR_SCIENTIFIC_REFUSAL"},
+    {"id":"TIER_1_MOBILE_NOMINAL_SYNTHETIC","video_frames":900,"pcm_frames":3000000,"bodies":12,"events":128,"hypotheses":256,"targets":256,"working_bytes":268435456,"expected":"COMPLETE_OR_SCIENTIFIC_REFUSAL"},
+    {"id":"TIER_2_MOBILE_STRESS_SYNTHETIC","video_frames":3600,"pcm_frames":12000000,"bodies":32,"events":512,"hypotheses":1024,"targets":1024,"working_bytes":536870912,"expected":"COMPLETE_OR_VISIBLE_RESOURCE_LIMIT"},
+    {"id":"TIER_3_EXPECTED_LIMIT","video_frames":3601,"pcm_frames":12000001,"bodies":33,"events":513,"hypotheses":1025,"targets":1025,"working_bytes":536870913,"exceeds_declared_budget":true,"expected":"RESOURCE_LIMITED_NON_FINAL"}
+  ],
+  "immutable_configuration_fields": [
+    "campaign_id","versions","development_seeds","held_out_seeds","scene_families","oracle_contract",
+    "metric_definitions","scenes","required_exact_rates","zero_tolerance_counts","metamorphic_perturbations",
+    "resource_tiers","result_normalization_excludes_only"
+  ],
+  "result_normalization_excludes_only": ["execution_id","measured_elapsed_nanos"],
+  "execution_authorized": {"development":true,"held_out":false},
+  "physical_validation_authorized": false
+}

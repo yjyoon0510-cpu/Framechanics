@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="620.46pt" height="284.04pt" viewBox="0 0 620.46 284.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 284.04 
+L 620.46 284.04 
+L 620.46 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 116.883 237.654 
+L 116.883 58.86 
+" clip-path="url(#p23b23eeb3d)" style="fill: none; stroke: #137c87; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="17.28" y="31.833" transform="rotate(-0 17.28 31.833)">Retained development milestones</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m077e1410cb" d="M 0 4.031129 
+C 1.069068 4.031129 2.094493 3.606384 2.850439 2.850439 
+C 3.606384 2.094493 4.031129 1.069068 4.031129 0 
+C 4.031129 -1.069068 3.606384 -2.094493 2.850439 -2.850439 
+C 2.094493 -3.606384 1.069068 -4.031129 0 -4.031129 
+C -1.069068 -4.031129 -2.094493 -3.606384 -2.850439 -2.850439 
+C -3.606384 -2.094493 -4.031129 -1.069068 -4.031129 0 
+C -4.031129 1.069068 -3.606384 2.094493 -2.850439 2.850439 
+C -2.094493 3.606384 -1.069068 4.031129 0 4.031129 
+z
+" style="stroke: #ad5a1a"/>
+    </defs>
+    <g clip-path="url(#p23b23eeb3d)">
+     <use xlink:href="#m077e1410cb" x="116.883" y="63.018" style="fill: #ad5a1a; stroke: #ad5a1a"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="18.4518" y="65.615656" transform="rotate(-0 18.4518 65.615656)">2026-10-25</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="138.5613" y="60.886252" transform="rotate(-0 138.5613 60.886252)">P26/P27 bottle stage audits</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="138.5613" y="74.659725" transform="rotate(-0 138.5613 74.659725)">0/7 selected hits</text>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p23b23eeb3d)">
+     <use xlink:href="#m077e1410cb" x="116.883" y="101.6874" style="fill: #ad5a1a; stroke: #ad5a1a"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="18.4518" y="104.285056" transform="rotate(-0 18.4518 104.285056)">2026-11-21</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="138.5613" y="99.555652" transform="rotate(-0 138.5613 99.555652)">earliest retained Git root</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="138.5613" y="113.329125" transform="rotate(-0 138.5613 113.329125)">P30 checkpoint</text>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p23b23eeb3d)">
+     <use xlink:href="#m077e1410cb" x="116.883" y="140.3568" style="fill: #ad5a1a; stroke: #ad5a1a"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="18.4518" y="142.954456" transform="rotate(-0 18.4518 142.954456)">2026-12-13</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="138.5613" y="138.225052" transform="rotate(-0 138.5613 138.225052)">dark-scene source correction</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="138.5613" y="151.99815" transform="rotate(-0 138.5613 151.99815)">0e94a64</text>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p23b23eeb3d)">
+     <use xlink:href="#m077e1410cb" x="116.883" y="179.0262" style="fill: #ad5a1a; stroke: #ad5a1a"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="18.4518" y="181.623856" transform="rotate(-0 18.4518 181.623856)">2026-12-18</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="138.5613" y="176.894452" transform="rotate(-0 138.5613 176.894452)">RC8 bounded audio timeline</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="138.5613" y="190.667925" transform="rotate(-0 138.5613 190.667925)">8de5905</text>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p23b23eeb3d)">
+     <use xlink:href="#m077e1410cb" x="116.883" y="217.6956" style="fill: #ad5a1a; stroke: #ad5a1a"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="18.4518" y="220.293256" transform="rotate(-0 18.4518 220.293256)">2026-12-18</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183748" x="138.5613" y="215.563852" transform="rotate(-0 138.5613 215.563852)">RC9 direct luma sampling</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a72" x="138.5613" y="229.33695" transform="rotate(-0 138.5613 229.33695)">a453352</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ad5a1a" x="17.28" y="257.6124" transform="rotate(-0 17.28 257.6124)">Dates come from original audit folders or Git commit metadata; earlier development is not represented as invented commits.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p23b23eeb3d">
+   <rect x="17.28" y="17.28" width="585.9" height="249.48"/>
+  </clipPath>
+ </defs>
+</svg>

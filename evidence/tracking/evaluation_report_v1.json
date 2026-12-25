@@ -1,0 +1,133 @@
+{
+  "schema_version": "framechanics_real_object_discovery_evaluation_1.0.0",
+  "evaluator_only": true,
+  "annotation_sha256": "98866E5715F9D70A92063969B588504E45F72BF3A793E71F39E37D60F0E07085",
+  "android_analysis_sha256": "26EE0E28FDC4C2472C041397346E72F683E941B1C3C25E2A47F98464B327609F",
+  "media_sha256": "620EC7E3D392E09ABF731D637FE0936051AB894AE338423D1B42019279CB5BFD",
+  "time_tolerance_us": 55000,
+  "annotation_boundary_margin_px": 60.0,
+  "p26_native_coordinate_result": {
+    "track_id": "p23_region_45",
+    "sample_count": 10,
+    "positive_frame_recall": 0.0,
+    "positive_frame_hits": [
+      {
+        "presentation_time_us": 633211,
+        "nearby_sample_count": 0,
+        "visible_extent_hit": false
+      },
+      {
+        "presentation_time_us": 733178,
+        "nearby_sample_count": 0,
+        "visible_extent_hit": false
+      },
+      {
+        "presentation_time_us": 833144,
+        "nearby_sample_count": 0,
+        "visible_extent_hit": false
+      },
+      {
+        "presentation_time_us": 933111,
+        "nearby_sample_count": 0,
+        "visible_extent_hit": false
+      },
+      {
+        "presentation_time_us": 1033078,
+        "nearby_sample_count": 0,
+        "visible_extent_hit": false
+      },
+      {
+        "presentation_time_us": 1299565,
+        "nearby_sample_count": 0,
+        "visible_extent_hit": false
+      },
+      {
+        "presentation_time_us": 1466267,
+        "nearby_sample_count": 0,
+        "visible_extent_hit": false
+      }
+    ],
+    "negative_reference_samples": [
+      {
+        "presentation_time_us": 0,
+        "nearby_sample_count": 0,
+        "reason": "no moving bottle visible"
+      },
+      {
+        "presentation_time_us": 499922,
+        "nearby_sample_count": 0,
+        "reason": "no moving bottle visible"
+      },
+      {
+        "presentation_time_us": 3598889,
+        "nearby_sample_count": 0,
+        "reason": "no visible bottle at the assessed background location"
+      },
+      {
+        "presentation_time_us": 4365300,
+        "nearby_sample_count": 1,
+        "reason": "the P26 circle location is static door/wood, not the small floor object"
+      },
+      {
+        "presentation_time_us": 4965100,
+        "nearby_sample_count": 1,
+        "reason": "the P26 circle location is static door/wood, not the small floor object"
+      },
+      {
+        "presentation_time_us": 5431611,
+        "nearby_sample_count": 0,
+        "reason": "no moving bottle visible"
+      }
+    ],
+    "false_static_reference_count": 2
+  },
+  "offline_comparison": {
+    "diagnostic_sha256": "FDC025280CBA48DBF8F9C110360E578C212D22D7EAE1EDF59EAA515AF187123D",
+    "candidate_time_coverage": [
+      {
+        "track_id": "candidate_06",
+        "start_pts_us": 633211,
+        "end_pts_us": 899789,
+        "positive_timestamp_coverage": 0.5714285714285714,
+        "coordinate_comparison": "NOT_COMPARABLE_DISPLAY_ROTATED_RASTER"
+      },
+      {
+        "track_id": "candidate_14",
+        "start_pts_us": 1466267,
+        "end_pts_us": 1599556,
+        "positive_timestamp_coverage": 0.14285714285714285,
+        "coordinate_comparison": "NOT_COMPARABLE_DISPLAY_ROTATED_RASTER"
+      },
+      {
+        "track_id": "candidate_19",
+        "start_pts_us": 3598889,
+        "end_pts_us": 3798822,
+        "positive_timestamp_coverage": 0.0,
+        "coordinate_comparison": "NOT_COMPARABLE_DISPLAY_ROTATED_RASTER"
+      },
+      {
+        "track_id": "candidate_05",
+        "start_pts_us": 499922,
+        "end_pts_us": 799822,
+        "positive_timestamp_coverage": 0.42857142857142855,
+        "coordinate_comparison": "NOT_COMPARABLE_DISPLAY_ROTATED_RASTER"
+      },
+      {
+        "track_id": "candidate_07",
+        "start_pts_us": 733178,
+        "end_pts_us": 966433,
+        "positive_timestamp_coverage": 0.42857142857142855,
+        "coordinate_comparison": "NOT_COMPARABLE_DISPLAY_ROTATED_RASTER"
+      },
+      {
+        "track_id": "candidate_09",
+        "start_pts_us": 866467,
+        "end_pts_us": 966433,
+        "positive_timestamp_coverage": 0.2857142857142857,
+        "coordinate_comparison": "NOT_COMPARABLE_DISPLAY_ROTATED_RASTER"
+      }
+    ],
+    "best_positive_timestamp_coverage": 0.5714285714285714
+  },
+  "scientific_boundary": "A visible-object candidate overlap is an observation-layer score only. It is not a physical body, calibrated trajectory, contact, restitution, metric velocity, impulse, or mass result."
+}

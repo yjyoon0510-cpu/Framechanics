@@ -1,0 +1,80 @@
+﻿{
+    "candidate":  "Framechanics 0.9.0-release-candidate.9",
+    "versionCode":  42,
+    "applicationId":  "org.framechanics.app",
+    "instrumentationApplicationId":  "org.framechanics.app.test",
+    "appApkSha256":  "FDDAAB9BAC23E154799DA04E1E90406F3C5568BAC1DAA0421ACDC7A447E6D03D",
+    "testApkSha256":  "1B98408BB1337BF03830BC4C03CF97F92E22FC769F3DC70CB956CD7D1F1626E6",
+    "signerCertificateSha256":  "CE70EFB31B8B1D82418666174839036E1A4C713951F0C2838D3C5B17037D614F",
+    "installedInPlace":  true,
+    "uninstallPerformed":  false,
+    "applicationDataCleared":  false,
+    "buildSourceManifestSha256":  "584DD05965C9FFC21E9027702916D141418944F41072B98C6292D75A42D54066",
+    "sourceFileCount":  399,
+    "host":  {
+                 "build":  "PASSED",
+                 "androidLint":  "PASSED",
+                 "selectedJvmTests":  84,
+                 "passed":  84,
+                 "failed":  0,
+                 "skipped":  0
+             },
+    "device":  {
+                   "instrumentationClasses":  8,
+                   "tests":  24,
+                   "passed":  24,
+                   "failed":  0,
+                   "appCrashOrANR":  0,
+                   "historyRestore":  "PASS",
+                   "productionCameraReplay":  "PASS",
+                   "normalPickerImports":  "A/B/C/D PASS"
+               },
+    "latencySeconds":  {
+                           "A":  44.59,
+                           "B":  43.68,
+                           "C":  63.65,
+                           "D":  43.77
+                       },
+    "rc8LatencyBaselineSeconds":  {
+                                      "A":  53.98,
+                                      "B":  58.3,
+                                      "C":  71.29,
+                                      "D":  34.48
+                                  },
+    "PSS":  {
+                "A":  "137.5 MiB post-analysis single sample",
+                "B":  "102.8 MiB post-analysis single sample",
+                "C":  "121.3 MiB sampled maximum",
+                "D":  "121.0 MiB sampled maximum",
+                "note":  "Periodic samples are not guaranteed peaks"
+            },
+    "arrayParity":  {
+                        "A":  "trajectories, measurements, withholds EXACT",
+                        "B":  "trajectories, measurements, withholds EXACT",
+                        "C":  "trajectories, measurements, withholds EXACT",
+                        "D":  "trajectories, measurements, withholds EXACT"
+                    },
+    "audioShiftControl":  {
+                              "audioCentersDifferenceUs":  400000,
+                              "visualTrajectoriesEqual":  true,
+                              "trajectoriesPerClip":  126
+                          },
+    "preservation":  {
+                         "preinstallExternalFiles":  2194,
+                         "preexistingFilesMissing":  0,
+                         "preexistingFilesChanged":  0,
+                         "newTestReplayFiles":  134,
+                         "externalBackupTarSha256":  "A84BEDCB68322BEBCCB7485977D607F4051B5C9139675A3595CB899ADD32106D",
+                         "privateDataTarSha256":  "2408A772CCC9063676FFE7A99CEE5F5AEBE29F2A5A40D326BD99946331AC7F7D"
+                     },
+    "scientific":  {
+                       "physicalObjectReconstruction":  "NOT ESTABLISHED",
+                       "physicalTrackingAccuracy":  "UNVERIFIED",
+                       "metricVelocityAccuracy":  "UNVERIFIED",
+                       "collisionAccuracy":  "UNVERIFIED",
+                       "massAccuracy":  "UNVERIFIED",
+                       "releaseAssessment":  "Best verified local research candidate; not a scientifically validated release"
+                   },
+    "commit":  "a453352aa7e1586d0ab7cdeb49c9c826acea6e31",
+    "date":  "2026-12-18"
+}

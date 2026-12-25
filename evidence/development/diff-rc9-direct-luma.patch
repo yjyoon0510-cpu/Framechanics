@@ -1,0 +1,104 @@
+diff --git a/android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualTrackletExtractor.kt b/android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualTrackletExtractor.kt
+index d07557a..7cfc7d1 100644
+--- a/android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualTrackletExtractor.kt
++++ b/android/app/src/main/java/org/framechanics/app/p6/P7BoundedVisualTrackletExtractor.kt
+@@ -1,7 +1,5 @@
+ package org.framechanics.app.p6
+ 
+-import android.graphics.ImageFormat
+-import android.media.Image
+ import android.media.MediaCodec
+ import android.media.MediaCodecInfo
+ import android.media.MediaExtractor
+@@ -12,6 +10,7 @@ import org.framechanics.app.gate3.contract.Gate3AnalysisConfiguration
+ import org.framechanics.app.gate3.contract.ObservationQualityLevel
+ import org.framechanics.app.gate3.visual.GrayFrame
+ import org.framechanics.app.gate3.visual.SparseFeatureTracker
++import org.framechanics.app.gate3.visual.StridedLumaSampler
+ import org.framechanics.app.gate3.visual.TrackingFrameInput
+ import java.io.File
+ 
+@@ -72,8 +71,25 @@ class P7BoundedVisualTrackletExtractor(
+                         if (info.size > 0 && info.presentationTimeUs in window.lowerTimeUs..window.upperTimeUs) {
+                             val image = decoder.getOutputImage(outputIndex)
+                             if (image != null) image.use { decoded ->
+-                                val gray = decoded.copyLuma()
+-                                session.accept(TrackingFrameInput(frame(sequence++, info.presentationTimeUs, gray), gray))
++                                val crop = decoded.cropRect
++                                val plane = decoded.planes.first()
++                                val gray = StridedLumaSampler.sample(
++                                    plane = plane.buffer,
++                                    cropLeft = crop.left,
++                                    cropTop = crop.top,
++                                    cropWidth = crop.width(),
++                                    cropHeight = crop.height(),
++                                    rowStride = plane.rowStride,
++                                    pixelStride = plane.pixelStride,
++                                    maximumWidth = MAXIMUM_ANALYSIS_WIDTH_PX,
++                                    maximumHeight = MAXIMUM_ANALYSIS_HEIGHT_PX,
++                                )
++                                session.accept(
++                                    TrackingFrameInput(
++                                        frame(sequence++, info.presentationTimeUs, gray, crop.width(), crop.height()),
++                                        gray,
++                                    ),
++                                )
+                                 accepted += 1
+                             }
+                         }
+@@ -101,26 +117,26 @@ class P7BoundedVisualTrackletExtractor(
+         }
+     }
+ 
+-    private fun frame(sequence: Long, pts: Long, gray: GrayFrame) = DecodedFrameObservation(
++    private fun frame(sequence: Long, pts: Long, gray: GrayFrame, sourceWidthPx: Int, sourceHeightPx: Int) = DecodedFrameObservation(
+         decodedFrameId = "p7_frame_$sequence",
+         decoderSequenceIndex = sequence,
+         decoderPresentationTimeUs = pts,
+         gate2SampleIds = emptyList(),
+         sampleIdentityStatus = DecodedSampleIdentityStatus.UNMATCHED_DECODER_PTS,
+-        sourceWidthPx = gray.width,
+-        sourceHeightPx = gray.height,
++        sourceWidthPx = sourceWidthPx,
++        sourceHeightPx = sourceHeightPx,
+         analysisWidthPx = gray.width,
+         analysisHeightPx = gray.height,
+-        sourceToAnalysisScaleX = 1.0,
+-        sourceToAnalysisScaleY = 1.0,
++        sourceToAnalysisScaleX = gray.width.toDouble() / sourceWidthPx,
++        sourceToAnalysisScaleY = gray.height.toDouble() / sourceHeightPx,
+         qualityLevel = ObservationQualityLevel.DEGRADED,
+         blurScore = 0.0,
+         qualityFlags = listOf("P7_WINDOWED_EXACT_CODEC_PTS", "NO_GATE2_SAMPLE_ASSOCIATION_FOR_IMPORTED_MEDIA"),
+     )
+ 
+     private fun configuration() = Gate3AnalysisConfiguration(
+-        maximumAnalysisWidthPx = 320,
+-        maximumAnalysisHeightPx = 180,
++        maximumAnalysisWidthPx = MAXIMUM_ANALYSIS_WIDTH_PX,
++        maximumAnalysisHeightPx = MAXIMUM_ANALYSIS_HEIGHT_PX,
+         maximumFeatureCount = 32,
+         pyramidLevels = 3,
+         patchRadiusPx = 3,
+@@ -131,19 +147,9 @@ class P7BoundedVisualTrackletExtractor(
+         deterministicSeed = 7_202_610_06L,
+     )
+ 
+-    private fun Image.copyLuma(): GrayFrame {
+-        check(format == ImageFormat.YUV_420_888)
+-        val crop = cropRect
+-        val plane = planes.first()
+-        val buffer = plane.buffer.duplicate()
+-        val out = ByteArray(crop.width() * crop.height())
+-        for (y in 0 until crop.height()) for (x in 0 until crop.width()) {
+-            out[y * crop.width() + x] = buffer.get((crop.top + y) * plane.rowStride + (crop.left + x) * plane.pixelStride)
+-        }
+-        return GrayFrame(crop.width(), crop.height(), out)
+-    }
+-
+     private companion object {
++        const val MAXIMUM_ANALYSIS_WIDTH_PX = 320
++        const val MAXIMUM_ANALYSIS_HEIGHT_PX = 180
+         const val DEQUEUE_TIMEOUT_US = 10_000L
+         const val MAXIMUM_IDLE_ITERATIONS = 1_000
+     }

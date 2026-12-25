@@ -1,0 +1,51 @@
+# Local build and IDE state
+.gradle/
+**/.gradle/
+**/build/
+**/.kotlin/
+.idea/
+*.iml
+local.properties
+**/local.properties
+android/.android-local/
+
+# Signing and credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.asc
+*.env
+.env.*
+secrets.properties
+credentials.properties
+
+# Local recordings, backups and generated deliverables
+recordings/
+private_recordings/
+captures/
+sessions/
+artifacts/
+archive/local/
+validation/evidence/
+*.apk
+*.aab
+*.tar
+*.tar.gz
+*.log
+*.hprof
+*.prof
+
+# Python and operating-system caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Synthetic fixture MP4s under testdata/ are intentionally versioned.
+
