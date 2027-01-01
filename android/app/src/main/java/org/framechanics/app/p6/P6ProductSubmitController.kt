@@ -8,8 +8,10 @@ import org.framechanics.app.storage.IntegrityVerifier
 import org.framechanics.app.storage.SessionFiles
 import org.framechanics.app.storage.SessionStore
 import org.framechanics.app.p12.P12BoundedBodyTrackExtractor
+import org.framechanics.app.p12.P12BodyIdentityStatus
 import org.framechanics.app.p12.P12RelativeMassEngine
 import org.framechanics.app.p12.P12RelativeMassInput
+import org.framechanics.app.p12.P12VisualChangeLocator
 import org.framechanics.app.p22.P22WallImpactEngine
 import org.framechanics.app.p22.P22WallImpactInput
 import org.framechanics.app.p23.P23AnonymousMotionCandidate
@@ -61,7 +63,48 @@ data class P6ProductPresentation(
                 else -> "No defensible acoustic or visual event evidence was retained. The original local media remains preserved."
             }
             val physicalAccuracy = "Physical accuracy status: UNVALIDATED. Digital and synthetic checks do not establish real-world object tracking or physical measurement accuracy."
-            return P6ProductPresentation(headline, listOf(overview, physicalAccuracy, rmsSummary(result.rmsTimeline, result.provenance, result.acousticQuality), productSummary(result)).filter { it.isNotBlank() }.joinToString("\n"), persisted)
+            return P6ProductPresentation(headline, listOf(twoBodySummary(result, massRatio), overview, physicalAccuracy, rmsSummary(result.rmsTimeline, result.provenance, result.acousticQuality), productSummary(result)).filter { it.isNotBlank() }.joinToString("\n"), persisted)
+        }
+
+        private fun twoBodySummary(result: P6AnalysisResult, ratio: P6Measurement?): String {
+            if (ratio == null) {
+                val reason = when {
+                    result.withheld.contains("IMAGE_MOTION_INSUFFICIENT_LOW_LIGHT") -> "the video is too dark to support object motion"
+                    result.diagnostics.any { it.contains("THIRD_BODY_OR_EXTRA_MOTION_REGION_UNRESOLVED") } -> "extra body or unresolved motion-region evidence remains near the event"
+                    result.diagnostics.any { it.contains("CAMERA_MOTION_NOT_BOUNDED") } -> "camera stability was not established"
+                    result.diagnostics.any { it.contains("P12_IDENTITY_ASSOCIATION_AMBIGUOUS") } -> "the object identities could not be followed unambiguously"
+                    result.diagnostics.any { it.contains("P12_VISUAL_MOTION_CHANGE_NOT_RESOLVED") } -> "a visual change in motion was not resolved"
+                    result.diagnostics.any { it.contains("TWO_CONTINUOUS_BODY_CANDIDATES_REQUIRED") } -> "two continuous object candidates were not established"
+                    result.diagnostics.any { it.contains("NO_CANDIDATE_WITH_ADMISSIBLE_BODY_PRE_POST_FITS") } -> "two bodies lacked reliable observations on both sides of a motion change"
+                    else -> return ""
+                }
+                return "Visual mass comparison withheld: $reason. Supported audio or image observations remain below."
+            }
+            // Historical persisted ratios preceded ordered-left/right semantics. Keep their
+            // original anonymous presentation instead of retroactively relabeling identities.
+            if ("P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT" !in result.diagnostics) return ""
+            val names = ratio.name.removePrefix("relative_mass_ratio_").split("_over_", limit = 2)
+            if (names.size != 2 || ratio.value == null) return ""
+            val value = ratio.value
+            val lower = ratio.lower
+            val upper = ratio.upper
+            val side = when {
+                lower != null && lower > 1.0 -> "The initially left object appears heavier."
+                upper != null && upper < 1.0 -> "The initially right object appears heavier."
+                else -> "The evidence does not distinguish which object is heavier."
+            }
+            fun velocity(body: String, phase: String): String = result.measurements
+                .firstOrNull { it.name == "${body}_${phase}_velocity_x" }?.value
+                ?.let { String.format(Locale.US, "%+.1f", it) } ?: "unavailable"
+            val interval = if (lower != null && upper != null)
+                " [${String.format(Locale.US, "%.3f", lower)}, ${String.format(Locale.US, "%.3f", upper)}]"
+            else " [conditional range unavailable]"
+            return "$side Initially left / initially right mass ratio: ${String.format(Locale.US, "%.3f", value)}$interval (conditional 95% velocity-error range). " +
+                "Horizontal velocity, left: ${velocity(names[0], "pre")} before, ${velocity(names[0], "post")} after px/s; " +
+                "right: ${velocity(names[1], "pre")} before, ${velocity(names[1], "post")} after px/s. " +
+                "Image scale: 320 x 180 analyzed pixels, not physical distance. " +
+                "Assumptions: common image scale, negligible outside impulse, stable camera, and persistent identity. " +
+                "Contact and isolation are not verified; physical mass accuracy is unvalidated."
         }
 
         private fun rmsSummary(timeline: P6RmsTimeline?, provenance: P6MediaProvenance, quality: P6AcousticQuality): String {
@@ -131,6 +174,10 @@ data class P6ProductPresentation(
                 val interval = if (measurement.lower != null && measurement.upper != null) " [${formatNullable(measurement.lower)}, ${formatNullable(measurement.upper)}]" else ""
                 val orientation = measurement.name.removePrefix("relative_mass_ratio_").replace("_over_", " / ")
                 add("Experimental mass relationship (conditional): $orientation = ${format(requireNotNull(measurement.value))} : 1$interval. The left body ID is the numerator and the right body ID is the denominator; both are anonymous reconstructed candidates, not semantic object labels. Real-world physical accuracy is UNVALIDATED. ${measurement.reason.orEmpty()}")
+            }
+            result.measurements.filter { it.name.startsWith("opposing_feature_velocity_change_ratio_") && it.value != null }.take(1).forEach { measurement ->
+                val interval = if (measurement.lower != null && measurement.upper != null) " [${formatNullable(measurement.lower)}, ${formatNullable(measurement.upper)}]" else ""
+                add("Opposing feature-motion change ratio: ${format(requireNotNull(measurement.value))}$interval. Feature tracks are not established body identities; this is not a physical mass estimate.")
             }
             result.measurements.filter { it.name.startsWith("effective_normal_restitution_") && it.value != null }.take(1).forEach { measurement ->
                 val interval = if (measurement.lower != null && measurement.upper != null) " [${formatNullable(measurement.lower)}, ${formatNullable(measurement.upper)}]" else ""
@@ -311,6 +358,11 @@ class P6ProductSubmitController(
                 P7TemporalCandidate(visualCandidate.candidateId, (visualCandidate.centerTimeUs - 150_000L).coerceAtLeast(0L), visualCandidate.centerTimeUs + 150_000L, null, 0.0, visualCandidate.diagnostics)
             }
         }.orEmpty()
+        val p12VisualChange = p12Reconstruction?.let { P12VisualChangeLocator.locate(it.tracks) }
+        // A decoded visual change is the mass model's timing evidence. A delayed tone remains
+        // an acoustic observation; it cannot move this image-space event or alter fitted slopes.
+        val foregroundSelected = p12Reconstruction?.diagnostics?.contains("P12_TEMPORAL_FOREGROUND_RECONSTRUCTION_SELECTED") == true
+        val p12MassTemporal = p12VisualChange?.let(::listOf) ?: if (foregroundSelected) emptyList() else p12Temporal
         val p12 = p12Reconstruction?.takeIf { it.tracks.isNotEmpty() }?.let { reconstruction ->
             // Separate Camera2 PCM does not share a measured clock mapping with encoded video.
             // Do not transport that audio nomination into P12; visual nominations remain eligible
@@ -318,7 +370,7 @@ class P6ProductSubmitController(
             val analysis = relativeMassEngine.analyze(
                 P12RelativeMassInput(
                     tracks = reconstruction.tracks,
-                    temporalCandidates = p12Temporal,
+                    temporalCandidates = p12MassTemporal,
                     stationaryCameraSupported = reconstruction.stationaryCameraSupported,
                     audioVideoClockComparable = manifest.mediaProvenance == SessionMediaProvenance.IMPORTED_MEDIA,
                 ),
@@ -335,8 +387,11 @@ class P6ProductSubmitController(
                         P6TrajectorySample(sample.presentationTimeUs, sample.centerXPx, sample.centerYPx, sample.localizationRadiusPx, true)
                     }, listOf("P12_MOTION_REGION_BODY_CANDIDATE", "IDENTITY_${track.identityStatus}") + track.diagnostics)
                 },
-                withheld = listOf("ABSOLUTE_MASS_NOT_IDENTIFIABLE", "METRIC_KINEMATICS_WITHHELD_WITHOUT_SCALE", "P12_EXPERIMENTAL_VALIDATION_PENDING"),
-                diagnostics = reconstruction.diagnostics + analysis.diagnostics +
+                withheld = listOf("ABSOLUTE_MASS_NOT_IDENTIFIABLE", "METRIC_KINEMATICS_WITHHELD_WITHOUT_SCALE", "ISOLATION_UNVERIFIED_EXTERNAL_IMPULSE_UNBOUNDED", "P12_EXPERIMENTAL_VALIDATION_PENDING"),
+                diagnostics = reconstruction.diagnostics + p12VisualChange?.diagnostics.orEmpty() + analysis.diagnostics +
+                    (if (foregroundSelected && reconstruction.tracks.any { it.identityStatus == P12BodyIdentityStatus.AMBIGUOUS_ASSOCIATION }) listOf("P12_IDENTITY_ASSOCIATION_AMBIGUOUS") else emptyList()) +
+                    (if (foregroundSelected && p12VisualChange == null) listOf("P12_VISUAL_MOTION_CHANGE_NOT_RESOLVED") else emptyList()) +
+                    (if (foregroundSelected && reconstruction.tracks.size > 2) listOf("THIRD_BODY_OR_EXTRA_MOTION_REGION_UNRESOLVED") else emptyList()) +
                     listOf("P12_RECONSTRUCTED_TRACK_COUNT=${reconstruction.tracks.size}") +
                     reconstruction.tracks.map { track ->
                         "P12_TRACK_SUMMARY=${track.bodyId}:${track.identityStatus}:${track.samples.size}:${track.samples.firstOrNull()?.presentationTimeUs}/${track.samples.lastOrNull()?.presentationTimeUs}"

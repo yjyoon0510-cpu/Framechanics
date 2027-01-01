@@ -10,6 +10,8 @@ import org.framechanics.app.gate3.visual.GrayFrame
 import org.framechanics.app.gate3.visual.StridedLumaSampler
 import org.framechanics.app.p6.P7FocusedWindow
 import java.io.File
+import kotlin.math.abs
+import kotlin.math.max
 
 /** Decodes bounded windows only; it never replaces or alters the preserved source artifact. */
 class P12BoundedBodyTrackExtractor(
@@ -32,17 +34,39 @@ class P12BoundedBodyTrackExtractor(
         val mergedFrames = P12FrameObservationMerger.merge(decoded.flatMap { it.frames })
         val regionTracks = P12BodyTrackAssembler().assemble(mergedFrames, "p12_region_")
         val bodies = P12CoherentBoundaryBodyAssembler().assemble(regionTracks, "p12_body_")
+        val foreground = P12TemporalForegroundReconstruction.reconstruct(
+            decoded.flatMap { it.grayFrames }, lumaDifferenceThreshold, minimumRegionPixels,
+        )
+        // Foreground proposals do not erase independent inter-frame evidence. Persistent change
+        // regions outside every foreground body remain unresolved alternative participants.
+        val unexplained = foreground?.let { proposal -> unexplainedChangeTracks(regionTracks, proposal.tracks) }.orEmpty()
         return P12BodyReconstruction(
-            tracks = bodies.bodies + bodies.unpairedEvidence,
+            tracks = foreground?.tracks?.plus(unexplained) ?: bodies.bodies + bodies.unpairedEvidence,
             globalChangeFractions = mergedFrames.map { it.globalChangeFraction },
-            diagnostics = decoded.flatMap { it.diagnostics }.distinct() +
+            diagnostics = decoded.flatMap { it.diagnostics }.distinct() + foreground?.diagnostics.orEmpty() +
                 listOf(
                     "P12_OVERLAPPING_WINDOW_PTS_OBSERVATIONS_DEDUPLICATED",
+                    "P12_ANALYZED_RASTER=320x180",
                     "P12_COHERENT_BOUNDARY_BODIES=${bodies.bodies.size}",
                     "P12_UNPAIRED_MOTION_REGION_ALTERNATIVES=${bodies.unpairedEvidence.size}",
+                    "P12_FOREGROUND_UNEXPLAINED_CHANGE_ALTERNATIVES=${unexplained.size}",
+                    if (foreground == null) "P12_INTERFRAME_BOUNDARY_RECONSTRUCTION_SELECTED" else "P12_TEMPORAL_FOREGROUND_RECONSTRUCTION_SELECTED",
                 ),
         )
     }
+
+    private fun unexplainedChangeTracks(changeTracks: List<P12BodyTrack>, foreground: List<P12BodyTrack>): List<P12BodyTrack> =
+        changeTracks.filter { change ->
+            val explained = change.samples.count { sample ->
+                foreground.any { body -> body.samples.any { candidate ->
+                    candidate.presentationTimeUs == sample.presentationTimeUs &&
+                        abs(candidate.centerXPx - sample.centerXPx) <= (candidate.widthPx + sample.widthPx) / 2.0 + max(candidate.localizationRadiusPx, sample.localizationRadiusPx) &&
+                        abs(candidate.centerYPx - sample.centerYPx) <= (candidate.heightPx + sample.heightPx) / 2.0 + max(candidate.localizationRadiusPx, sample.localizationRadiusPx)
+                } }
+            }
+            explained * 5 < change.samples.size * 3
+        }.map { it.copy(identityStatus = P12BodyIdentityStatus.AMBIGUOUS_ASSOCIATION,
+            diagnostics = (it.diagnostics + "CHANGE_REGION_NOT_EXPLAINED_BY_TEMPORAL_FOREGROUND").distinct()) }
 
     private fun decodeWindow(media: File, window: P7FocusedWindow): P12DecodedWindow {
         val extractor = MediaExtractor()
@@ -51,9 +75,9 @@ class P12BoundedBodyTrackExtractor(
             extractor.setDataSource(media.absolutePath)
             val videoTrack = (0 until extractor.trackCount).firstOrNull { index ->
                 extractor.getTrackFormat(index).getString(MediaFormat.KEY_MIME)?.startsWith("video/") == true
-            } ?: return P12DecodedWindow(emptyList(), listOf("P12_NO_DECODABLE_VIDEO_TRACK"))
+            } ?: return P12DecodedWindow(emptyList(), listOf("P12_NO_DECODABLE_VIDEO_TRACK"), emptyList())
             val inputFormat = extractor.getTrackFormat(videoTrack)
-            val mime = inputFormat.getString(MediaFormat.KEY_MIME) ?: return P12DecodedWindow(emptyList(), listOf("P12_VIDEO_MIME_MISSING"))
+            val mime = inputFormat.getString(MediaFormat.KEY_MIME) ?: return P12DecodedWindow(emptyList(), listOf("P12_VIDEO_MIME_MISSING"), emptyList())
             extractor.selectTrack(videoTrack)
             extractor.seekTo(window.lowerTimeUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
             val requested = MediaFormat(inputFormat).also { it.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible) }
@@ -61,6 +85,7 @@ class P12BoundedBodyTrackExtractor(
             codec = decoder
             val regionExtractor = P12MotionRegionExtractor(lumaDifferenceThreshold, minimumRegionPixels)
             val frames = mutableListOf<P12FrameRegions>()
+            val grayFrames = mutableListOf<P12TemporalForegroundReconstruction.Observation>()
             val info = MediaCodec.BufferInfo()
             var previous: GrayFrame? = null
             var inputDone = false
@@ -92,6 +117,7 @@ class P12BoundedBodyTrackExtractor(
                             decoder.getOutputImage(outputIndex)?.use { image ->
                                 val current = image.sampleLuma()
                                 previous?.let { frames += regionExtractor.regions(it, current, info.presentationTimeUs) }
+                                grayFrames += P12TemporalForegroundReconstruction.Observation(info.presentationTimeUs, current)
                                 previous = current
                                 accepted += 1
                             }
@@ -110,6 +136,7 @@ class P12BoundedBodyTrackExtractor(
                     "P12_MOTION_REGIONS_ARE_BODY_CANDIDATE_EVIDENCE_NOT_CONTACT",
                     "P12_SHADOW_REFLECTION_DEFORMATION_AND_ROTATION_ALTERNATIVES_NOT_EXCLUDED",
                 ) + window.diagnostics,
+                grayFrames = grayFrames,
             )
         } finally {
             runCatching { codec?.stop() }
@@ -161,6 +188,7 @@ internal object P12DecodeRequestPlanner {
 internal data class P12DecodedWindow(
     val frames: List<P12FrameRegions>,
     val diagnostics: List<String>,
+    val grayFrames: List<P12TemporalForegroundReconstruction.Observation>,
 )
 
 internal object P12FrameObservationMerger {

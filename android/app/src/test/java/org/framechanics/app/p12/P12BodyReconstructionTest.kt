@@ -9,6 +9,73 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class P12BodyReconstructionTest {
+    @Test fun `temporal background retains moving identities and withholds merged pixels`() {
+        val observations = (0 until 36).map { index ->
+            val left = if (index <= 18) 4 + 3 * index else 58 - 3 * (index - 18)
+            val right = if (index <= 18) 112 - 3 * index else 58 + 3 * (index - 18)
+            val pixels = ByteArray(128 * 32) { 20 }
+            for (y in 12..14) for (x in left until left + 3) pixels[y * 128 + x] = 110.toByte()
+            for (y in 12..14) for (x in right until right + 3) pixels[y * 128 + x] = 190.toByte()
+            P12TemporalForegroundReconstruction.Observation(index * 33_333L, GrayFrame(128, 32, pixels))
+        }
+        val result = P12TemporalForegroundReconstruction.reconstruct(observations, 20, 4)
+        assertNotNull(result)
+        val tracks = requireNotNull(result).tracks
+        assertEquals(2, tracks.size)
+        assertTrue(tracks.all { it.identityStatus == P12BodyIdentityStatus.CONTINUOUS })
+        assertTrue(tracks.any { track -> track.samples.none { it.presentationTimeUs == 18 * 33_333L } })
+        assertTrue(tracks[0].samples.first().centerXPx < tracks[1].samples.first().centerXPx)
+        assertTrue(tracks[0].samples.last().centerXPx < tracks[1].samples.last().centerXPx)
+    }
+
+    @Test fun `temporal background cannot select a convenient pair from three persistent movers`() {
+        val observations = (0 until 36).map { index ->
+            val pixels = ByteArray(128 * 32) { 20 }
+            listOf(4 + index to 100, 50 + index to 160, 90 + index to 220).forEach { (left, code) ->
+                for (y in 12..14) for (x in left until left + 3) pixels[y * 128 + x] = code.toByte()
+            }
+            P12TemporalForegroundReconstruction.Observation(index * 33_333L, GrayFrame(128, 32, pixels))
+        }
+        assertEquals(null, P12TemporalForegroundReconstruction.reconstruct(observations, 20, 4))
+    }
+
+    @Test fun `slow bright mover does not become a stationary background ghost`() {
+        val observations = (0 until 90).map { index ->
+            val left = if (index < 36) 44 + index else 80 - (index - 36) / 2
+            val right = if (index < 36) 100 - index / 3 else 88 + (index - 36) / 6
+            val pixels = ByteArray(128 * 32) { 20 }
+            for (y in 12..18) for (x in left until left + 7) pixels[y * 128 + x] = 110.toByte()
+            for (y in 12..18) for (x in right until right + 7) pixels[y * 128 + x] = 190.toByte()
+            P12TemporalForegroundReconstruction.Observation(index * 33_333L, GrayFrame(128, 32, pixels))
+        }
+        val result = P12TemporalForegroundReconstruction.reconstruct(observations, 20, 4)
+        assertNotNull(result)
+        assertEquals(2, requireNotNull(result).tracks.size)
+        assertTrue(result.tracks.all { it.identityStatus == P12BodyIdentityStatus.CONTINUOUS && it.visibleSampleCount >= 72 })
+    }
+
+    @Test fun `visual change locator follows observed slopes without audio timing`() {
+        val tracks = listOf(
+            track("left", 100.0, 20.0),
+            track("right", -60.0, 100.0),
+        ).map { original ->
+            val samples = (0..30).map { index ->
+                val t = index * 100_000L
+                val seconds = (t - 1_500_000L) / 1_000_000.0
+                val pre = if (original.bodyId == "left") 100.0 else -60.0
+                val post = if (original.bodyId == "left") 20.0 else 100.0
+                val x = (if (original.bodyId == "left") 0.0 else 80.0) + (if (seconds < 0) pre else post) * seconds
+                P12BodySample(t, x, 10.0, 8, 8, 64, 0.5)
+            }
+            original.copy(samples = samples)
+        }
+        val interval = P12VisualChangeLocator.locate(tracks)
+        assertNotNull(interval)
+        assertTrue(requireNotNull(interval).lowerTimeUs <= 1_500_000L)
+        assertTrue(interval.upperTimeUs >= 1_500_000L)
+        assertEquals(null, interval.acousticCandidateId)
+    }
+
     @Test fun `identical decode requests execute once while distinct evidence remains separate`() {
         val identical = request()
         val distinctInterval = identical.copy(upperTimeUs = 2_000L)
@@ -138,7 +205,7 @@ class P12BodyReconstructionTest {
     @Test fun `two body vector momentum fit reports ratio with conditional interval`() {
         val result = P12RelativeMassEngine().analyze(
             P12RelativeMassInput(
-                tracks = listOf(track("a", 10.0, 4.0), track("b", -2.0, 10.0)),
+                tracks = listOf(track("a", 100.0, 40.0), track("b", -20.0, 100.0)),
                 temporalCandidates = listOf(P7TemporalCandidate("impact", 980_000L, 1_020_000L, "audio", 0.8)),
                 stationaryCameraSupported = true,
                 audioVideoClockComparable = true,
@@ -150,10 +217,45 @@ class P12BodyReconstructionTest {
         assertEquals(2.0, requireNotNull(ratio?.value), 1e-7)
         assertEquals("MODEL_DEPENDENT", ratio?.status)
         assertTrue(requireNotNull(ratio?.lower) <= 2.0 && requireNotNull(ratio?.upper) >= 2.0)
+        assertTrue(requireNotNull(ratio?.upper) - requireNotNull(ratio?.lower) > 0.1)
+    }
+
+    @Test fun `observed stationary target and stopped striker retain a ratio`() {
+        val result = P12RelativeMassEngine().analyze(P12RelativeMassInput(
+            listOf(track("a", 60.0, 0.0), track("b", 0.0, 120.0)),
+            listOf(P7TemporalCandidate("impact", 980_000L, 1_020_000L, null)), true, false,
+        ))
+        val ratio = result.measurements.single { it.name == "relative_mass_ratio_a_over_b" }
+        assertEquals(2.0, requireNotNull(ratio.value), 1e-5)
+        assertTrue(requireNotNull(ratio.lower) < 2.0 && requireNotNull(ratio.upper) > 2.0)
+        assertEquals("NOT_IDENTIFIABLE", result.measurements.single { it.name == "absolute_mass" }.status)
+    }
+
+    @Test fun `weak candidate refusal reason survives product fallback diagnostics`() {
+        val result = P12RelativeMassEngine().analyze(P12RelativeMassInput(
+            listOf(track("a", 10.0, 4.0), track("b", -2.0, 10.0)),
+            listOf(P7TemporalCandidate("impact", 980_000L, 1_020_000L, null)), true, false,
+        ))
+        assertTrue(result.measurements.any { it.name.startsWith("relative_mass_ratio_") && it.value == null })
+        assertTrue(result.diagnostics.any { it.contains("VELOCITY_CHANGE_DEGENERATE_RELATIVE_TO_FIT_UNCERTAINTY") })
+    }
+
+    @Test fun `anisotropic oblique changes retain a bounded ratio while nonisolated change refuses`() {
+        val a = vectorTrack("a", 80.0, 30.0, 40.0, 10.0)
+        val b = vectorTrack("b", -20.0, -10.0, 0.0, 0.0)
+        val interval = listOf(P7TemporalCandidate("impact", 980_000L, 1_020_000L, null))
+        val result = P12RelativeMassEngine().analyze(P12RelativeMassInput(listOf(a, b), interval, true, false))
+        val ratio = result.measurements.single { it.name == "relative_mass_ratio_a_over_b" }
+        assertEquals(0.5, requireNotNull(ratio.value), 1e-5)
+        assertTrue(requireNotNull(ratio.lower) < 0.5 && requireNotNull(ratio.upper) > 0.5)
+        val incompatible = P12RelativeMassEngine().analyze(P12RelativeMassInput(
+            listOf(a, vectorTrack("b", -20.0, -10.0, -40.0, -20.0)), interval, true, false,
+        ))
+        assertEquals(null, incompatible.measurements.single { it.name == "relative_mass_ratio_a_over_b" }.value)
     }
 
     @Test fun `video timing remains eligible when camera audio clock is unresolved`() {
-        val base = listOf(track("a", 10.0, 4.0), track("b", -2.0, 10.0))
+        val base = listOf(track("a", 100.0, 40.0), track("b", -20.0, 100.0))
         val videoOnly = P12RelativeMassEngine().analyze(P12RelativeMassInput(base, listOf(P7TemporalCandidate("visual_impact", 980_000L, 1_020_000L, null)), true, false))
         val noComparableTiming = P12RelativeMassEngine().analyze(P12RelativeMassInput(base, listOf(P7TemporalCandidate("audio_impact", 980_000L, 1_020_000L, "audio")), true, false))
         val extra = P12RelativeMassEngine().analyze(P12RelativeMassInput(base + track("c", 1.0, 1.0), listOf(P7TemporalCandidate("impact", 980_000L, 1_020_000L, "audio")), true, true))
@@ -166,7 +268,7 @@ class P12BodyReconstructionTest {
     }
 
     @Test fun `disjoint observation windows do not create a false third participant`() {
-        val nearEvent = listOf(track("a", 10.0, 4.0), track("b", -2.0, 10.0))
+        val nearEvent = listOf(track("a", 100.0, 40.0), track("b", -20.0, 100.0))
         val later = track("later", 1.0, 1.0).copy(samples = track("later", 1.0, 1.0).samples.map { it.copy(presentationTimeUs = it.presentationTimeUs + 2_000_000L) })
         val result = P12RelativeMassEngine().analyze(
             P12RelativeMassInput(nearEvent + later, listOf(P7TemporalCandidate("impact", 980_000L, 1_020_000L, "audio", 0.8)), true, true),
@@ -190,6 +292,15 @@ class P12BodyReconstructionTest {
             val seconds = (time - 1_000_000L) / 1_000_000.0
             val x = if (time < 1_000_000L) preVelocity * seconds else postVelocity * seconds
             P12BodySample(time, x, 0.0, 8, 8, 64, 0.01)
+        }
+        return P12BodyTrack(id, samples, P12BodyIdentityStatus.CONTINUOUS, emptyList())
+    }
+
+    private fun vectorTrack(id: String, preX: Double, preY: Double, postX: Double, postY: Double): P12BodyTrack {
+        val samples = listOf(700_000L, 800_000L, 900_000L, 1_100_000L, 1_200_000L, 1_300_000L).map { time ->
+            val seconds = (time - 1_000_000L) / 1_000_000.0
+            P12BodySample(time, (if (time < 1_000_000L) preX else postX) * seconds,
+                (if (time < 1_000_000L) preY else postY) * seconds, 8, 8, 64, 0.01)
         }
         return P12BodyTrack(id, samples, P12BodyIdentityStatus.CONTINUOUS, emptyList())
     }

@@ -1,6 +1,6 @@
 # Scientific foundations: observations before interpretations
 
-This page describes the **RC9 production path** and its limits. Longer [research specifications](SCIENTIFIC_SPEC.md) contain intended models that are not all implemented or validated. A model equation below is a conditional relationship, not a claim that RC9 established every variable from real media. [Architecture](ARCHITECTURE.md) · [Results terms](OUTPUT_REFERENCE.md)
+The RC9 sections below preserve the historical baseline; the [v49 two-object update](../evidence/v49/TECHNICAL_CHANGE.md) is summarized after them. Longer [research specifications](SCIENTIFIC_SPEC.md) contain intended models that are not all implemented or validated. An equation below is conditional, not a claim that the app established every variable from real media. [Architecture](ARCHITECTURE.md) · [Results terms](OUTPUT_REFERENCE.md)
 
 ![Theoretical resonance and collision scale ambiguities](../visuals/identifiability.svg)
 
@@ -38,7 +38,13 @@ For a one-body rebound against an assumed passive stationary environment, an eff
 
 Uncertainty in pixel localization, association, frame timing, scale, camera state, acoustic onset, physical source and model choice cannot be collapsed into one optimizer error bar. RC9 reports some local fit-based intervals and source/provenance diagnostics, but these intervals do **not** establish empirically calibrated coverage across real recordings. A 10 ms RMS bin is a measurement window, not a confidence interval. A candidate timing interval is not an exact contact instant. [Detailed uncertainty specification](UNCERTAINTY_IDENTIFIABILITY.md) · [NIST measurement uncertainty guide](https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty)
 
-The Results screen can withhold metric velocity without scale, absolute mass without a calibrated anchor, and image motion under insufficient illumination. A/B/C did not yield an admissible body pair. These outcomes preserve the distinction between a software stage executing and a physical quantity being identified. [Actual A/B/C/D record](../evidence/rc9/RC9-A-B-C-D-RESULTS.md)
+The Results screen can withhold metric velocity without scale, absolute mass without a calibrated anchor, and image motion under insufficient illumination. **In RC9**, A/B/C did not yield an admissible body pair. v49 later produced conditional synthetic pairs after a documented correction. These outcomes preserve the distinction between a software stage executing and a physical quantity being identified. [RC9 record](../evidence/rc9/RC9-A-B-C-D-RESULTS.md) · [v49 score](../evidence/v49/COMPARISON.md)
+
+## v49 two-object image-space ratio
+
+The v49 [foreground proposal](../android/app/src/main/java/org/framechanics/app/p12/P12TemporalForegroundReconstruction.kt) estimates luma background within the recording; [PTS-based association](../android/app/src/main/java/org/framechanics/app/p12/P12BodyReconstruction.kt) provisionally links anonymous regions and marks near ties ambiguous. A [visual piecewise-motion fit](../android/app/src/main/java/org/framechanics/app/p12/P12VisualChangeLocator.kt) nominates the velocity-change interval independently of delayed sound. Only two continuous participants with adequate observations on both sides and bounded camera motion can enter the [relative-mass engine](../android/app/src/main/java/org/framechanics/app/p12/P12RelativeMassEngine.kt). The app does **not** use the synthetic color labels used by the independent reference program.
+
+For ordered initially left/right bodies, `r = m_left/m_right > 0` and the conditional isolated impulse model gives `r Δv_left + Δv_right ≈ 0`. The [profile estimator](../android/app/src/main/java/org/framechanics/app/p12/P12MomentumRatioProfile.kt) minimizes `Q(r) = Σ_axis (r Δv_left + Δv_right)^2/(r²σ_left² + σ_right²)` over positive ratios. Bounded crossings at `Q_min + 3.8414588` form its conditional 95% one-parameter velocity-error range. A side is called heavier only when that entire range lies above or below 1. The range excludes tracking bias, external impulse, wrong participant identity and other model error. Multiplying both masses and impulse by the same positive factor leaves the motion unchanged: absolute mass is still unidentifiable. The verified [constructed-video score](../evidence/v49/COMPARISON.md) cannot establish real-world mass accuracy.
 
 ## Physics references
 

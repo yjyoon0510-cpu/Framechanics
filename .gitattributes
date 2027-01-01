@@ -1,0 +1,9 @@
+*.mp4 -text
+*.png -text
+*.jar -text
+evidence/v49/records/*.json -text
+evidence/v49/v49_saved_results_score.json -text
+evidence/v49/development/*.json -text
+evidence/v49/development/*.txt -text
+evidence/v49/development/*.diff -text
+evidence/v49/device/*.txt -text

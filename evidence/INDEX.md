@@ -1,6 +1,6 @@
 # Selected evidence and original provenance
 
-Most files here are original copies from the retained evidence package or supplied synthetic kit. Git patches are exact historical diffs. The path-free RC9 field extract and independent PCM reference are explicitly derived during publication preparation. “Physical observation” denotes a phone screenshot or real-recording audit, **not** validated physical accuracy. Original SHA-256 values for selected copied artifacts are in [ORIGINS.json](ORIGINS.json).
+The table below preserves the original **RC9** evidence index. The new [v49 controlled synthetic evidence](v49/) and its [device summary](v49/DEVICE_VALIDATION.md) are indexed after it. Most files here are original copies from retained evidence packages or the supplied synthetic kit. Git patches are exact historical diffs. The path-free RC9 field extract and independent PCM reference are explicitly derived during publication preparation. “Physical observation” denotes a phone screenshot or real-recording audit, **not** validated physical accuracy. Original SHA-256 values for selected older copies are in [ORIGINS.json](ORIGINS.json).
 
 | File | Original source | What it shows | Class |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Most files here are original copies from the retained evidence package or suppli
 | [make_inputs.py](../testdata/synthetic_abcd/verification/make_inputs.py) | `downloads:Framechanics_Finish/verification/make_inputs.py` | Original independent synthetic input specification or verification utility. | synthetic validation |
 | [KIT_PROVENANCE.md](../testdata/synthetic_abcd/KIT_PROVENANCE.md) | Public summary of the separately retained original `Framechanics_Finish/README.md`; local agent instructions and absent-file references are omitted. | Synthetic input purpose, limitations and ChatGPT assistance. | sanitized provenance |
 
-## Scientific boundaries
+## RC9 scientific boundaries
 
 - A/B/C/D are constructed synthetic media. Their independent reference is not application output.
 - The P26/P27 3/7 score is from an offline evaluator. RC9 has bounded anonymous retention in production; its retained candidates were not scored by that evaluator as RC9 device output.
@@ -53,3 +53,17 @@ Most files here are original copies from the retained evidence package or suppli
 | --- | --- | --- | --- |
 | [archived_app_outputs_selected.json](rc9/archived_app_outputs_selected.json) | Selected fields copied exactly from four original persisted RC9 analysis JSON files; original whole-file SHA-256 values are embedded. Private file paths and session data were omitted. | A/B/C/D RMS bins, candidate intervals, counts and refusals. It is **archived app output**, not a fresh Android run. | Sanitized implementation observation |
 | [independent_ab_pcm_rms.json](rc9/independent_ab_pcm_rms.json) | Publication-time independent PyAV decode of included synthetic A/B files via [recompute_rms_pyav.py](../tools/recompute_rms_pyav.py). | Complete 10 ms reference RMS timelines and strongest-bin shift. Not Framechanics output. | Recomputed synthetic reference |
+
+## v49 controlled two-object milestone
+
+| Artifact | Source and role | Class |
+| --- | --- | --- |
+| [A/B/C/D/H original saved analysis JSON](v49/records/) | Byte-identical copies of persisted Nokia v49 synthetic analysis records, each retaining its media SHA-256. These are **application outputs**, not independent truth. | Android implementation observation |
+| [A/B/C/D videos](../testdata/synthetic_abcd/media/) and [silent H](../testdata/synthetic_two_object_h/H.mp4) | Original constructed inputs. H was created after the v47 source freeze, failed on its first v47 analysis and became a development case after correction. | Synthetic inputs |
+| [Independent score](v49/v49_saved_results_score.json) and [evaluator](../validation/two_object/score_saved_results.py) | Decoded-color centers and velocities used only outside the app to score ordered ratio, identity continuity and timing. | Synthetic reference/comparison |
+| [A](v49/v49-A-results.png), [C](v49/v49-C-results.png), [D](v49/v49-D-results.png), [H](v49/v49-H-results.png) | Genuine Nokia Results screens restored from History, including conditional numbers and dark-scene refusal. | Device UI observation |
+| [v49 device summary](v49/DEVICE_VALIDATION.md), [selected Android log](v49/device/v49-regression.txt), [dark replay](v49/device/v49-dark-preserved.txt), [P39 receipt extract](v49/device/P39_build_receipt_sanitized_extract.json) | Historical build and selected device tests, separately labeled from fresh public-source Python/CI checks. | Historical functional validation |
+| [v47 first H refusal](v49/development/v47-H-first.json), [v48 first H output](v49/development/v48-H-first.json), [v46/v48 regression logs](v49/development/) | Original failed approaches and subsequent corrections. | Development failure evidence |
+| [Production diff](v49/development/RC9_to_v49_production_source.diff), [technical explanation](v49/TECHNICAL_CHANGE.md), [chronology](v49/CHRONOLOGY.md) | Actual code changes, assumptions, rejection gates and disclosed reused cases. | Implementation and interpretation |
+
+The maximum **2.70% relative ratio error** and zero scored identity-switch samples apply only to these rendered development motions. The v49 conditional velocity-error ranges do not include physical model discrepancy. Real-object identity, contact, isolation, metric velocity and physical mass accuracy remain unverified. See [the complete comparison](v49/COMPARISON.md) and [limits](../LIMITATIONS.md).

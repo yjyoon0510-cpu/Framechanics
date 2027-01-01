@@ -11,8 +11,8 @@ android {
         applicationId = "org.framechanics.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 42
-        versionName = "0.9.0-release-candidate.9"
+        versionCode = 49
+        versionName = "0.9.0-two-object-dev.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

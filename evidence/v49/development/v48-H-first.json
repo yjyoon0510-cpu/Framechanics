@@ -1,0 +1,1569 @@
+{
+  "schema_version": "p11_persisted_analysis_1.0.0",
+  "analysis_schema_version": "p12_body_mass_analysis_1.0.0",
+  "session_id": "session_f0db90d1-f4c1-4e04-851e-cf3666140239",
+  "persisted_at_epoch_millis": 1798741566407,
+  "persistence_order": 359,
+  "raw_manifest_sha256": "a3f147c0e1a1ee8e14ff2e857aaf10cb15be538d088660aa5153c831708df211",
+  "raw_artifacts": [
+    {
+      "artifact_id": "imported_media",
+      "sha256": "28cb5801ed1317c31951f4e1adc6aeb482747d570d25c22cb563a5f1f1682c24",
+      "byte_length": 195365
+    }
+  ],
+  "headline": "Experimental mass relationship (conditional)",
+  "detail": "The initially right object appears heavier. Initially left \/ initially right mass ratio: 0.663 [0.572, 0.762] (conditional 95% velocity-error range). Horizontal velocity, left: +45.1 before, -22.7 after px\/s; right: -30.0 before, +15.0 after px\/s. Image scale: 320 x 180 analyzed pixels, not physical distance. Assumptions: common image scale, negligible outside impulse, stable camera, and persistent identity. Contact and isolation are not verified; physical mass accuracy is unvalidated.\nAn experimental, model-dependent relative mass estimate was retained from two reconstructed motion-region candidates. Its interval and assumptions are required: it is not an absolute mass or a confirmed contact, and real-world physical accuracy is UNVALIDATED.\nPhysical accuracy status: UNVALIDATED. Digital and synthetic checks do not establish real-world object tracking or physical measurement accuracy.\nAudio RMS timeline unavailable: no decoded audio samples were retained.\nExperimental mass relationship (conditional): p12_foreground__body_0 \/ p12_foreground__body_1 = 0.663 : 1 [0.572, 0.762]. The left body ID is the numerator and the right body ID is the denominator; both are anonymous reconstructed candidates, not semantic object labels. Real-world physical accuracy is UNVALIDATED. Initially left body divided by initially right body. Positive two-body momentum ratio with a 95% Gaussian velocity-error profile interval, conditional on persistent body candidates, common local image plane, bounded camera motion, isolated impulse, and provisional independent fit-component uncertainty. Isolation is unverified: a collinear external impulse can mimic another ratio. The interval excludes that model uncertainty.\nAlternative hypothesis for p12_foreground__body_0 \/ p12_foreground__body_1 near 1.167 s-1.300 s. This remains an alternative, not confirmed contact.\nInteraction timing interval: 1.17-1.30 s. Video-only motion interval; audio was absent or its clock was not comparable.\nExperimental anonymous-region motion before the event (p12_foreground__body_0): 45.1 px\/s. Fitted interval: 41.3-48.9 px\/s.\np12 foreground  body 0 pre velocity y: 0.000626 px\/s. Fitted interval: -3.80-3.80 px\/s.\nExperimental anonymous-region motion after the event (p12_foreground__body_0): -22.7 px\/s. Fitted interval: -26.5--18.9 px\/s.\np12 foreground  body 0 post velocity y: -0.00834 px\/s. Fitted interval: -3.80-3.79 px\/s.\nExperimental anonymous-region motion before the event (p12_foreground__body_1): -30.0 px\/s. Fitted interval: -33.8--26.2 px\/s.\np12 foreground  body 1 pre velocity y: 0.000886 px\/s. Fitted interval: -3.79-3.80 px\/s.\nExperimental anonymous-region motion after the event (p12_foreground__body_1): 15.0 px\/s. Fitted interval: 11.2-18.7 px\/s.\np12 foreground  body 1 post velocity y: 0.000886 px\/s. Fitted interval: -3.79-3.80 px\/s.\nUnavailable: absolute mass is not identifiable from this evidence.\nUnavailable: metric velocity requires a known physical scene scale.\nUnavailable: isolation unverified external impulse unbounded.\nUnavailable: p12 experimental validation pending.",
+  "provenance": "IMPORTED_MEDIA",
+  "acoustic_quality": {
+    "analyzed_frame_count": 0,
+    "discontinuity_count": 0,
+    "clipped_fraction": 0,
+    "diagnostics": [
+      "NO_DECODABLE_AUDIO_SAMPLES",
+      "INSUFFICIENT_AUDIO_FOR_TRANSIENT_WINDOW"
+    ]
+  },
+  "audio_rms_timeline": {
+    "method": "nonoverlapping_pcm_channel_mean_square_bins",
+    "bin_width_us": 10000,
+    "timeline_origin": "audio_stream_time_zero",
+    "decoded_frame_count": 0,
+    "amplitude_unit": "normalized_sample_full_scale",
+    "waveform_truncated": false,
+    "equal_maximum_bin_count": 0,
+    "maximum_bins_truncated": false,
+    "maximum_bins": [],
+    "maximum_bin": null,
+    "bins": [],
+    "diagnostics": [
+      "NO_DECODABLE_AUDIO_SAMPLES"
+    ]
+  },
+  "acoustic_candidates": [],
+  "acoustic_modal_observations": [],
+  "visual_oscillation_observations": [],
+  "audio_visual_modal_compatibilities": [],
+  "interaction_hypotheses": [
+    {
+      "hypothesis_id": "p12_pair_p12_foreground__body_0_p12_foreground__body_1_p12_visual_change_1166666_1300000",
+      "lower_time_us": 1166666,
+      "upper_time_us": 1300000,
+      "participant_track_ids": [
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ],
+      "relative_support": 0,
+      "support_level": "WEAK_SUPPORT",
+      "source_status": "TWO_BODY_COMMON_PLANE_ISOLATED_IMPULSE_CONDITIONAL",
+      "alternatives_retained": 1,
+      "diagnostics": [
+        "BODY_REGIONS_PERSISTENT",
+        "P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT",
+        "VISUAL_MOTION_TIMING_NOMINATES_WINDOW",
+        "SYMMETRIC_VELOCITY_ERROR_PROFILE",
+        "VALIDATION_STATUS_IMPLEMENTED_NOT_EXPERIMENTALLY_VALIDATED",
+        "CHANGE_VECTOR_COSINE=-0.9999999912490043",
+        "MOMENTUM_PROFILE_SCORE=3.269626065891204E-6"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "name": "p12_foreground__body_0_pre_velocity_x",
+      "value": 45.09076288473443,
+      "unit": "px\/s",
+      "lower": 41.29458880787435,
+      "upper": 48.886936961594515,
+      "status": "MODEL_DEPENDENT",
+      "reason": "PTS-weighted fit to a P12 motion-region body candidate.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "p12_foreground__body_0_pre_velocity_y",
+      "value": 6.255235703243738E-4,
+      "unit": "px\/s",
+      "lower": -3.795548553289762,
+      "upper": 3.7967996004304108,
+      "status": "MODEL_DEPENDENT",
+      "reason": "PTS-weighted fit to a P12 motion-region body candidate.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "p12_foreground__body_0_post_velocity_x",
+      "value": -22.66945853522077,
+      "unit": "px\/s",
+      "lower": -26.465291528643622,
+      "upper": -18.873625541797917,
+      "status": "MODEL_DEPENDENT",
+      "reason": "PTS-weighted fit to a P12 motion-region body candidate.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "p12_foreground__body_0_post_velocity_y",
+      "value": -0.008338821232768764,
+      "unit": "px\/s",
+      "lower": -3.8041718146556196,
+      "upper": 3.7874941721900823,
+      "status": "MODEL_DEPENDENT",
+      "reason": "PTS-weighted fit to a P12 motion-region body candidate.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "p12_foreground__body_1_pre_velocity_x",
+      "value": -29.957490847639562,
+      "unit": "px\/s",
+      "lower": -33.75333640020161,
+      "upper": -26.161645295077516,
+      "status": "MODEL_DEPENDENT",
+      "reason": "PTS-weighted fit to a P12 motion-region body candidate.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "p12_foreground__body_1_pre_velocity_y",
+      "value": 8.862243899675377E-4,
+      "unit": "px\/s",
+      "lower": -3.794959328172079,
+      "upper": 3.7967317769520137,
+      "status": "MODEL_DEPENDENT",
+      "reason": "PTS-weighted fit to a P12 motion-region body candidate.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "p12_foreground__body_1_post_velocity_x",
+      "value": 14.953568883004497,
+      "unit": "px\/s",
+      "lower": 11.157723330442451,
+      "upper": 18.749414435566543,
+      "status": "MODEL_DEPENDENT",
+      "reason": "PTS-weighted fit to a P12 motion-region body candidate.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "p12_foreground__body_1_post_velocity_y",
+      "value": 8.862243899675377E-4,
+      "unit": "px\/s",
+      "lower": -3.794959328172079,
+      "upper": 3.7967317769520137,
+      "status": "MODEL_DEPENDENT",
+      "reason": "PTS-weighted fit to a P12 motion-region body candidate.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "interaction_time_interval",
+      "unit": "s",
+      "lower": 1.166666,
+      "upper": 1.3,
+      "status": "MODEL_DEPENDENT",
+      "reason": "Video-only motion interval; audio was absent or its clock was not comparable.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "relative_mass_ratio_p12_foreground__body_0_over_p12_foreground__body_1",
+      "value": 0.6627938670110296,
+      "unit": "dimensionless",
+      "lower": 0.5715453795110472,
+      "upper": 0.7624149581321958,
+      "status": "MODEL_DEPENDENT",
+      "reason": "Initially left body divided by initially right body. Positive two-body momentum ratio with a 95% Gaussian velocity-error profile interval, conditional on persistent body candidates, common local image plane, bounded camera motion, isolated impulse, and provisional independent fit-component uncertainty. Isolation is unverified: a collinear external impulse can mimic another ratio. The interval excludes that model uncertainty.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "relative_mass_vector_residual",
+      "value": 0.005941512782367189,
+      "unit": "px\/s",
+      "lower": 0,
+      "upper": 9.113858454767765,
+      "status": "MODEL_DEPENDENT",
+      "reason": "Residual of mA Delta-vA + mB Delta-vB after fitting the positive ratio; not an external-impulse measurement.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    },
+    {
+      "name": "absolute_mass",
+      "unit": "kg",
+      "status": "NOT_IDENTIFIABLE",
+      "reason": "Collision kinematics preserve a common positive mass scale. Supply a declared known reference mass only through the separate reference path.",
+      "provenance_ids": [
+        "p12_visual_change_1166666_1300000",
+        "p12_foreground__body_0",
+        "p12_foreground__body_1"
+      ]
+    }
+  ],
+  "trajectories": [
+    {
+      "track_id": "p12_foreground__body_0",
+      "coordinate_system": "IMAGE_PIXELS",
+      "diagnostics": [
+        "P12_MOTION_REGION_BODY_CANDIDATE",
+        "IDENTITY_CONTINUOUS"
+      ],
+      "samples": [
+        {
+          "presentation_time_us": 0,
+          "x_px": 91.31444759206799,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.5967388862370484,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 33333,
+          "x_px": 92.77840112201963,
+          "y_px": 89.31697054698458,
+          "localization_radius_px": 1.6702159496224047,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 66666,
+          "x_px": 94.34696755994358,
+          "y_px": 89.31734837799718,
+          "localization_radius_px": 1.6201307648907717,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 100000,
+          "x_px": 95.6916548797737,
+          "y_px": 89.31824611032532,
+          "localization_radius_px": 1.5956092512274258,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 133333,
+          "x_px": 97.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 166666,
+          "x_px": 98.68085106382979,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 200000,
+          "x_px": 100.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 233333,
+          "x_px": 101.6756373937677,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.5967388862370484,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 266666,
+          "x_px": 103.36338028169014,
+          "y_px": 89.34788732394367,
+          "localization_radius_px": 1.6461649841159838,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 300000,
+          "x_px": 104.7315340909091,
+          "y_px": 89.34943181818181,
+          "localization_radius_px": 1.6258738908940353,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 333333,
+          "x_px": 106.29018492176387,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 366666,
+          "x_px": 107.70981507823613,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 400000,
+          "x_px": 109.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 433333,
+          "x_px": 110.68085106382979,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 466666,
+          "x_px": 112.43661971830986,
+          "y_px": 89.3169014084507,
+          "localization_radius_px": 1.67374085530115,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 500000,
+          "x_px": 113.76868829337094,
+          "y_px": 89.31734837799718,
+          "localization_radius_px": 1.6473254812527993,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 533333,
+          "x_px": 115.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 566666,
+          "x_px": 116.70254957507082,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 600000,
+          "x_px": 118.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 633333,
+          "x_px": 119.68085106382979,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 666666,
+          "x_px": 121.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 700000,
+          "x_px": 122.79577464788733,
+          "y_px": 89.3169014084507,
+          "localization_radius_px": 1.67374085530115,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 733333,
+          "x_px": 124.25352112676056,
+          "y_px": 89.3169014084507,
+          "localization_radius_px": 1.67374085530115,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 766666,
+          "x_px": 125.56338028169014,
+          "y_px": 89.3169014084507,
+          "localization_radius_px": 1.67374085530115,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 800000,
+          "x_px": 127.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 833333,
+          "x_px": 128.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 866666,
+          "x_px": 130.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 900000,
+          "x_px": 131.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 933333,
+          "x_px": 133.29745042492917,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 966666,
+          "x_px": 134.59097320169252,
+          "y_px": 89.31734837799718,
+          "localization_radius_px": 1.6473254812527993,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1000000,
+          "x_px": 136.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1033333,
+          "x_px": 137.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1066666,
+          "x_px": 139.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1100000,
+          "x_px": 140.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1133333,
+          "x_px": 142.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1166666,
+          "x_px": 143.66478076379067,
+          "y_px": 89.31824611032532,
+          "localization_radius_px": 1.6224207035105391,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1300000,
+          "x_px": 143,
+          "y_px": 89.30845070422535,
+          "localization_radius_px": 1.6189894257107982,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1333333,
+          "x_px": 142.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1366666,
+          "x_px": 141.48221906116643,
+          "y_px": 89.21052631578948,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1400000,
+          "x_px": 140.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1433333,
+          "x_px": 140.0210970464135,
+          "y_px": 89.30520393811533,
+          "localization_radius_px": 1.6178504952668409,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1466666,
+          "x_px": 139.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1500000,
+          "x_px": 138.46799431009958,
+          "y_px": 89.2176386913229,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1533333,
+          "x_px": 137.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1566666,
+          "x_px": 137,
+          "y_px": 89.30845070422535,
+          "localization_radius_px": 1.6189894257107982,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1600000,
+          "x_px": 136.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1633333,
+          "x_px": 135.38841807909606,
+          "y_px": 89.24152542372882,
+          "localization_radius_px": 1.6761032288908417,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1666666,
+          "x_px": 134.61951909476662,
+          "y_px": 89.34794908062234,
+          "localization_radius_px": 1.6496538576533932,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1700000,
+          "x_px": 133.99859550561797,
+          "y_px": 89.30477528089888,
+          "localization_radius_px": 1.6438513287433374,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1733333,
+          "x_px": 133.29745042492917,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1766666,
+          "x_px": 132.5,
+          "y_px": 89.22222222222223,
+          "localization_radius_px": 1.6012815380508714,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1800000,
+          "x_px": 131.6614730878187,
+          "y_px": 89.31019830028329,
+          "localization_radius_px": 1.5967388862370484,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1833333,
+          "x_px": 131.0210970464135,
+          "y_px": 89.30520393811533,
+          "localization_radius_px": 1.6178504952668409,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1866666,
+          "x_px": 130.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1900000,
+          "x_px": 129.50142045454547,
+          "y_px": 89.23863636363636,
+          "localization_radius_px": 1.5990053726670783,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1933333,
+          "x_px": 128.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1966666,
+          "x_px": 128.0210970464135,
+          "y_px": 89.30520393811533,
+          "localization_radius_px": 1.6178504952668409,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2000000,
+          "x_px": 127.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2033333,
+          "x_px": 126.48221906116643,
+          "y_px": 89.21052631578948,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2066666,
+          "x_px": 125.56090651558074,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6784756337992488,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2100000,
+          "x_px": 124.93006993006993,
+          "y_px": 89.3034965034965,
+          "localization_radius_px": 1.6678783474277077,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2133333,
+          "x_px": 124.25352112676056,
+          "y_px": 89.3169014084507,
+          "localization_radius_px": 1.67374085530115,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2166666,
+          "x_px": 123.60623229461757,
+          "y_px": 89.24504249291785,
+          "localization_radius_px": 1.6784756337992488,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2200000,
+          "x_px": 122.79577464788733,
+          "y_px": 89.3169014084507,
+          "localization_radius_px": 1.67374085530115,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2233333,
+          "x_px": 122.13966480446928,
+          "y_px": 89.30307262569832,
+          "localization_radius_px": 1.694552560379367,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2266666,
+          "x_px": 121.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2300000,
+          "x_px": 120.51778093883357,
+          "y_px": 89.21052631578948,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2333333,
+          "x_px": 119.68085106382979,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2366666,
+          "x_px": 119,
+          "y_px": 89.30845070422535,
+          "localization_radius_px": 1.6189894257107982,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2400000,
+          "x_px": 118.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2433333,
+          "x_px": 117.49430199430199,
+          "y_px": 89.22792022792022,
+          "localization_radius_px": 1.6012815380508714,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2466666,
+          "x_px": 116.70981507823613,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2500000,
+          "x_px": 116,
+          "y_px": 89.30196629213484,
+          "localization_radius_px": 1.6167139650982856,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2533333,
+          "x_px": 115.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2566666,
+          "x_px": 114.515625,
+          "y_px": 89.24431818181819,
+          "localization_radius_px": 1.6258738908940353,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2600000,
+          "x_px": 113.76868829337094,
+          "y_px": 89.31734837799718,
+          "localization_radius_px": 1.6473254812527993,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2633333,
+          "x_px": 113.07132867132867,
+          "y_px": 89.31468531468532,
+          "localization_radius_px": 1.6678783474277077,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2666666,
+          "x_px": 112.42334739803094,
+          "y_px": 89.33333333333333,
+          "localization_radius_px": 1.6725634081942544,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2700000,
+          "x_px": 111.50640113798009,
+          "y_px": 89.22332859174965,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2733333,
+          "x_px": 110.70981507823613,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2766666,
+          "x_px": 110.0210970464135,
+          "y_px": 89.30520393811533,
+          "localization_radius_px": 1.6178504952668409,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2800000,
+          "x_px": 109.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2833333,
+          "x_px": 108.5,
+          "y_px": 89.22222222222223,
+          "localization_radius_px": 1.6012815380508714,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2866666,
+          "x_px": 107.66147308781869,
+          "y_px": 89.31019830028329,
+          "localization_radius_px": 1.5967388862370484,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2900000,
+          "x_px": 107.00140449438203,
+          "y_px": 89.31320224719101,
+          "localization_radius_px": 1.6167139650982856,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2933333,
+          "x_px": 106.31914893617021,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2966666,
+          "x_px": 105.47585227272727,
+          "y_px": 89.21164772727273,
+          "localization_radius_px": 1.5990053726670783,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "track_id": "p12_foreground__body_1",
+      "coordinate_system": "IMAGE_PIXELS",
+      "diagnostics": [
+        "P12_MOTION_REGION_BODY_CANDIDATE",
+        "IDENTITY_CONTINUOUS"
+      ],
+      "samples": [
+        {
+          "presentation_time_us": 0,
+          "x_px": 209.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 33333,
+          "x_px": 208.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 66666,
+          "x_px": 207.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 100000,
+          "x_px": 206.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 133333,
+          "x_px": 205.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 166666,
+          "x_px": 204.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 200000,
+          "x_px": 203.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 233333,
+          "x_px": 202.29745042492917,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 266666,
+          "x_px": 201.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 300000,
+          "x_px": 200.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 333333,
+          "x_px": 199.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 366666,
+          "x_px": 198.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 400000,
+          "x_px": 197.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 433333,
+          "x_px": 196.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 466666,
+          "x_px": 195.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 500000,
+          "x_px": 194.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 533333,
+          "x_px": 193.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 566666,
+          "x_px": 192.29745042492917,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 600000,
+          "x_px": 191.29745042492917,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 633333,
+          "x_px": 190.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 666666,
+          "x_px": 189.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 700000,
+          "x_px": 188.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 733333,
+          "x_px": 187.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 766666,
+          "x_px": 186.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 800000,
+          "x_px": 185.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 833333,
+          "x_px": 184.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 866666,
+          "x_px": 183.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 900000,
+          "x_px": 182.29745042492917,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 933333,
+          "x_px": 181.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 966666,
+          "x_px": 180.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1000000,
+          "x_px": 179.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1033333,
+          "x_px": 178.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1066666,
+          "x_px": 177.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1100000,
+          "x_px": 176.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1133333,
+          "x_px": 175.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1166666,
+          "x_px": 174.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1300000,
+          "x_px": 174.70254957507083,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1333333,
+          "x_px": 175.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1366666,
+          "x_px": 175.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1400000,
+          "x_px": 176.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1433333,
+          "x_px": 176.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1466666,
+          "x_px": 177.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1500000,
+          "x_px": 177.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1533333,
+          "x_px": 178.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1566666,
+          "x_px": 178.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1600000,
+          "x_px": 179.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1633333,
+          "x_px": 179.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1666666,
+          "x_px": 180.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1700000,
+          "x_px": 180.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1733333,
+          "x_px": 181.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1766666,
+          "x_px": 181.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1800000,
+          "x_px": 182.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1833333,
+          "x_px": 182.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1866666,
+          "x_px": 183.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1900000,
+          "x_px": 183.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1933333,
+          "x_px": 184.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 1966666,
+          "x_px": 184.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2000000,
+          "x_px": 185.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2033333,
+          "x_px": 185.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2066666,
+          "x_px": 186.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2100000,
+          "x_px": 186.70254957507083,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2133333,
+          "x_px": 187.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2166666,
+          "x_px": 187.70254957507083,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2200000,
+          "x_px": 188.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2233333,
+          "x_px": 188.70254957507083,
+          "y_px": 89.3186968838527,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2266666,
+          "x_px": 189.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2300000,
+          "x_px": 189.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2333333,
+          "x_px": 190.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2366666,
+          "x_px": 190.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2400000,
+          "x_px": 191.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2433333,
+          "x_px": 191.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2466666,
+          "x_px": 192.29745042492917,
+          "y_px": 89.3201133144476,
+          "localization_radius_px": 1.6235693200816779,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2500000,
+          "x_px": 192.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2533333,
+          "x_px": 193.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2566666,
+          "x_px": 193.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2600000,
+          "x_px": 194.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2633333,
+          "x_px": 194.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2666666,
+          "x_px": 195.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2700000,
+          "x_px": 195.70981507823612,
+          "y_px": 89.34992887624466,
+          "localization_radius_px": 1.600142241187995,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2733333,
+          "x_px": 196.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2766666,
+          "x_px": 196.7315340909091,
+          "y_px": 89.34943181818181,
+          "localization_radius_px": 1.6258738908940353,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2800000,
+          "x_px": 197.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2833333,
+          "x_px": 197.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2866666,
+          "x_px": 198.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2900000,
+          "x_px": 198.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2933333,
+          "x_px": 199.31914893617022,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        },
+        {
+          "presentation_time_us": 2966666,
+          "x_px": 199.68085106382978,
+          "y_px": 89.31914893617021,
+          "localization_radius_px": 1.5978709238739224,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    "ABSOLUTE_MASS_NOT_IDENTIFIABLE",
+    "METRIC_KINEMATICS_WITHHELD_WITHOUT_SCALE",
+    "ISOLATION_UNVERIFIED_EXTERNAL_IMPULSE_UNBOUNDED",
+    "P12_EXPERIMENTAL_VALIDATION_PENDING"
+  ],
+  "diagnostics": [
+    "P12_WINDOWED_CODEC_PTS_MOTION_REGIONS",
+    "P12_MOTION_REGIONS_ARE_BODY_CANDIDATE_EVIDENCE_NOT_CONTACT",
+    "P12_SHADOW_REFLECTION_DEFORMATION_AND_ROTATION_ALTERNATIVES_NOT_EXCLUDED",
+    "VISUAL_COVERAGE_ONLY_WINDOW",
+    "NOT_A_MOTION_OR_BODY_DETECTION",
+    "P12_TEMPORAL_BACKGROUND_LOWER_DECILE_BRIGHT_SKEW=2434\/415",
+    "P12_FOREGROUND_PROPOSAL_COVERAGE=87\/90",
+    "P12_FOREGROUND_TRANSIENT_MERGES_WITHHELD_NOT_INTERPOLATED",
+    "P12_FOREGROUND_MINIMUM_COMPONENT_AREA=70",
+    "P12_FOREGROUND_MAXIMUM_ASSOCIATION_GAP_US=199998",
+    "P12_FOREGROUND_BODY_TRACK_COUNT=2",
+    "P12_OVERLAPPING_WINDOW_PTS_OBSERVATIONS_DEDUPLICATED",
+    "P12_ANALYZED_RASTER=320x180",
+    "P12_COHERENT_BOUNDARY_BODIES=2",
+    "P12_UNPAIRED_MOTION_REGION_ALTERNATIVES=8",
+    "P12_FOREGROUND_UNEXPLAINED_CHANGE_ALTERNATIVES=0",
+    "P12_TEMPORAL_FOREGROUND_RECONSTRUCTION_SELECTED",
+    "VISUAL_PIECEWISE_CENTER_FIT_CHANGE_INTERVAL",
+    "P12_VISUAL_SINGLE_FIT_COST=22556.52191159266",
+    "P12_VISUAL_SPLIT_FIT_COST=0.7460544137995224",
+    "AUDIO_NOT_USED_TO_SELECT_VISUAL_EVENT",
+    "P12_TWO_BODY_COMMON_PLANE_CONDITIONAL_MODEL",
+    "P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT",
+    "P12_ABSOLUTE_MASS_WITHHELD_WITHOUT_REFERENCE",
+    "P12_VISUAL_ONLY_INTERVAL_USED_AUDIO_NOT_COMPARABLE_OR_ABSENT",
+    "P12_RECONSTRUCTED_TRACK_COUNT=2",
+    "P12_TRACK_SUMMARY=p12_foreground__body_0:CONTINUOUS:87:0\/2966666",
+    "P12_TRACK_SUMMARY=p12_foreground__body_1:CONTINUOUS:87:0\/2966666",
+    "P7_P12_VISUAL_WINDOWS_AUDIO_INDEPENDENT",
+    "P12_WINDOWED_CODEC_PTS_MOTION_REGIONS",
+    "P12_MOTION_REGIONS_ARE_BODY_CANDIDATE_EVIDENCE_NOT_CONTACT",
+    "P12_SHADOW_REFLECTION_DEFORMATION_AND_ROTATION_ALTERNATIVES_NOT_EXCLUDED",
+    "VISUAL_COVERAGE_ONLY_WINDOW",
+    "NOT_A_MOTION_OR_BODY_DETECTION",
+    "P12_TEMPORAL_BACKGROUND_LOWER_DECILE_BRIGHT_SKEW=2434\/415",
+    "P12_FOREGROUND_PROPOSAL_COVERAGE=87\/90",
+    "P12_FOREGROUND_TRANSIENT_MERGES_WITHHELD_NOT_INTERPOLATED",
+    "P12_FOREGROUND_MINIMUM_COMPONENT_AREA=70",
+    "P12_FOREGROUND_MAXIMUM_ASSOCIATION_GAP_US=199998",
+    "P12_FOREGROUND_BODY_TRACK_COUNT=2",
+    "P12_OVERLAPPING_WINDOW_PTS_OBSERVATIONS_DEDUPLICATED",
+    "P12_ANALYZED_RASTER=320x180",
+    "P12_COHERENT_BOUNDARY_BODIES=2",
+    "P12_UNPAIRED_MOTION_REGION_ALTERNATIVES=8",
+    "P12_FOREGROUND_UNEXPLAINED_CHANGE_ALTERNATIVES=0",
+    "P12_TEMPORAL_FOREGROUND_RECONSTRUCTION_SELECTED",
+    "VISUAL_PIECEWISE_CENTER_FIT_CHANGE_INTERVAL",
+    "P12_VISUAL_SINGLE_FIT_COST=22556.52191159266",
+    "P12_VISUAL_SPLIT_FIT_COST=0.7460544137995224",
+    "AUDIO_NOT_USED_TO_SELECT_VISUAL_EVENT",
+    "P12_TWO_BODY_COMMON_PLANE_CONDITIONAL_MODEL",
+    "P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT",
+    "P12_ABSOLUTE_MASS_WITHHELD_WITHOUT_REFERENCE",
+    "P12_VISUAL_ONLY_INTERVAL_USED_AUDIO_NOT_COMPARABLE_OR_ABSENT",
+    "P12_RECONSTRUCTED_TRACK_COUNT=2",
+    "P12_TRACK_SUMMARY=p12_foreground__body_0:CONTINUOUS:87:0\/2966666",
+    "P12_TRACK_SUMMARY=p12_foreground__body_1:CONTINUOUS:87:0\/2966666",
+    "P12_WINDOWED_CODEC_PTS_MOTION_REGIONS",
+    "P12_MOTION_REGIONS_ARE_BODY_CANDIDATE_EVIDENCE_NOT_CONTACT",
+    "P12_SHADOW_REFLECTION_DEFORMATION_AND_ROTATION_ALTERNATIVES_NOT_EXCLUDED",
+    "VISUAL_COVERAGE_ONLY_WINDOW",
+    "NOT_A_MOTION_OR_BODY_DETECTION",
+    "P12_TEMPORAL_BACKGROUND_LOWER_DECILE_BRIGHT_SKEW=2434\/415",
+    "P12_FOREGROUND_PROPOSAL_COVERAGE=87\/90",
+    "P12_FOREGROUND_TRANSIENT_MERGES_WITHHELD_NOT_INTERPOLATED",
+    "P12_FOREGROUND_MINIMUM_COMPONENT_AREA=70",
+    "P12_FOREGROUND_MAXIMUM_ASSOCIATION_GAP_US=199998",
+    "P12_FOREGROUND_BODY_TRACK_COUNT=2",
+    "P12_OVERLAPPING_WINDOW_PTS_OBSERVATIONS_DEDUPLICATED",
+    "P12_ANALYZED_RASTER=320x180",
+    "P12_COHERENT_BOUNDARY_BODIES=2",
+    "P12_UNPAIRED_MOTION_REGION_ALTERNATIVES=8",
+    "P12_FOREGROUND_UNEXPLAINED_CHANGE_ALTERNATIVES=0",
+    "P12_TEMPORAL_FOREGROUND_RECONSTRUCTION_SELECTED",
+    "VISUAL_OR_COMPARABLE_AUDIO_TIMING_INTERVAL_REQUIRED",
+    "P22_RECONSTRUCTED_TRACK_COUNT=2",
+    "P22_TRACK_SUMMARY=p12_foreground__body_0:CONTINUOUS:87:0\/2966666",
+    "P22_TRACK_SUMMARY=p12_foreground__body_1:CONTINUOUS:87:0\/2966666",
+    "NO_DECODABLE_AUDIO_FOR_MODAL_OBSERVATION",
+    "MODAL_COMPONENTS_SOURCE_UNRESOLVED_NOT_BODY_OR_MASS_EVIDENCE",
+    "NO_VISUAL_OSCILLATION_WITH_SUFFICIENT_PTS_SUPPORT",
+    "NO_ACOUSTIC_MODAL_COMPONENT_FOR_CROSS_MODAL_COMPARISON",
+    "NO_CAPTURED_AUDIO_STREAM",
+    "CONTAINER_AUDIO_VIDEO_PTS_SHARED_BUT_PHYSICAL_OFFSET_UNRESOLVED"
+  ]
+}
