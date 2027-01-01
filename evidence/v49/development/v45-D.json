@@ -1,0 +1,2407 @@
+{
+  "schema_version": "p11_persisted_analysis_1.0.0",
+  "analysis_schema_version": "p6_analysis_1.0.0",
+  "session_id": "session_6b272789-9d78-43e7-b382-be0c0cebde78",
+  "persisted_at_epoch_millis": 1798678935689,
+  "persistence_order": 327,
+  "raw_manifest_sha256": "155d94a9d9b7b6f593753084ba80a52ab133cdf60d31da6007819d66346ba317",
+  "raw_artifacts": [
+    {
+      "artifact_id": "imported_media",
+      "sha256": "e1748e086c4dbe315ca588ff27f133fa93e3056db445caa413019b3ab018d888",
+      "byte_length": 14185
+    }
+  ],
+  "headline": "Acoustic modal observations - source unresolved",
+  "detail": "4 persistent acoustic spectral component(s) were retained with frequency intervals. Their source, structural mode, stiffness, and mass remain unresolved.\nPhysical accuracy status: UNVALIDATED. Digital and synthetic checks do not establish real-world object tracking or physical measurement accuracy.\nAudio RMS waveform (each bar summarizes 10 ms bins; normalized sample full scale, not dB SPL):\n               ^^▁              \nstrongest bin 1.500 s-1.510 s RMS 0.4209 full scale (480 sample frames); decoded 144384 sample frames from 0.000 s; waveform stores 301 of the 10 ms bins, including 1 partial bins. Clipped fraction: 0.00% of frames have at least one channel sample at or above 0.999 full scale. Audio and video share container PTS, but physical source\/contact offset remains unresolved. Peak amplitude is not an onset, contact, resonance, or source identification.\nAcoustic event 1: 1.496 s-1.507 s. Source unresolved.\nAcoustic modal observation audio_mode_1493333_984: 984 Hz [938, 1.03e+03]. Source unresolved; this is not a mass measurement.\nAcoustic modal observation audio_mode_1514666_2276: 2.28e+03 Hz [2.18e+03, 2.37e+03]. Source unresolved; this is not a mass measurement.\nAcoustic modal observation audio_mode_1514666_2762: 2.76e+03 Hz [2.67e+03, 2.86e+03]. Source unresolved; this is not a mass measurement.\nAlternative hypothesis for visual source near 1.346 s-1.657 s. This remains an alternative, not confirmed contact.\nInteraction timing interval: 1.35-1.66 s. Audio\/video offset and event source remain uncertain.\nacoustic resonance frequency audio mode 1493333 984: 984 Hz. Fitted interval: 938-1.03e+03 Hz.\nacoustic resonance damping audio mode 1493333 984: 16.2 1\/s. Fitted interval: 14.3-18.2 1\/s.\nacoustic resonance frequency audio mode 1514666 2276: 2.28e+03 Hz. Fitted interval: 2.18e+03-2.37e+03 Hz.\nacoustic resonance damping audio mode 1514666 2276: 15.3 1\/s. Fitted interval: 9.88-20.6 1\/s.\nacoustic resonance frequency audio mode 1514666 2762: 2.76e+03 Hz. Fitted interval: 2.67e+03-2.86e+03 Hz.\nacoustic resonance damping audio mode 1514666 2762: 12.2 1\/s. Fitted interval: 0.00-31.4 1\/s.\nacoustic resonance frequency audio mode 1514666 2442: 2.44e+03 Hz. Fitted interval: 2.37e+03-2.52e+03 Hz.\nacoustic resonance damping audio mode 1514666 2442: 24.2 1\/s. Fitted interval: 17.8-30.6 1\/s.\nImage motion unavailable: sampled decoded frames are near black, so apparent feature motion cannot be separated from image noise.\nUnavailable: absolute mass is not identifiable from this evidence.\nUnavailable: force is not identifiable from this evidence.\nUnavailable: absolute energy is not identifiable from this evidence.",
+  "provenance": "IMPORTED_MEDIA",
+  "acoustic_quality": {
+    "sample_rate_hz": 48000,
+    "channel_count": 1,
+    "analyzed_frame_count": 144384,
+    "discontinuity_count": 0,
+    "clipped_fraction": 0,
+    "diagnostics": []
+  },
+  "audio_rms_timeline": {
+    "method": "nonoverlapping_pcm_channel_mean_square_bins",
+    "bin_width_us": 10000,
+    "timeline_origin": "audio_stream_time_zero",
+    "sample_rate_hz": 48000,
+    "channel_count": 1,
+    "decoded_frame_count": 144384,
+    "first_sample_time_us": 0,
+    "last_sample_end_time_us": 3007998,
+    "amplitude_unit": "normalized_sample_full_scale",
+    "waveform_truncated": false,
+    "equal_maximum_bin_count": 1,
+    "maximum_bins_truncated": false,
+    "maximum_bins": [
+      {
+        "start_time_us": 1500000,
+        "end_time_us": 1510000,
+        "rms_full_scale": 0.4209420396855574,
+        "sample_frame_count": 480,
+        "partial_window": false
+      }
+    ],
+    "maximum_bin": {
+      "start_time_us": 1500000,
+      "end_time_us": 1510000,
+      "rms_full_scale": 0.4209420396855574,
+      "sample_frame_count": 480,
+      "partial_window": false
+    },
+    "bins": [
+      {
+        "start_time_us": 0,
+        "end_time_us": 10000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 10000,
+        "end_time_us": 20000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 20000,
+        "end_time_us": 30000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 30000,
+        "end_time_us": 40000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 40000,
+        "end_time_us": 50000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 50000,
+        "end_time_us": 60000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 60000,
+        "end_time_us": 70000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 70000,
+        "end_time_us": 80000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 80000,
+        "end_time_us": 90000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 90000,
+        "end_time_us": 100000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 100000,
+        "end_time_us": 110000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 110000,
+        "end_time_us": 120000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 120000,
+        "end_time_us": 130000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 130000,
+        "end_time_us": 140000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 140000,
+        "end_time_us": 150000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 150000,
+        "end_time_us": 160000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 160000,
+        "end_time_us": 170000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 170000,
+        "end_time_us": 180000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 180000,
+        "end_time_us": 190000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 190000,
+        "end_time_us": 200000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 200000,
+        "end_time_us": 210000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 210000,
+        "end_time_us": 220000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 220000,
+        "end_time_us": 230000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 230000,
+        "end_time_us": 240000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 240000,
+        "end_time_us": 250000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 250000,
+        "end_time_us": 260000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 260000,
+        "end_time_us": 270000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 270000,
+        "end_time_us": 280000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 280000,
+        "end_time_us": 290000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 290000,
+        "end_time_us": 300000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 300000,
+        "end_time_us": 310000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 310000,
+        "end_time_us": 320000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 320000,
+        "end_time_us": 330000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 330000,
+        "end_time_us": 340000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 340000,
+        "end_time_us": 350000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 350000,
+        "end_time_us": 360000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 360000,
+        "end_time_us": 370000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 370000,
+        "end_time_us": 380000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 380000,
+        "end_time_us": 390000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 390000,
+        "end_time_us": 400000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 400000,
+        "end_time_us": 410000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 410000,
+        "end_time_us": 420000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 420000,
+        "end_time_us": 430000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 430000,
+        "end_time_us": 440000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 440000,
+        "end_time_us": 450000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 450000,
+        "end_time_us": 460000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 460000,
+        "end_time_us": 470000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 470000,
+        "end_time_us": 480000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 480000,
+        "end_time_us": 490000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 490000,
+        "end_time_us": 500000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 500000,
+        "end_time_us": 510000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 510000,
+        "end_time_us": 520000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 520000,
+        "end_time_us": 530000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 530000,
+        "end_time_us": 540000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 540000,
+        "end_time_us": 550000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 550000,
+        "end_time_us": 560000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 560000,
+        "end_time_us": 570000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 570000,
+        "end_time_us": 580000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 580000,
+        "end_time_us": 590000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 590000,
+        "end_time_us": 600000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 600000,
+        "end_time_us": 610000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 610000,
+        "end_time_us": 620000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 620000,
+        "end_time_us": 630000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 630000,
+        "end_time_us": 640000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 640000,
+        "end_time_us": 650000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 650000,
+        "end_time_us": 660000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 660000,
+        "end_time_us": 670000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 670000,
+        "end_time_us": 680000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 680000,
+        "end_time_us": 690000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 690000,
+        "end_time_us": 700000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 700000,
+        "end_time_us": 710000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 710000,
+        "end_time_us": 720000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 720000,
+        "end_time_us": 730000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 730000,
+        "end_time_us": 740000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 740000,
+        "end_time_us": 750000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 750000,
+        "end_time_us": 760000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 760000,
+        "end_time_us": 770000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 770000,
+        "end_time_us": 780000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 780000,
+        "end_time_us": 790000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 790000,
+        "end_time_us": 800000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 800000,
+        "end_time_us": 810000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 810000,
+        "end_time_us": 820000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 820000,
+        "end_time_us": 830000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 830000,
+        "end_time_us": 840000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 840000,
+        "end_time_us": 850000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 850000,
+        "end_time_us": 860000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 860000,
+        "end_time_us": 870000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 870000,
+        "end_time_us": 880000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 880000,
+        "end_time_us": 890000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 890000,
+        "end_time_us": 900000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 900000,
+        "end_time_us": 910000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 910000,
+        "end_time_us": 920000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 920000,
+        "end_time_us": 930000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 930000,
+        "end_time_us": 940000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 940000,
+        "end_time_us": 950000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 950000,
+        "end_time_us": 960000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 960000,
+        "end_time_us": 970000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 970000,
+        "end_time_us": 980000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 980000,
+        "end_time_us": 990000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 990000,
+        "end_time_us": 1000000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1000000,
+        "end_time_us": 1010000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1010000,
+        "end_time_us": 1020000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1020000,
+        "end_time_us": 1030000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1030000,
+        "end_time_us": 1040000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1040000,
+        "end_time_us": 1050000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1050000,
+        "end_time_us": 1060000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1060000,
+        "end_time_us": 1070000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1070000,
+        "end_time_us": 1080000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1080000,
+        "end_time_us": 1090000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1090000,
+        "end_time_us": 1100000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1100000,
+        "end_time_us": 1110000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1110000,
+        "end_time_us": 1120000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1120000,
+        "end_time_us": 1130000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1130000,
+        "end_time_us": 1140000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1140000,
+        "end_time_us": 1150000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1150000,
+        "end_time_us": 1160000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1160000,
+        "end_time_us": 1170000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1170000,
+        "end_time_us": 1180000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1180000,
+        "end_time_us": 1190000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1190000,
+        "end_time_us": 1200000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1200000,
+        "end_time_us": 1210000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1210000,
+        "end_time_us": 1220000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1220000,
+        "end_time_us": 1230000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1230000,
+        "end_time_us": 1240000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1240000,
+        "end_time_us": 1250000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1250000,
+        "end_time_us": 1260000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1260000,
+        "end_time_us": 1270000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1270000,
+        "end_time_us": 1280000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1280000,
+        "end_time_us": 1290000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1290000,
+        "end_time_us": 1300000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1300000,
+        "end_time_us": 1310000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1310000,
+        "end_time_us": 1320000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1320000,
+        "end_time_us": 1330000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1330000,
+        "end_time_us": 1340000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1340000,
+        "end_time_us": 1350000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1350000,
+        "end_time_us": 1360000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1360000,
+        "end_time_us": 1370000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1370000,
+        "end_time_us": 1380000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1380000,
+        "end_time_us": 1390000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1390000,
+        "end_time_us": 1400000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1400000,
+        "end_time_us": 1410000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1410000,
+        "end_time_us": 1420000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1420000,
+        "end_time_us": 1430000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1430000,
+        "end_time_us": 1440000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1440000,
+        "end_time_us": 1450000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1450000,
+        "end_time_us": 1460000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1460000,
+        "end_time_us": 1470000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1470000,
+        "end_time_us": 1480000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1480000,
+        "end_time_us": 1490000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1490000,
+        "end_time_us": 1500000,
+        "rms_full_scale": 4.246915487518554E-4,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1500000,
+        "end_time_us": 1510000,
+        "rms_full_scale": 0.4209420396855574,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1510000,
+        "end_time_us": 1520000,
+        "rms_full_scale": 0.3552464828387693,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1520000,
+        "end_time_us": 1530000,
+        "rms_full_scale": 0.29788026353519076,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1530000,
+        "end_time_us": 1540000,
+        "rms_full_scale": 0.24981801641782428,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1540000,
+        "end_time_us": 1550000,
+        "rms_full_scale": 0.20932486860873437,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1550000,
+        "end_time_us": 1560000,
+        "rms_full_scale": 0.17538738438522972,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1560000,
+        "end_time_us": 1570000,
+        "rms_full_scale": 0.14723040663870096,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1570000,
+        "end_time_us": 1580000,
+        "rms_full_scale": 0.12363310943843313,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1580000,
+        "end_time_us": 1590000,
+        "rms_full_scale": 0.10378727266865176,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1590000,
+        "end_time_us": 1600000,
+        "rms_full_scale": 0.08713856551573275,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1600000,
+        "end_time_us": 1610000,
+        "rms_full_scale": 0.07311144966089858,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1610000,
+        "end_time_us": 1620000,
+        "rms_full_scale": 0.061253077855586355,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1620000,
+        "end_time_us": 1630000,
+        "rms_full_scale": 0.05131036067168608,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1630000,
+        "end_time_us": 1640000,
+        "rms_full_scale": 0.043070389277979466,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1640000,
+        "end_time_us": 1650000,
+        "rms_full_scale": 0.03622910895135004,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1650000,
+        "end_time_us": 1660000,
+        "rms_full_scale": 0.03037726957514269,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1660000,
+        "end_time_us": 1670000,
+        "rms_full_scale": 0.025491943105787875,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1670000,
+        "end_time_us": 1680000,
+        "rms_full_scale": 0.021439244044533932,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1680000,
+        "end_time_us": 1690000,
+        "rms_full_scale": 0.017986365943897777,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1690000,
+        "end_time_us": 1700000,
+        "rms_full_scale": 0.01506330494136308,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1700000,
+        "end_time_us": 1710000,
+        "rms_full_scale": 0.012701413556205174,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1710000,
+        "end_time_us": 1720000,
+        "rms_full_scale": 0.010655976097434836,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1720000,
+        "end_time_us": 1730000,
+        "rms_full_scale": 0.008905113360962637,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1730000,
+        "end_time_us": 1740000,
+        "rms_full_scale": 0.007488108157644954,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1740000,
+        "end_time_us": 1750000,
+        "rms_full_scale": 0.0063073831196580575,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1750000,
+        "end_time_us": 1760000,
+        "rms_full_scale": 0.005256774819725267,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1760000,
+        "end_time_us": 1770000,
+        "rms_full_scale": 0.004441579437765498,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1770000,
+        "end_time_us": 1780000,
+        "rms_full_scale": 0.00370588628078872,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1780000,
+        "end_time_us": 1790000,
+        "rms_full_scale": 0.0031005497051735244,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1790000,
+        "end_time_us": 1800000,
+        "rms_full_scale": 0.0026204855760671767,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1800000,
+        "end_time_us": 1810000,
+        "rms_full_scale": 0.00218247584213131,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1810000,
+        "end_time_us": 1820000,
+        "rms_full_scale": 0.0018222812781689404,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1820000,
+        "end_time_us": 1830000,
+        "rms_full_scale": 0.0015330628717664823,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1830000,
+        "end_time_us": 1840000,
+        "rms_full_scale": 7.890751470993784E-4,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1840000,
+        "end_time_us": 1850000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1850000,
+        "end_time_us": 1860000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1860000,
+        "end_time_us": 1870000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1870000,
+        "end_time_us": 1880000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1880000,
+        "end_time_us": 1890000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1890000,
+        "end_time_us": 1900000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1900000,
+        "end_time_us": 1910000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1910000,
+        "end_time_us": 1920000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1920000,
+        "end_time_us": 1930000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1930000,
+        "end_time_us": 1940000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1940000,
+        "end_time_us": 1950000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1950000,
+        "end_time_us": 1960000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1960000,
+        "end_time_us": 1970000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1970000,
+        "end_time_us": 1980000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1980000,
+        "end_time_us": 1990000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 1990000,
+        "end_time_us": 2000000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2000000,
+        "end_time_us": 2010000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2010000,
+        "end_time_us": 2020000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2020000,
+        "end_time_us": 2030000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2030000,
+        "end_time_us": 2040000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2040000,
+        "end_time_us": 2050000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2050000,
+        "end_time_us": 2060000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2060000,
+        "end_time_us": 2070000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2070000,
+        "end_time_us": 2080000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2080000,
+        "end_time_us": 2090000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2090000,
+        "end_time_us": 2100000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2100000,
+        "end_time_us": 2110000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2110000,
+        "end_time_us": 2120000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2120000,
+        "end_time_us": 2130000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2130000,
+        "end_time_us": 2140000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2140000,
+        "end_time_us": 2150000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2150000,
+        "end_time_us": 2160000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2160000,
+        "end_time_us": 2170000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2170000,
+        "end_time_us": 2180000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2180000,
+        "end_time_us": 2190000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2190000,
+        "end_time_us": 2200000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2200000,
+        "end_time_us": 2210000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2210000,
+        "end_time_us": 2220000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2220000,
+        "end_time_us": 2230000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2230000,
+        "end_time_us": 2240000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2240000,
+        "end_time_us": 2250000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2250000,
+        "end_time_us": 2260000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2260000,
+        "end_time_us": 2270000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2270000,
+        "end_time_us": 2280000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2280000,
+        "end_time_us": 2290000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2290000,
+        "end_time_us": 2300000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2300000,
+        "end_time_us": 2310000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2310000,
+        "end_time_us": 2320000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2320000,
+        "end_time_us": 2330000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2330000,
+        "end_time_us": 2340000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2340000,
+        "end_time_us": 2350000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2350000,
+        "end_time_us": 2360000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2360000,
+        "end_time_us": 2370000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2370000,
+        "end_time_us": 2380000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2380000,
+        "end_time_us": 2390000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2390000,
+        "end_time_us": 2400000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2400000,
+        "end_time_us": 2410000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2410000,
+        "end_time_us": 2420000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2420000,
+        "end_time_us": 2430000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2430000,
+        "end_time_us": 2440000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2440000,
+        "end_time_us": 2450000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2450000,
+        "end_time_us": 2460000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2460000,
+        "end_time_us": 2470000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2470000,
+        "end_time_us": 2480000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2480000,
+        "end_time_us": 2490000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2490000,
+        "end_time_us": 2500000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2500000,
+        "end_time_us": 2510000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2510000,
+        "end_time_us": 2520000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2520000,
+        "end_time_us": 2530000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2530000,
+        "end_time_us": 2540000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2540000,
+        "end_time_us": 2550000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2550000,
+        "end_time_us": 2560000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2560000,
+        "end_time_us": 2570000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2570000,
+        "end_time_us": 2580000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2580000,
+        "end_time_us": 2590000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2590000,
+        "end_time_us": 2600000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2600000,
+        "end_time_us": 2610000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2610000,
+        "end_time_us": 2620000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2620000,
+        "end_time_us": 2630000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2630000,
+        "end_time_us": 2640000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2640000,
+        "end_time_us": 2650000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2650000,
+        "end_time_us": 2660000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2660000,
+        "end_time_us": 2670000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2670000,
+        "end_time_us": 2680000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2680000,
+        "end_time_us": 2690000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2690000,
+        "end_time_us": 2700000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2700000,
+        "end_time_us": 2710000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2710000,
+        "end_time_us": 2720000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2720000,
+        "end_time_us": 2730000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2730000,
+        "end_time_us": 2740000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2740000,
+        "end_time_us": 2750000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2750000,
+        "end_time_us": 2760000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2760000,
+        "end_time_us": 2770000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2770000,
+        "end_time_us": 2780000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2780000,
+        "end_time_us": 2790000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2790000,
+        "end_time_us": 2800000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2800000,
+        "end_time_us": 2810000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2810000,
+        "end_time_us": 2820000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2820000,
+        "end_time_us": 2830000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2830000,
+        "end_time_us": 2840000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2840000,
+        "end_time_us": 2850000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2850000,
+        "end_time_us": 2860000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2860000,
+        "end_time_us": 2870000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2870000,
+        "end_time_us": 2880000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2880000,
+        "end_time_us": 2890000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2890000,
+        "end_time_us": 2900000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2900000,
+        "end_time_us": 2910000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2910000,
+        "end_time_us": 2920000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2920000,
+        "end_time_us": 2930000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2930000,
+        "end_time_us": 2940000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2940000,
+        "end_time_us": 2950000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 479,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2950000,
+        "end_time_us": 2960000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2960000,
+        "end_time_us": 2970000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 481,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2970000,
+        "end_time_us": 2980000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2980000,
+        "end_time_us": 2990000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 2990000,
+        "end_time_us": 3000000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 480,
+        "partial_window": false
+      },
+      {
+        "start_time_us": 3000000,
+        "end_time_us": 3010000,
+        "rms_full_scale": 0,
+        "sample_frame_count": 383,
+        "partial_window": true
+      }
+    ],
+    "diagnostics": []
+  },
+  "acoustic_candidates": [
+    {
+      "candidate_id": "acoustic_1501479",
+      "center_time_us": 1501479,
+      "lower_time_us": 1496146,
+      "upper_time_us": 1506812,
+      "coarse_center_time_us": 1506645,
+      "refined_onset_time_us": 1501479,
+      "refinement_uncertainty_us": 5333,
+      "relative_support": 0.9792061127774596,
+      "local_snr_db": 112.20777171805048,
+      "clipped": false,
+      "diagnostics": [
+        "SOURCE_UNRESOLVED_TRANSIENT_CANDIDATE",
+        "PCM_LOCAL_DERIVATIVE_ONSET_REFINEMENT"
+      ]
+    }
+  ],
+  "acoustic_modal_observations": [
+    {
+      "observation_id": "audio_mode_1493333_984",
+      "lower_time_us": 1493333,
+      "upper_time_us": 1834666,
+      "frequency_hz": 984.3750000000003,
+      "lower_frequency_hz": 937.5,
+      "upper_frequency_hz": 1031.2500000000007,
+      "damping_per_second": 16.240123614968226,
+      "damping_standard_deviation_per_second": 0.9924601473916698,
+      "supporting_window_count": 33,
+      "diagnostics": [
+        "PERSISTENT_SPECTRAL_COMPONENT_SOURCE_UNRESOLVED",
+        "FREQUENCY_INTERVAL_INCLUDES_WINDOW_AND_TRACK_SPREAD",
+        "DAMPING_CONDITIONAL_ON_SINGLE_EXPONENTIAL_ENVELOPE",
+        "MODAL_MASS_AND_WHOLE_OBJECT_MASS_NOT_IDENTIFIABLE_FROM_COMPONENT_ALONE"
+      ]
+    },
+    {
+      "observation_id": "audio_mode_1514666_2276",
+      "lower_time_us": 1514666,
+      "upper_time_us": 1578666,
+      "frequency_hz": 2276.6657361438,
+      "lower_frequency_hz": 2180.337709143267,
+      "upper_frequency_hz": 2372.993763144333,
+      "damping_per_second": 15.253199821423582,
+      "damping_standard_deviation_per_second": 2.7423486686585394,
+      "supporting_window_count": 13,
+      "diagnostics": [
+        "PERSISTENT_SPECTRAL_COMPONENT_SOURCE_UNRESOLVED",
+        "FREQUENCY_INTERVAL_INCLUDES_WINDOW_AND_TRACK_SPREAD",
+        "DAMPING_CONDITIONAL_ON_SINGLE_EXPONENTIAL_ENVELOPE",
+        "MODAL_MASS_AND_WHOLE_OBJECT_MASS_NOT_IDENTIFIABLE_FROM_COMPONENT_ALONE"
+      ]
+    },
+    {
+      "observation_id": "audio_mode_1514666_2762",
+      "lower_time_us": 1514666,
+      "upper_time_us": 1546666,
+      "frequency_hz": 2762.195776081394,
+      "lower_frequency_hz": 2669.0920171122516,
+      "upper_frequency_hz": 2855.299535050536,
+      "damping_per_second": 12.233883288670235,
+      "damping_standard_deviation_per_second": 9.776943030736374,
+      "supporting_window_count": 6,
+      "diagnostics": [
+        "PERSISTENT_SPECTRAL_COMPONENT_SOURCE_UNRESOLVED",
+        "FREQUENCY_INTERVAL_INCLUDES_WINDOW_AND_TRACK_SPREAD",
+        "DAMPING_CONDITIONAL_ON_SINGLE_EXPONENTIAL_ENVELOPE",
+        "MODAL_MASS_AND_WHOLE_OBJECT_MASS_NOT_IDENTIFIABLE_FROM_COMPONENT_ALONE"
+      ]
+    },
+    {
+      "observation_id": "audio_mode_1514666_2442",
+      "lower_time_us": 1514666,
+      "upper_time_us": 1567999,
+      "frequency_hz": 2442.32698505567,
+      "lower_frequency_hz": 2366.9619383726094,
+      "upper_frequency_hz": 2517.6920317387303,
+      "damping_per_second": 24.22816855809649,
+      "damping_standard_deviation_per_second": 3.264366755365649,
+      "supporting_window_count": 5,
+      "diagnostics": [
+        "PERSISTENT_SPECTRAL_COMPONENT_SOURCE_UNRESOLVED",
+        "FREQUENCY_INTERVAL_INCLUDES_WINDOW_AND_TRACK_SPREAD",
+        "DAMPING_CONDITIONAL_ON_SINGLE_EXPONENTIAL_ENVELOPE",
+        "MODAL_MASS_AND_WHOLE_OBJECT_MASS_NOT_IDENTIFIABLE_FROM_COMPONENT_ALONE"
+      ]
+    }
+  ],
+  "visual_oscillation_observations": [],
+  "audio_visual_modal_compatibilities": [],
+  "interaction_hypotheses": [
+    {
+      "hypothesis_id": "interaction_acoustic_1501479",
+      "lower_time_us": 1346146,
+      "upper_time_us": 1656812,
+      "acoustic_candidate_id": "acoustic_1501479",
+      "participant_track_ids": [],
+      "relative_support": 0.6854442789442217,
+      "support_level": "MODERATE_SUPPORT",
+      "source_status": "ACOUSTIC_SOURCE_UNRESOLVED",
+      "alternatives_retained": 1,
+      "diagnostics": [
+        "AUDIO_VIDEO_OFFSET_UNRESOLVED_INTERVAL_150000US",
+        "TEMPORAL_PROXIMITY_DOES_NOT_ESTABLISH_CONTACT",
+        "PARTICIPATING_BODIES_UNRESOLVED",
+        "NO_SUFFICIENT_VISUAL_MOTION_CORROBORATION",
+        "SOURCE_UNRESOLVED_TRANSIENT_CANDIDATE",
+        "PCM_LOCAL_DERIVATIVE_ONSET_REFINEMENT"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "name": "interaction_time_interval",
+      "unit": "s",
+      "lower": 1.346146,
+      "upper": 1.656812,
+      "status": "WEAKLY_IDENTIFIABLE",
+      "reason": "Audio\/video offset and event source remain uncertain.",
+      "provenance_ids": [
+        "acoustic_1501479"
+      ]
+    },
+    {
+      "name": "acoustic_resonance_frequency_audio_mode_1493333_984",
+      "value": 984.3750000000003,
+      "unit": "Hz",
+      "lower": 937.5,
+      "upper": 1031.2500000000007,
+      "status": "WEAKLY_IDENTIFIABLE",
+      "reason": "Source-unresolved acoustic spectral component. It is not assigned to a visual object, contact, stiffness, or mass.",
+      "provenance_ids": [
+        "audio_mode_1493333_984"
+      ]
+    },
+    {
+      "name": "acoustic_resonance_damping_audio_mode_1493333_984",
+      "value": 16.240123614968226,
+      "unit": "1\/s",
+      "lower": 14.294901726080553,
+      "upper": 18.1853455038559,
+      "status": "MODEL_DEPENDENT",
+      "reason": "Conditional single-exponential envelope fit for a source-unresolved acoustic component; it is not intrinsic material damping.",
+      "provenance_ids": [
+        "audio_mode_1493333_984"
+      ]
+    },
+    {
+      "name": "acoustic_resonance_frequency_audio_mode_1514666_2276",
+      "value": 2276.6657361438,
+      "unit": "Hz",
+      "lower": 2180.337709143267,
+      "upper": 2372.993763144333,
+      "status": "WEAKLY_IDENTIFIABLE",
+      "reason": "Source-unresolved acoustic spectral component. It is not assigned to a visual object, contact, stiffness, or mass.",
+      "provenance_ids": [
+        "audio_mode_1514666_2276"
+      ]
+    },
+    {
+      "name": "acoustic_resonance_damping_audio_mode_1514666_2276",
+      "value": 15.253199821423582,
+      "unit": "1\/s",
+      "lower": 9.878196430852846,
+      "upper": 20.628203211994318,
+      "status": "MODEL_DEPENDENT",
+      "reason": "Conditional single-exponential envelope fit for a source-unresolved acoustic component; it is not intrinsic material damping.",
+      "provenance_ids": [
+        "audio_mode_1514666_2276"
+      ]
+    },
+    {
+      "name": "acoustic_resonance_frequency_audio_mode_1514666_2762",
+      "value": 2762.195776081394,
+      "unit": "Hz",
+      "lower": 2669.0920171122516,
+      "upper": 2855.299535050536,
+      "status": "WEAKLY_IDENTIFIABLE",
+      "reason": "Source-unresolved acoustic spectral component. It is not assigned to a visual object, contact, stiffness, or mass.",
+      "provenance_ids": [
+        "audio_mode_1514666_2762"
+      ]
+    },
+    {
+      "name": "acoustic_resonance_damping_audio_mode_1514666_2762",
+      "value": 12.233883288670235,
+      "unit": "1\/s",
+      "lower": 0,
+      "upper": 31.39669162891353,
+      "status": "MODEL_DEPENDENT",
+      "reason": "Conditional single-exponential envelope fit for a source-unresolved acoustic component; it is not intrinsic material damping.",
+      "provenance_ids": [
+        "audio_mode_1514666_2762"
+      ]
+    },
+    {
+      "name": "acoustic_resonance_frequency_audio_mode_1514666_2442",
+      "value": 2442.32698505567,
+      "unit": "Hz",
+      "lower": 2366.9619383726094,
+      "upper": 2517.6920317387303,
+      "status": "WEAKLY_IDENTIFIABLE",
+      "reason": "Source-unresolved acoustic spectral component. It is not assigned to a visual object, contact, stiffness, or mass.",
+      "provenance_ids": [
+        "audio_mode_1514666_2442"
+      ]
+    },
+    {
+      "name": "acoustic_resonance_damping_audio_mode_1514666_2442",
+      "value": 24.22816855809649,
+      "unit": "1\/s",
+      "lower": 17.830009717579816,
+      "upper": 30.62632739861316,
+      "status": "MODEL_DEPENDENT",
+      "reason": "Conditional single-exponential envelope fit for a source-unresolved acoustic component; it is not intrinsic material damping.",
+      "provenance_ids": [
+        "audio_mode_1514666_2442"
+      ]
+    }
+  ],
+  "trajectories": [],
+  "withheld": [
+    "IMAGE_MOTION_INSUFFICIENT_LOW_LIGHT",
+    "ABSOLUTE_MASS_NOT_IDENTIFIABLE",
+    "ABSOLUTE_FORCE_NOT_IDENTIFIABLE",
+    "ABSOLUTE_ENERGY_NOT_IDENTIFIABLE",
+    "MATERIAL_IDENTITY_NOT_INFERRED",
+    "CALIBRATED_EVENT_PROBABILITY_NOT_AVAILABLE",
+    "METRIC_KINEMATICS_WITHHELD_WITHOUT_SCALE",
+    "MODAL_MASS_NOT_IDENTIFIABLE_WITHOUT_INDEPENDENT_STIFFNESS_SOURCE_AND_SCALE"
+  ],
+  "diagnostics": [
+    "P6_TIER_1_RELATIVE_IMAGE_SPACE_ANALYSIS",
+    "AUDIO_CANDIDATES_REMAIN_SOURCE_UNRESOLVED_UNTIL_INDEPENDENTLY_CORROBORATED",
+    "P7_NEAR_BLACK_IMAGE_MOTION_REFUSAL_MAX_P99_CODE=0",
+    "P7_NEAR_BLACK_IMAGE_MOTION_REFUSAL_ASSESSED_FRAMES=30",
+    "P7_NEAR_BLACK_IMAGE_MOTION_REFUSAL_THRESHOLD_P99_CODE=24",
+    "MODAL_ANALYSIS_WINDOW_BUDGET_REACHED_PARTIAL_COVERAGE",
+    "MODAL_COMPONENTS_SOURCE_UNRESOLVED_NOT_BODY_OR_MASS_EVIDENCE",
+    "CONTAINER_AUDIO_DECODED_STREAMING_FROM_PRESERVED_IMPORTED_ARTIFACT"
+  ]
+}

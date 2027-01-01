@@ -1,0 +1,21 @@
+{
+  "sha256": "28CB5801ED1317C31951F4E1ADC6AEB482747D570D25C22CB563A5F1F1682C24",
+  "frames": 90,
+  "size": [
+    640,
+    360
+  ],
+  "fps": 30,
+  "audio": false,
+  "meeting_time_s": 1.2,
+  "independent_generator_velocities_px_s": {
+    "initially_left": [
+      90.0,
+      -45.0
+    ],
+    "initially_right": [
+      -60.0,
+      30.0
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "A": {
+    "video": "testdata/synthetic_abcd/media/A.mp4",
+    "analysis": "evidence/v49/records/v49-A.json"
+  },
+  "B": {
+    "video": "testdata/synthetic_abcd/media/B.mp4",
+    "analysis": "evidence/v49/records/v49-B.json"
+  },
+  "C": {
+    "video": "testdata/synthetic_abcd/media/C.mp4",
+    "analysis": "evidence/v49/records/v49-C.json"
+  },
+  "D": {
+    "video": "testdata/synthetic_abcd/media/D.mp4",
+    "analysis": "evidence/v49/records/v49-D.json"
+  },
+  "H": {
+    "video": "testdata/synthetic_two_object_h/H.mp4",
+    "analysis": "evidence/v49/records/v49-H.json"
+  }
+}

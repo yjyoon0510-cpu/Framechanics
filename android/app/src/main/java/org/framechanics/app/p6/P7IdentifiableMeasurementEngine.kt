@@ -266,7 +266,8 @@ class P7IdentifiableMeasurementEngine(
         if (compatibleImpulse) {
             val ratio = norm(deltaB) / norm(deltaA)
             val uncertainty = ratio * sqrt(2.0) * sigma / min(norm(deltaA), norm(deltaB)).coerceAtLeast(MINIMUM_RELATIVE_SPEED)
-            measurements += P6Measurement("relative_mass_ratio_${a.trackId}_over_${b.trackId}", ratio, "dimensionless", max(0.0, ratio - uncertainty), ratio + uncertainty, "MODEL_DEPENDENT", "Conditional on an isolated common image-plane impulse; absolute mass remains non-identifiable.", provenance)
+            measurements += P6Measurement("opposing_feature_velocity_change_ratio_${a.trackId}_over_${b.trackId}", ratio, "dimensionless", max(0.0, ratio - uncertainty), ratio + uncertainty, "AUXILIARY_INFERENCE", "Ratio of opposing changes in feature-track velocity. Feature tracks have not been established as separate physical bodies, so this is not a mass ratio.", provenance)
+            diagnostics += "FEATURE_TRACK_CHANGE_RATIO_NOT_PHYSICAL_MASS"
         } else {
             diagnostics += "RELATIVE_MASS_RATIO_WITHHELD_COMMON_IMPULSE_INCOMPATIBLE"
         }

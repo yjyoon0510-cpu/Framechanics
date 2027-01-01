@@ -1,0 +1,4 @@
+# Tested in a clean Python 3.12.6 environment for the published v49 score.
+numpy==2.6.0
+opencv-python-headless==5.1.0.95
+Pillow==13.0.0

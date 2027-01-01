@@ -1,0 +1,232 @@
+{
+  "A": {
+    "expected_left_over_right": 2.000358851393454,
+    "observed_left_over_right": 1.9974565986214743,
+    "conditional_range": [
+      1.8380235504184612,
+      2.18021802309638
+    ],
+    "relative_ratio_error": 0.001450866063335443,
+    "reference_source_px_s": [
+      [
+        149.99274547683038,
+        30.007403506597225
+      ],
+      [
+        -90.00330816817502,
+        150.01043267945136
+      ]
+    ],
+    "observed_source_px_s": [
+      [
+        149.71758761616795,
+        29.56480102550408
+      ],
+      [
+        -90.25146763420831,
+        149.748576000164
+      ]
+    ],
+    "velocity_error_source_px_s": [
+      [
+        -0.2751578606624321,
+        -0.44260248109314304
+      ],
+      [
+        -0.24815946603328598,
+        -0.261856679287348
+      ]
+    ],
+    "track_position_error": {
+      "left": {
+        "samples": 87,
+        "median_source_px": 1.9533611233956918,
+        "p95_source_px": 2.1613725659826972
+      },
+      "right": {
+        "samples": 87,
+        "median_source_px": 2.000659480187086,
+        "p95_source_px": 2.1610155584911936
+      }
+    },
+    "identity_switch_samples": 0,
+    "reference_closest_approach_s": 1.5,
+    "reported_ids_initial_left_right": [
+      "p12_foreground__body_0",
+      "p12_foreground__body_1"
+    ]
+  },
+  "B": {
+    "expected_left_over_right": 2.000358851393454,
+    "observed_left_over_right": 1.9974565986214743,
+    "conditional_range": [
+      1.8380235504184612,
+      2.18021802309638
+    ],
+    "relative_ratio_error": 0.001450866063335443,
+    "reference_source_px_s": [
+      [
+        149.99274547683038,
+        30.007403506597225
+      ],
+      [
+        -90.00330816817502,
+        150.01043267945136
+      ]
+    ],
+    "observed_source_px_s": [
+      [
+        149.71758761616795,
+        29.56480102550408
+      ],
+      [
+        -90.25146763420831,
+        149.748576000164
+      ]
+    ],
+    "velocity_error_source_px_s": [
+      [
+        -0.2751578606624321,
+        -0.44260248109314304
+      ],
+      [
+        -0.24815946603328598,
+        -0.261856679287348
+      ]
+    ],
+    "track_position_error": {
+      "left": {
+        "samples": 87,
+        "median_source_px": 1.9533611233956918,
+        "p95_source_px": 2.1613725659826972
+      },
+      "right": {
+        "samples": 87,
+        "median_source_px": 2.000659480187086,
+        "p95_source_px": 2.1610155584911936
+      }
+    },
+    "identity_switch_samples": 0,
+    "reference_closest_approach_s": 1.5,
+    "reported_ids_initial_left_right": [
+      "p12_foreground__body_0",
+      "p12_foreground__body_1"
+    ]
+  },
+  "C": {
+    "expected_left_over_right": 1.0001598062888968,
+    "observed_left_over_right": 1.027116750941925,
+    "conditional_range": [
+      0.9548700336697671,
+      1.1049900083682493
+    ],
+    "relative_ratio_error": 0.026952637452061,
+    "reference_source_px_s": [
+      [
+        149.9949974081632,
+        -30.003804810140615
+      ],
+      [
+        -89.99816695909935,
+        90.02940019979282
+      ]
+    ],
+    "observed_source_px_s": [
+      [
+        146.08603775681496,
+        -29.160623338503466
+      ],
+      [
+        -90.25146763420831,
+        89.7485650915709
+      ]
+    ],
+    "velocity_error_source_px_s": [
+      [
+        -3.9089596513482263,
+        0.8431814716371484
+      ],
+      [
+        -0.25330067510896015,
+        -0.2808351082219218
+      ]
+    ],
+    "track_position_error": {
+      "left": {
+        "samples": 88,
+        "median_source_px": 2.007731002083746,
+        "p95_source_px": 2.188316541772798
+      },
+      "right": {
+        "samples": 88,
+        "median_source_px": 2.0577687820415282,
+        "p95_source_px": 2.155387680901755
+      }
+    },
+    "identity_switch_samples": 0,
+    "reference_closest_approach_s": 1.5,
+    "reported_ids_initial_left_right": [
+      "p12_foreground__body_0",
+      "p12_foreground__body_1"
+    ]
+  },
+  "H": {
+    "expected_left_over_right": 0.6660554765225778,
+    "observed_left_over_right": 0.6627938670110296,
+    "conditional_range": [
+      0.5715453795110472,
+      0.7624149581321958
+    ],
+    "relative_ratio_error": 0.004896903676217423,
+    "reference_source_px_s": [
+      [
+        90.00155721311577,
+        -44.987019800545035
+      ],
+      [
+        -59.92901894269824,
+        29.980862045240297
+      ]
+    ],
+    "observed_source_px_s": [
+      [
+        90.18152576946886,
+        -45.33891707044154
+      ],
+      [
+        -59.914981695279124,
+        29.907137766008994
+      ]
+    ],
+    "velocity_error_source_px_s": [
+      [
+        0.17996855635308862,
+        -0.3518972698965044
+      ],
+      [
+        0.01403724741911816,
+        -0.07372427923130331
+      ]
+    ],
+    "track_position_error": {
+      "left": {
+        "samples": 87,
+        "median_source_px": 2.0275809724427414,
+        "p95_source_px": 2.214106881331604
+      },
+      "right": {
+        "samples": 87,
+        "median_source_px": 1.9761770831670837,
+        "p95_source_px": 2.142530332036068
+      }
+    },
+    "identity_switch_samples": 0,
+    "reference_closest_approach_s": 1.2,
+    "reported_ids_initial_left_right": [
+      "p12_foreground__body_0",
+      "p12_foreground__body_1"
+    ]
+  },
+  "B_minus_A_rms_peak_us": 400000,
+  "D": "Visual mass withheld; acoustic RMS retained"
+}

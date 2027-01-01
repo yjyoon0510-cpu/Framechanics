@@ -1,0 +1,783 @@
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+index 9a887c8..8fd9ca7 100644
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -11,8 +11,8 @@ android {
+         applicationId = "org.framechanics.app"
+         minSdk = 29
+         targetSdk = 36
+-        versionCode = 42
+-        versionName = "0.9.0-release-candidate.9"
++        versionCode = 49
++        versionName = "0.9.0-two-object-dev.4"
+ 
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+     }
+diff --git a/android/app/src/main/java/org/framechanics/app/p12/P12BodyReconstruction.kt b/android/app/src/main/java/org/framechanics/app/p12/P12BodyReconstruction.kt
+index 46ba593..c2f9c55 100644
+--- a/android/app/src/main/java/org/framechanics/app/p12/P12BodyReconstruction.kt
++++ b/android/app/src/main/java/org/framechanics/app/p12/P12BodyReconstruction.kt
+@@ -20,6 +20,7 @@ data class P12MotionRegion(
+     val rightPx: Int,
+     val bottomPx: Int,
+     val activePixelCount: Int,
++    val appearanceLumaCode: Double? = null,
+ ) {
+     val widthPx: Int get() = rightPx - leftPx + 1
+     val heightPx: Int get() = bottomPx - topPx + 1
+@@ -34,6 +35,7 @@ data class P12BodySample(
+     val heightPx: Int,
+     val activePixelCount: Int,
+     val localizationRadiusPx: Double,
++    val appearanceLumaCode: Double? = null,
+ )
+ 
+ enum class P12BodyIdentityStatus { CONTINUOUS, AMBIGUOUS_ASSOCIATION, OCCLUDED_OR_LOST }
+@@ -92,12 +94,12 @@ class P12MotionRegionExtractor(
+             queue[tail++] = start
+             visited[start] = true
+             var left = width; var right = 0; var top = height; var bottom = 0
+-            var sumX = 0.0; var sumY = 0.0; var count = 0
++            var sumX = 0.0; var sumY = 0.0; var sumLuma = 0.0; var count = 0
+             while (head < tail) {
+                 val index = queue[head++]
+                 val x = index % width; val y = index / width
+                 left = min(left, x); right = max(right, x); top = min(top, y); bottom = max(bottom, y)
+-                sumX += x; sumY += y; count += 1
++                sumX += x; sumY += y; sumLuma += (current.pixels[index].toInt() and 0xff); count += 1
+                 val neighbors = intArrayOf(index - 1, index + 1, index - width, index + width)
+                 for (neighbor in neighbors) if (neighbor >= 0 && neighbor < dilated.size && !visited[neighbor] && dilated[neighbor]) {
+                     // Prevent wrapped horizontal neighbors across rows.
+@@ -106,7 +108,7 @@ class P12MotionRegionExtractor(
+                     queue[tail++] = neighbor
+                 }
+             }
+-            if (count >= minimumRegionPixels) regions += P12MotionRegion(presentationTimeUs, sumX / count, sumY / count, left, top, right, bottom, count)
++            if (count >= minimumRegionPixels) regions += P12MotionRegion(presentationTimeUs, sumX / count, sumY / count, left, top, right, bottom, count, sumLuma / count)
+         }
+         val globalChangeFraction = active.count { it }.toDouble() / active.size
+         return P12FrameRegions(presentationTimeUs, regions.sortedWith(compareBy<P12MotionRegion> { it.centerXPx }.thenBy { it.centerYPx }), globalChangeFraction)
+@@ -120,6 +122,8 @@ class P12MotionRegionExtractor(
+ class P12BodyTrackAssembler(
+     private val maximumGapUs: Long = 150_000L,
+     private val maximumNormalizedCenterDistance: Double = 3.5,
++    private val appearanceCodeDistanceScale: Double = Double.POSITIVE_INFINITY,
++    private val markOccludedAfterUs: Long = maximumGapUs / 2,
+ ) {
+     private data class WorkingTrack(
+         val id: String,
+@@ -133,7 +137,7 @@ class P12BodyTrackAssembler(
+         var nextId = 0
+         frames.sortedBy { it.presentationTimeUs }.forEach { frame ->
+             val open = tracks.filter { it.samples.isNotEmpty() && frame.presentationTimeUs - it.samples.last().presentationTimeUs <= maximumGapUs }
+-            data class Proposal(val track: WorkingTrack, val regionIndex: Int, val normalizedResidual: Double)
++            data class Proposal(val track: WorkingTrack, val regionIndex: Int, val normalizedResidual: Double, val score: Double)
+             // A last-position gate swaps fast crossing trajectories. Predict only from the
+             // track's preceding PTS-indexed observations. This is association support, not
+             // interpolation: the retained sample remains the current observed region center.
+@@ -144,17 +148,20 @@ class P12BodyTrackAssembler(
+                     val scale = max(8.0, max(last.widthPx, last.heightPx).toDouble()) +
+                         last.localizationRadiusPx + region.localizationRadiusPx
+                     val residual = hypot(region.centerXPx - predicted.first, region.centerYPx - predicted.second) / scale
+-                    Proposal(track, index, residual).takeIf { it.normalizedResidual <= maximumNormalizedCenterDistance }
++                    val learnedAppearance = track.samples.takeLast(5).mapNotNull { it.appearanceLumaCode }.average().takeIf { !it.isNaN() }
++                    val appearanceCost = if (learnedAppearance != null && region.appearanceLumaCode != null)
++                        abs(region.appearanceLumaCode - learnedAppearance) / appearanceCodeDistanceScale else 0.0
++                    Proposal(track, index, residual, residual + appearanceCost).takeIf { it.normalizedResidual <= maximumNormalizedCenterDistance }
+                 }
+-            }.sortedWith(compareBy<Proposal> { it.normalizedResidual }.thenBy { it.track.id }.thenBy { it.regionIndex })
++            }.sortedWith(compareBy<Proposal> { it.score }.thenBy { it.track.id }.thenBy { it.regionIndex })
+             val assignedTracks = mutableSetOf<String>()
+             val assignedRegions = mutableSetOf<Int>()
+             proposals.forEach { proposal ->
+                 if (proposal.track.id in assignedTracks || proposal.regionIndex in assignedRegions) return@forEach
+                 val alternativesForTrack = proposals.filter { it.track == proposal.track && it.regionIndex !in assignedRegions }
+                 val alternativesForRegion = proposals.filter { it.regionIndex == proposal.regionIndex && it.track.id !in assignedTracks }
+-                if ((alternativesForTrack.getOrNull(1)?.normalizedResidual ?: Double.POSITIVE_INFINITY) <= proposal.normalizedResidual * 1.15 ||
+-                    (alternativesForRegion.getOrNull(1)?.normalizedResidual ?: Double.POSITIVE_INFINITY) <= proposal.normalizedResidual * 1.15
++                if ((alternativesForTrack.getOrNull(1)?.score ?: Double.POSITIVE_INFINITY) <= proposal.score * 1.15 ||
++                    (alternativesForRegion.getOrNull(1)?.score ?: Double.POSITIVE_INFINITY) <= proposal.score * 1.15
+                 ) {
+                     proposal.track.status = P12BodyIdentityStatus.AMBIGUOUS_ASSOCIATION
+                     proposal.track.diagnostics += "P12_PTS_PREDICTED_REGION_ASSOCIATION_NEAR_TIE"
+@@ -162,16 +169,16 @@ class P12BodyTrackAssembler(
+                 assignedTracks += proposal.track.id
+                 assignedRegions += proposal.regionIndex
+                 val region = frame.regions[proposal.regionIndex]
+-                proposal.track.samples += P12BodySample(region.presentationTimeUs, region.centerXPx, region.centerYPx, region.widthPx, region.heightPx, region.activePixelCount, region.localizationRadiusPx)
++                proposal.track.samples += P12BodySample(region.presentationTimeUs, region.centerXPx, region.centerYPx, region.widthPx, region.heightPx, region.activePixelCount, region.localizationRadiusPx, region.appearanceLumaCode)
+             }
+             frame.regions.indices.filter { it !in assignedRegions }.forEach { index ->
+                 val region = frame.regions[index]
+                 WorkingTrack("${idPrefix}_body_${nextId++}").also { track ->
+-                    track.samples += P12BodySample(region.presentationTimeUs, region.centerXPx, region.centerYPx, region.widthPx, region.heightPx, region.activePixelCount, region.localizationRadiusPx)
++                    track.samples += P12BodySample(region.presentationTimeUs, region.centerXPx, region.centerYPx, region.widthPx, region.heightPx, region.activePixelCount, region.localizationRadiusPx, region.appearanceLumaCode)
+                     tracks += track
+                 }
+             }
+-            open.filter { it.id !in assignedTracks && frame.presentationTimeUs - it.samples.last().presentationTimeUs > maximumGapUs / 2 }.forEach {
++            open.filter { it.id !in assignedTracks && frame.presentationTimeUs - it.samples.last().presentationTimeUs > markOccludedAfterUs }.forEach {
+                 if (it.status == P12BodyIdentityStatus.CONTINUOUS) it.status = P12BodyIdentityStatus.OCCLUDED_OR_LOST
+                 it.diagnostics += "MOTION_REGION_EVIDENCE_GAP"
+             }
+diff --git a/android/app/src/main/java/org/framechanics/app/p12/P12BoundedBodyTrackExtractor.kt b/android/app/src/main/java/org/framechanics/app/p12/P12BoundedBodyTrackExtractor.kt
+index 0c306dd..3c040f8 100644
+--- a/android/app/src/main/java/org/framechanics/app/p12/P12BoundedBodyTrackExtractor.kt
++++ b/android/app/src/main/java/org/framechanics/app/p12/P12BoundedBodyTrackExtractor.kt
+@@ -10,6 +10,8 @@ import org.framechanics.app.gate3.visual.GrayFrame
+ import org.framechanics.app.gate3.visual.StridedLumaSampler
+ import org.framechanics.app.p6.P7FocusedWindow
+ import java.io.File
++import kotlin.math.abs
++import kotlin.math.max
+ 
+ /** Decodes bounded windows only; it never replaces or alters the preserved source artifact. */
+ class P12BoundedBodyTrackExtractor(
+@@ -32,18 +34,40 @@ class P12BoundedBodyTrackExtractor(
+         val mergedFrames = P12FrameObservationMerger.merge(decoded.flatMap { it.frames })
+         val regionTracks = P12BodyTrackAssembler().assemble(mergedFrames, "p12_region_")
+         val bodies = P12CoherentBoundaryBodyAssembler().assemble(regionTracks, "p12_body_")
++        val foreground = P12TemporalForegroundReconstruction.reconstruct(
++            decoded.flatMap { it.grayFrames }, lumaDifferenceThreshold, minimumRegionPixels,
++        )
++        // Foreground proposals do not erase independent inter-frame evidence. Persistent change
++        // regions outside every foreground body remain unresolved alternative participants.
++        val unexplained = foreground?.let { proposal -> unexplainedChangeTracks(regionTracks, proposal.tracks) }.orEmpty()
+         return P12BodyReconstruction(
+-            tracks = bodies.bodies + bodies.unpairedEvidence,
++            tracks = foreground?.tracks?.plus(unexplained) ?: bodies.bodies + bodies.unpairedEvidence,
+             globalChangeFractions = mergedFrames.map { it.globalChangeFraction },
+-            diagnostics = decoded.flatMap { it.diagnostics }.distinct() +
++            diagnostics = decoded.flatMap { it.diagnostics }.distinct() + foreground?.diagnostics.orEmpty() +
+                 listOf(
+                     "P12_OVERLAPPING_WINDOW_PTS_OBSERVATIONS_DEDUPLICATED",
++                    "P12_ANALYZED_RASTER=320x180",
+                     "P12_COHERENT_BOUNDARY_BODIES=${bodies.bodies.size}",
+                     "P12_UNPAIRED_MOTION_REGION_ALTERNATIVES=${bodies.unpairedEvidence.size}",
++                    "P12_FOREGROUND_UNEXPLAINED_CHANGE_ALTERNATIVES=${unexplained.size}",
++                    if (foreground == null) "P12_INTERFRAME_BOUNDARY_RECONSTRUCTION_SELECTED" else "P12_TEMPORAL_FOREGROUND_RECONSTRUCTION_SELECTED",
+                 ),
+         )
+     }
+ 
++    private fun unexplainedChangeTracks(changeTracks: List<P12BodyTrack>, foreground: List<P12BodyTrack>): List<P12BodyTrack> =
++        changeTracks.filter { change ->
++            val explained = change.samples.count { sample ->
++                foreground.any { body -> body.samples.any { candidate ->
++                    candidate.presentationTimeUs == sample.presentationTimeUs &&
++                        abs(candidate.centerXPx - sample.centerXPx) <= (candidate.widthPx + sample.widthPx) / 2.0 + max(candidate.localizationRadiusPx, sample.localizationRadiusPx) &&
++                        abs(candidate.centerYPx - sample.centerYPx) <= (candidate.heightPx + sample.heightPx) / 2.0 + max(candidate.localizationRadiusPx, sample.localizationRadiusPx)
++                } }
++            }
++            explained * 5 < change.samples.size * 3
++        }.map { it.copy(identityStatus = P12BodyIdentityStatus.AMBIGUOUS_ASSOCIATION,
++            diagnostics = (it.diagnostics + "CHANGE_REGION_NOT_EXPLAINED_BY_TEMPORAL_FOREGROUND").distinct()) }
++
+     private fun decodeWindow(media: File, window: P7FocusedWindow): P12DecodedWindow {
+         val extractor = MediaExtractor()
+         var codec: MediaCodec? = null
+@@ -51,9 +75,9 @@ class P12BoundedBodyTrackExtractor(
+             extractor.setDataSource(media.absolutePath)
+             val videoTrack = (0 until extractor.trackCount).firstOrNull { index ->
+                 extractor.getTrackFormat(index).getString(MediaFormat.KEY_MIME)?.startsWith("video/") == true
+-            } ?: return P12DecodedWindow(emptyList(), listOf("P12_NO_DECODABLE_VIDEO_TRACK"))
++            } ?: return P12DecodedWindow(emptyList(), listOf("P12_NO_DECODABLE_VIDEO_TRACK"), emptyList())
+             val inputFormat = extractor.getTrackFormat(videoTrack)
+-            val mime = inputFormat.getString(MediaFormat.KEY_MIME) ?: return P12DecodedWindow(emptyList(), listOf("P12_VIDEO_MIME_MISSING"))
++            val mime = inputFormat.getString(MediaFormat.KEY_MIME) ?: return P12DecodedWindow(emptyList(), listOf("P12_VIDEO_MIME_MISSING"), emptyList())
+             extractor.selectTrack(videoTrack)
+             extractor.seekTo(window.lowerTimeUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+             val requested = MediaFormat(inputFormat).also { it.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible) }
+@@ -61,6 +85,7 @@ class P12BoundedBodyTrackExtractor(
+             codec = decoder
+             val regionExtractor = P12MotionRegionExtractor(lumaDifferenceThreshold, minimumRegionPixels)
+             val frames = mutableListOf<P12FrameRegions>()
++            val grayFrames = mutableListOf<P12TemporalForegroundReconstruction.Observation>()
+             val info = MediaCodec.BufferInfo()
+             var previous: GrayFrame? = null
+             var inputDone = false
+@@ -92,6 +117,7 @@ class P12BoundedBodyTrackExtractor(
+                             decoder.getOutputImage(outputIndex)?.use { image ->
+                                 val current = image.sampleLuma()
+                                 previous?.let { frames += regionExtractor.regions(it, current, info.presentationTimeUs) }
++                                grayFrames += P12TemporalForegroundReconstruction.Observation(info.presentationTimeUs, current)
+                                 previous = current
+                                 accepted += 1
+                             }
+@@ -110,6 +136,7 @@ class P12BoundedBodyTrackExtractor(
+                     "P12_MOTION_REGIONS_ARE_BODY_CANDIDATE_EVIDENCE_NOT_CONTACT",
+                     "P12_SHADOW_REFLECTION_DEFORMATION_AND_ROTATION_ALTERNATIVES_NOT_EXCLUDED",
+                 ) + window.diagnostics,
++                grayFrames = grayFrames,
+             )
+         } finally {
+             runCatching { codec?.stop() }
+@@ -161,6 +188,7 @@ internal object P12DecodeRequestPlanner {
+ internal data class P12DecodedWindow(
+     val frames: List<P12FrameRegions>,
+     val diagnostics: List<String>,
++    val grayFrames: List<P12TemporalForegroundReconstruction.Observation>,
+ )
+ 
+ internal object P12FrameObservationMerger {
+diff --git a/android/app/src/main/java/org/framechanics/app/p12/P12MomentumRatioProfile.kt b/android/app/src/main/java/org/framechanics/app/p12/P12MomentumRatioProfile.kt
+new file mode 100644
+index 0000000..ed83da9
+--- /dev/null
++++ b/android/app/src/main/java/org/framechanics/app/p12/P12MomentumRatioProfile.kt
+@@ -0,0 +1,88 @@
++package org.framechanics.app.p12
++
++import kotlin.math.exp
++import kotlin.math.ln
++import kotlin.math.sqrt
++
++/**
++ * Conditional two-body ratio from noisy planar velocity changes. For each trial r = mA/mB,
++ * the unobserved true changes are profiled out of r*deltaA + deltaB = 0. This gives
++ * sum((r*a+b)^2/(r^2*varA+varB)) over the two image axes. The profile interval assumes
++ * independent Gaussian fit errors and a fixed isolated/common-plane branch; it does not
++ * account for an unknown external impulse or model/identity uncertainty.
++ */
++internal object P12MomentumRatioProfile {
++    data class Result(val ratio: Double, val lower: Double, val upper: Double, val score: Double)
++
++    fun estimate(a: DoubleArray, b: DoubleArray, sigmaA: DoubleArray, sigmaB: DoubleArray): Result? {
++        if (listOf(a, b, sigmaA, sigmaB).any { it.size != 2 || it.any { value -> !value.isFinite() } } ||
++            sigmaA.any { it <= 0.0 } || sigmaB.any { it <= 0.0 }
++        ) return null
++        val magnitudeA = sqrt(a.sumOf { it * it })
++        val magnitudeB = sqrt(b.sumOf { it * it })
++        if (magnitudeA <= 0.0 || magnitudeB <= 0.0) return null
++        val center = ln(magnitudeB / magnitudeA)
++        if (!center.isFinite()) return null
++        val minimum = center - LOG_SPAN
++        val step = 2.0 * LOG_SPAN / GRID_STEPS
++        fun score(logRatio: Double): Double {
++            val ratio = exp(logRatio)
++            var total = 0.0
++            for (axis in 0..1) {
++                val residual = ratio * a[axis] + b[axis]
++                val variance = ratio * ratio * sigmaA[axis] * sigmaA[axis] + sigmaB[axis] * sigmaB[axis]
++                total += residual * residual / variance
++            }
++            return total
++        }
++        val grid = DoubleArray(GRID_STEPS + 1) { score(minimum + it * step) }
++        val smallest = grid.indices.minByOrNull { grid[it] } ?: return null
++        if (smallest == 0 || smallest == GRID_STEPS) return null
++        // Refine the selected basin without assuming an exact closed form for anisotropic errors.
++        var left = minimum + (smallest - 1) * step
++        var right = minimum + (smallest + 1) * step
++        repeat(72) {
++            val oneThird = (right - left) / 3.0
++            val first = left + oneThird
++            val second = right - oneThird
++            if (score(first) <= score(second)) right = second else left = first
++        }
++        val optimum = (left + right) / 2.0
++        val minimumScore = score(optimum)
++        if (!minimumScore.isFinite()) return null
++        val cutoff = minimumScore + PROFILE_95_DELTA
++        // An interval reaching either search boundary is unresolved, never clipped and reported.
++        val lowerIndex = (0 until smallest).lastOrNull { grid[it] >= cutoff } ?: return null
++        val upperIndex = (smallest + 1..GRID_STEPS).firstOrNull { grid[it] >= cutoff } ?: return null
++        // A disconnected admissible set cannot be summarized by one narrow interval.
++        if ((0 until lowerIndex).any { grid[it] <= cutoff } ||
++            (upperIndex + 1..GRID_STEPS).any { grid[it] <= cutoff }) return null
++        fun crossing(low: Double, high: Double, rising: Boolean): Double {
++            var l = low
++            var h = high
++            repeat(72) {
++                val mid = (l + h) / 2.0
++                if (score(mid) >= cutoff) {
++                    if (rising) h = mid else l = mid
++                } else {
++                    if (rising) l = mid else h = mid
++                }
++            }
++            return (l + h) / 2.0
++        }
++        // On the lower side the score falls with increasing log ratio; on the upper it rises.
++        val lower = crossing(minimum + lowerIndex * step, minimum + (lowerIndex + 1) * step, false)
++        val upper = crossing(minimum + (upperIndex - 1) * step, minimum + upperIndex * step, true)
++        val estimate = exp(optimum)
++        val lowerRatio = exp(lower)
++        val upperRatio = exp(upper)
++        if (!estimate.isFinite() || !lowerRatio.isFinite() || !upperRatio.isFinite() ||
++            lowerRatio <= 0.0 || !(lowerRatio < estimate && estimate < upperRatio)
++        ) return null
++        return Result(estimate, lowerRatio, upperRatio, minimumScore)
++    }
++
++    private const val GRID_STEPS = 400
++    private const val LOG_SPAN = 13.815510557964274 // Six decades on either side of measured change ratio.
++    private const val PROFILE_95_DELTA = 3.841458820694124 // Chi-square(1) 95% profile cutoff.
++}
+diff --git a/android/app/src/main/java/org/framechanics/app/p12/P12RelativeMassEngine.kt b/android/app/src/main/java/org/framechanics/app/p12/P12RelativeMassEngine.kt
+index 80c36ff..28e6f17 100644
+--- a/android/app/src/main/java/org/framechanics/app/p12/P12RelativeMassEngine.kt
++++ b/android/app/src/main/java/org/framechanics/app/p12/P12RelativeMassEngine.kt
+@@ -4,8 +4,8 @@ import org.framechanics.app.p6.P6InteractionHypothesis
+ import org.framechanics.app.p6.P6Measurement
+ import org.framechanics.app.p6.P6SupportLevel
+ import org.framechanics.app.p6.P7TemporalCandidate
++import kotlin.math.ln
+ import kotlin.math.max
+-import kotlin.math.min
+ import kotlin.math.sqrt
+ 
+ data class P12RelativeMassInput(
+@@ -44,7 +44,14 @@ class P12RelativeMassEngine(
+         val timingCandidates = input.temporalCandidates.filter { input.audioVideoClockComparable || it.acousticCandidateId == null }.sortedBy { it.lowerTimeUs }
+         if (timingCandidates.isEmpty()) return refusal(if (input.audioVideoClockComparable) "VISUAL_OR_COMPARABLE_AUDIO_TIMING_INTERVAL_REQUIRED" else "VIDEO_INTERACTION_INTERVAL_REQUIRED_AUDIO_CLOCK_UNRESOLVED")
+         val localCandidates = timingCandidates.map { candidate ->
+-            val bodies = input.tracks.filter { it.identityStatus == P12BodyIdentityStatus.CONTINUOUS && hasFitCoverage(it, candidate) }.sortedBy { it.bodyId }
++            val eventUs = (candidate.lowerTimeUs + candidate.upperTimeUs) / 2
++            val eligible = input.tracks.filter { it.identityStatus == P12BodyIdentityStatus.CONTINUOUS && hasFitCoverage(it, candidate) }
++            val commonPreTime = if (eligible.size == 2) sharedInitialTime(eligible[0], eligible[1], eventUs) else null
++            val bodies = eligible.sortedBy { track ->
++                track.samples.firstOrNull { it.presentationTimeUs == commonPreTime }?.centerXPx
++                    ?: track.samples.firstOrNull { it.presentationTimeUs < eventUs }?.centerXPx
++                    ?: Double.POSITIVE_INFINITY
++            }
+             val alternatives = input.tracks.filter { it.identityStatus != P12BodyIdentityStatus.CONTINUOUS && hasFitCoverage(it, candidate) }
+             CandidateBodies(candidate, bodies, alternatives)
+         }
+@@ -76,8 +83,11 @@ class P12RelativeMassEngine(
+             P12RelativeMassAnalysis(
+                 hypotheses = outputs.map { it.hypothesis },
+                 measurements = outputs.flatMap { it.measurements } + graphMeasurements(graph, graphConstraints),
+-                diagnostics = listOf("P12_TWO_BODY_COMMON_PLANE_CONDITIONAL_MODEL", "P12_ABSOLUTE_MASS_WITHHELD_WITHOUT_REFERENCE") +
++                diagnostics = listOf("P12_TWO_BODY_COMMON_PLANE_CONDITIONAL_MODEL", "P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT", "P12_ABSOLUTE_MASS_WITHHELD_WITHOUT_REFERENCE") +
+                     (if (outputs.any { it.usesComparableAudio }) listOf("P12_AUDIO_INTERVAL_USED_FOR_EVENT_WINDOW") else listOf("P12_VISUAL_ONLY_INTERVAL_USED_AUDIO_NOT_COMPARABLE_OR_ABSENT")) +
++                    outputs.filter { it.massConstraint == null }.flatMap { output ->
++                        output.hypothesis.diagnostics.map { "${output.hypothesis.hypothesisId}:$it" }
++                    } +
+                     when {
+                         graph?.admitted == true -> graph.diagnostics
+                         outputs.count { it.massConstraint != null } >= 2 && graphConstraints.size < 2 -> listOf("P12_SEQUENTIAL_MASS_GRAPH_WITHHELD_INDEPENDENT_CONSTRAINT_DECLARATION_REQUIRED")
+@@ -92,40 +102,52 @@ class P12RelativeMassEngine(
+         val eventUs = (candidate.lowerTimeUs + candidate.upperTimeUs) / 2
+         val a = fit(first, eventUs) ?: return null
+         val b = fit(second, eventUs) ?: return null
++        val commonPreTime = sharedInitialTime(first, second, eventUs)
++            ?: return outputWithoutRatio(first, second, candidate, a, b, listOf("INITIAL_LEFT_RIGHT_SHARED_OBSERVATION_MISSING"), usesComparableAudio)
++        val firstInitial = first.samples.first { it.presentationTimeUs == commonPreTime }
++        val secondInitial = second.samples.first { it.presentationTimeUs == commonPreTime }
++        if (secondInitial.centerXPx - firstInitial.centerXPx <= firstInitial.localizationRadiusPx + secondInitial.localizationRadiusPx) {
++            return outputWithoutRatio(first, second, candidate, a, b, listOf("INITIAL_LEFT_RIGHT_ORDER_UNRESOLVED"), usesComparableAudio)
++        }
+         val deltaA = a.post.v - a.pre.v
+         val deltaB = b.post.v - b.pre.v
+         val sigmaA = Vec(sqrt(a.pre.sigmaX * a.pre.sigmaX + a.post.sigmaX * a.post.sigmaX), sqrt(a.pre.sigmaY * a.pre.sigmaY + a.post.sigmaY * a.post.sigmaY))
+         val sigmaB = Vec(sqrt(b.pre.sigmaX * b.pre.sigmaX + b.post.sigmaX * b.post.sigmaX), sqrt(b.pre.sigmaY * b.pre.sigmaY + b.post.sigmaY * b.post.sigmaY))
+-        val denominator = dot(deltaA, deltaA)
+-        val magnitudeA = sqrt(denominator)
++        val magnitudeA = norm(deltaA)
+         val magnitudeB = norm(deltaB)
+         val diagnostics = mutableListOf<String>()
+         if (magnitudeA <= 3.0 * norm(sigmaA) || magnitudeB <= 3.0 * norm(sigmaB)) {
+             diagnostics += "VELOCITY_CHANGE_DEGENERATE_RELATIVE_TO_FIT_UNCERTAINTY"
+             return outputWithoutRatio(first, second, candidate, a, b, diagnostics, usesComparableAudio)
+         }
+-        val ratio = -dot(deltaA, deltaB) / denominator
+-        if (!ratio.isFinite() || ratio <= 0.0) {
+-            diagnostics += "POSITIVE_MASS_RATIO_NOT_SUPPORTED_BY_MOMENTUM_CHANGE_DIRECTION"
++        val cosine = dot(deltaA, deltaB) / (magnitudeA * magnitudeB)
++        if (cosine > -0.95) {
++            diagnostics += "COMMON_TWO_BODY_IMPULSE_VECTOR_RESIDUAL_INCOMPATIBLE"
++            return outputWithoutRatio(first, second, candidate, a, b, diagnostics + "CHANGE_VECTOR_COSINE=$cosine", usesComparableAudio)
++        }
++        val profile = P12MomentumRatioProfile.estimate(
++            doubleArrayOf(deltaA.x, deltaA.y), doubleArrayOf(deltaB.x, deltaB.y),
++            doubleArrayOf(sigmaA.x, sigmaA.y), doubleArrayOf(sigmaB.x, sigmaB.y),
++        )
++        if (profile == null) {
++            diagnostics += "MASS_RATIO_PROFILE_UNBOUNDED_OR_NUMERICALLY_UNRESOLVED"
+             return outputWithoutRatio(first, second, candidate, a, b, diagnostics, usesComparableAudio)
+         }
+-        val cosine = dot(deltaA, deltaB) / (magnitudeA * magnitudeB)
++        val ratio = profile.ratio
+         val residual = norm(deltaA * ratio + deltaB)
+         val residualSigma = sqrt(
+             ratio * ratio * (sigmaA.x * sigmaA.x + sigmaA.y * sigmaA.y) + sigmaB.x * sigmaB.x + sigmaB.y * sigmaB.y,
+         ).coerceAtLeast(1e-9)
+-        if (cosine > -0.95 || residual / residualSigma > 2.5) {
++        if (profile.score > 2.5 * 2.5) {
+             diagnostics += "COMMON_TWO_BODY_IMPULSE_VECTOR_RESIDUAL_INCOMPATIBLE"
+             return outputWithoutRatio(first, second, candidate, a, b, diagnostics + "CHANGE_VECTOR_COSINE=$cosine", usesComparableAudio)
+         }
+-        val variance = ratioVariance(deltaA, deltaB, sigmaA, sigmaB)
+-        val sigma = sqrt(max(0.0, variance))
+-        val intervalLower = max(0.0, ratio - 1.96 * sigma)
+-        val intervalUpper = ratio + 1.96 * sigma
++        val intervalLower = profile.lower
++        val intervalUpper = profile.upper
+         val provenance = listOf(candidate.candidateId, first.bodyId, second.bodyId) + listOfNotNull(candidate.acousticCandidateId.takeIf { usesComparableAudio })
+         val measurements = velocityMeasurements(first.bodyId, a, provenance) + velocityMeasurements(second.bodyId, b, provenance) + listOf(
+             P6Measurement("interaction_time_interval", null, "s", candidate.lowerTimeUs / 1_000_000.0, candidate.upperTimeUs / 1_000_000.0, "MODEL_DEPENDENT", if (usesComparableAudio) "Audio-nominated comparable-clock interval; it does not prove contact." else "Video-only motion interval; audio was absent or its clock was not comparable.", provenance),
+-            P6Measurement("relative_mass_ratio_${first.bodyId}_over_${second.bodyId}", ratio, "dimensionless", intervalLower, intervalUpper, "MODEL_DEPENDENT", "Positive vector least-squares ratio conditional on two persistent body candidates, common local image plane, bounded camera motion, isolated impulse, and provisional independent fit-component uncertainty.", provenance),
++            P6Measurement("relative_mass_ratio_${first.bodyId}_over_${second.bodyId}", ratio, "dimensionless", intervalLower, intervalUpper, "MODEL_DEPENDENT", "Initially left body divided by initially right body. Positive two-body momentum ratio with a 95% Gaussian velocity-error profile interval, conditional on persistent body candidates, common local image plane, bounded camera motion, isolated impulse, and provisional independent fit-component uncertainty. Isolation is unverified: a collinear external impulse can mimic another ratio. The interval excludes that model uncertainty.", provenance),
+             P6Measurement("relative_mass_vector_residual", residual, "px/s", 0.0, residual + 1.96 * residualSigma, "MODEL_DEPENDENT", "Residual of mA Delta-vA + mB Delta-vB after fitting the positive ratio; not an external-impulse measurement.", provenance),
+             P6Measurement("absolute_mass", null, "kg", null, null, "NOT_IDENTIFIABLE", "Collision kinematics preserve a common positive mass scale. Supply a declared known reference mass only through the separate reference path.", provenance),
+         )
+@@ -139,7 +161,7 @@ class P12RelativeMassEngine(
+             supportLevel = P6SupportLevel.WEAK_SUPPORT,
+             sourceStatus = "TWO_BODY_COMMON_PLANE_ISOLATED_IMPULSE_CONDITIONAL",
+             alternativesRetained = 1,
+-            diagnostics = listOf("BODY_REGIONS_PERSISTENT", if (usesComparableAudio) "AUDIO_TIMING_NOMINATES_WINDOW" else "VISUAL_MOTION_TIMING_NOMINATES_WINDOW", "VECTOR_MOMENTUM_RATIO_FIT", "VALIDATION_STATUS_IMPLEMENTED_NOT_EXPERIMENTALLY_VALIDATED", "CHANGE_VECTOR_COSINE=$cosine", "STANDARDIZED_RESIDUAL=${residual / residualSigma}"),
++            diagnostics = listOf("BODY_REGIONS_PERSISTENT", "P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT", if (usesComparableAudio) "AUDIO_TIMING_NOMINATES_WINDOW" else "VISUAL_MOTION_TIMING_NOMINATES_WINDOW", "SYMMETRIC_VELOCITY_ERROR_PROFILE", "VALIDATION_STATUS_IMPLEMENTED_NOT_EXPERIMENTALLY_VALIDATED", "CHANGE_VECTOR_COSINE=$cosine", "MOMENTUM_PROFILE_SCORE=${profile.score}"),
+         )
+         return CandidateOutput(
+             hypothesis,
+@@ -149,7 +171,7 @@ class P12RelativeMassEngine(
+                 firstBodyId = first.bodyId,
+                 secondBodyId = second.bodyId,
+                 ratioFirstOverSecond = ratio,
+-                sigmaLogRatio = (sigma / ratio).coerceAtLeast(1e-9),
++                sigmaLogRatio = ((ln(intervalUpper) - ln(intervalLower)) / 3.92).coerceAtLeast(1e-9),
+                 dependencyGroupId = candidate.candidateId,
+                 provenanceIds = provenance,
+             ),
+@@ -168,6 +190,12 @@ class P12RelativeMassEngine(
+ 
+     private fun refusal(reason: String) = P12RelativeMassAnalysis(emptyList(), listOf(P6Measurement("relative_mass_ratio", null, "dimensionless", null, null, "INSUFFICIENT_DATA", reason, emptyList())), listOf(reason))
+ 
++    private fun sharedInitialTime(first: P12BodyTrack, second: P12BodyTrack, eventUs: Long): Long? {
++        val secondTimes = second.samples.map { it.presentationTimeUs }.toSet()
++        return first.samples.asSequence().map { it.presentationTimeUs }
++            .filter { it < eventUs && it in secondTimes }.minOrNull()
++    }
++
+     private fun hasFitCoverage(track: P12BodyTrack, candidate: P7TemporalCandidate): Boolean {
+         val eventUs = (candidate.lowerTimeUs + candidate.upperTimeUs) / 2
+         return track.samples.count { it.presentationTimeUs < eventUs && it.presentationTimeUs >= eventUs - fitWindowUs } >= minimumFitSamples &&
+@@ -197,7 +225,15 @@ class P12RelativeMassEngine(
+         val slope = times.indices.sumOf { weights[it] * (times[it] - meanT) * (values[it] - meanV) } / denominator
+         val intercept = meanV - slope * meanT
+         val residualVariance = times.indices.sumOf { weights[it] * (values[it] - intercept - slope * times[it]) * (values[it] - intercept - slope * times[it]) } / max(1.0, samples.size - 2.0)
+-        return AxisFit(slope, sqrt(max(1e-12, residualVariance / denominator)))
++        // Region radius is geometric support, not a calibrated independent Gaussian error.
++        // Keep its relative weighting, but use a conservative 0.5 px pixel-grid noise floor
++        // for the slope and let observed excess scatter increase it. Unknown body-center bias
++        // stays outside this conditional fit interval and must not be called calibrated error.
++        val quantizationSlopeVariance = 0.25 * times.indices.sumOf { index ->
++            val centeredTime = times[index] - meanT
++            weights[index] * weights[index] * centeredTime * centeredTime
++        } / (denominator * denominator)
++        return AxisFit(slope, sqrt(max(quantizationSlopeVariance, residualVariance / denominator)))
+     }
+ 
+     private fun velocityMeasurements(bodyId: String, fit: TrackFit, provenance: List<String>) = listOf(
+@@ -207,13 +243,6 @@ class P12RelativeMassEngine(
+         P6Measurement("${bodyId}_post_velocity_y", fit.post.v.y, "px/s", fit.post.v.y - 1.96 * fit.post.sigmaY, fit.post.v.y + 1.96 * fit.post.sigmaY, "MODEL_DEPENDENT", "PTS-weighted fit to a P12 motion-region body candidate.", provenance),
+     )
+ 
+-    private fun ratioVariance(a: Vec, b: Vec, sigmaA: Vec, sigmaB: Vec): Double {
+-        val d = dot(a, a); val n = dot(a, b)
+-        val ga = Vec(-(b.x * d - 2.0 * n * a.x) / (d * d), -(b.y * d - 2.0 * n * a.y) / (d * d))
+-        val gb = Vec(-a.x / d, -a.y / d)
+-        return ga.x * ga.x * sigmaA.x * sigmaA.x + ga.y * ga.y * sigmaA.y * sigmaA.y + gb.x * gb.x * sigmaB.x * sigmaB.x + gb.y * gb.y * sigmaB.y * sigmaB.y
+-    }
+-
+     private data class AxisFit(val slope: Double, val sigma: Double)
+     private data class VelocityFit(val x: Double, val y: Double, val sigmaX: Double, val sigmaY: Double) { val v get() = Vec(x, y) }
+     private data class TrackFit(val pre: VelocityFit, val post: VelocityFit)
+diff --git a/android/app/src/main/java/org/framechanics/app/p12/P12TemporalForegroundReconstruction.kt b/android/app/src/main/java/org/framechanics/app/p12/P12TemporalForegroundReconstruction.kt
+new file mode 100644
+index 0000000..606055f
+--- /dev/null
++++ b/android/app/src/main/java/org/framechanics/app/p12/P12TemporalForegroundReconstruction.kt
+@@ -0,0 +1,103 @@
++package org.framechanics.app.p12
++
++import org.framechanics.app.gate3.visual.GrayFrame
++import kotlin.math.max
++import kotlin.math.min
++
++/**
++ * A stationary-scene alternative to inter-frame change boundaries. The background code at each
++ * analyzed pixel is the most frequent eight-code luma bin over the actually decoded PTS frames.
++ * This is learned within one recording; no fixture color, location, or event time enters it.
++ * It is only a body proposal and retains no claim of contact or real-world body accuracy.
++ */
++internal object P12TemporalForegroundReconstruction {
++    data class Observation(val timeUs: Long, val frame: GrayFrame)
++    data class Output(val tracks: List<P12BodyTrack>, val diagnostics: List<String>)
++
++    fun reconstruct(observations: List<Observation>, differenceThreshold: Int, minimumRegionPixels: Int): Output? {
++        val ordered = observations.distinctBy { it.timeUs }.sortedBy { it.timeUs }
++        if (ordered.size < 12) return null
++        val width = ordered.first().frame.width
++        val height = ordered.first().frame.height
++        if (ordered.any { it.frame.width != width || it.frame.height != height }) return null
++        val background = ByteArray(width * height)
++        val lowerDecileBackground = ByteArray(background.size)
++        val bins = IntArray(32)
++        var brightSkewPixels = 0
++        var darkSkewPixels = 0
++        val lowRank = (ordered.size + 9) / 10
++        val middleRank = (ordered.size + 1) / 2
++        val highRank = (ordered.size * 9 + 9) / 10
++        val frameGapUs = ordered.zipWithNext { first, second -> second.timeUs - first.timeUs }.sorted()
++        val maximumGapUs = max(150_000L, min(250_000L, frameGapUs[frameGapUs.size / 2] * 6))
++        for (pixel in background.indices) {
++            bins.fill(0)
++            ordered.forEach { observation -> bins[(observation.frame.pixels[pixel].toInt() and 0xff) / 8] += 1 }
++            val mode = bins.indices.maxByOrNull { bins[it] } ?: 0
++            background[pixel] = (mode * 8 + 4).coerceAtMost(255).toByte()
++            var cumulative = 0
++            var low = 0; var middle = 0; var high = 0
++            for (code in bins.indices) {
++                cumulative += bins[code]
++                if (cumulative - bins[code] < lowRank && cumulative >= lowRank) low = code
++                if (cumulative - bins[code] < middleRank && cumulative >= middleRank) middle = code
++                if (cumulative - bins[code] < highRank && cumulative >= highRank) high = code
++            }
++            lowerDecileBackground[pixel] = (low * 8 + 4).coerceAtMost(255).toByte()
++            if (high - low >= 3) {
++                if (high - middle > middle - low + 2) brightSkewPixels++
++                if (middle - low > high - middle + 2) darkSkewPixels++
++            }
++        }
++        fun candidate(reference: GrayFrame, backgroundDiagnostic: String): Output? {
++            val extractor = P12MotionRegionExtractor(differenceThreshold, minimumRegionPixels)
++            val raw = ordered.map { observation -> extractor.regions(reference, observation.frame, observation.timeUs) }
++            val largestAreas = raw.mapNotNull { frame -> frame.regions.maxOfOrNull { it.activePixelCount } }.sorted()
++            if (largestAreas.size < 12) return null
++            val typicalArea = largestAreas[largestAreas.size / 2]
++            val minimumArea = max(minimumRegionPixels, typicalArea / 10)
++            // A transient component nearly twice the recording's usual largest component is a
++            // likely overlap. Withhold that frame instead of inventing two centers inside one blob.
++            val separated = raw.map { frame ->
++                frame.copy(regions = frame.regions.filter { region ->
++                    region.activePixelCount >= minimumArea && region.activePixelCount <= typicalArea * 1.6
++                })
++            }
++            val twoRegionFrames = separated.count { it.regions.size >= 2 }
++            if (twoRegionFrames < ordered.size * 0.6) return null
++            // Four withheld merged frames leave five PTS intervals between real observations.
++            // Permit only that short, measured-cadence gap; ties still mark identity ambiguous.
++            val tracks = P12BodyTrackAssembler(
++                maximumGapUs = maximumGapUs,
++                appearanceCodeDistanceScale = 24.0,
++                markOccludedAfterUs = maximumGapUs,
++            ).assemble(separated, "p12_foreground_")
++            // A local temporal mode built from a short or sparse window can create several
++            // foreground ghosts. Select this path only when the two observed identities persist
++            // through most decoded frames; otherwise retain the established boundary path.
++            val minimumTrackCoverage = max(6, (ordered.size * 4 + 4) / 5)
++            if (tracks.size != 2 || tracks.any {
++                    it.identityStatus != P12BodyIdentityStatus.CONTINUOUS || it.visibleSampleCount < minimumTrackCoverage
++                }) return null
++            return Output(tracks, listOf(
++                backgroundDiagnostic,
++                "P12_FOREGROUND_PROPOSAL_COVERAGE=$twoRegionFrames/${ordered.size}",
++                "P12_FOREGROUND_TRANSIENT_MERGES_WITHHELD_NOT_INTERPOLATED",
++                "P12_FOREGROUND_MINIMUM_COMPONENT_AREA=$minimumArea",
++                "P12_FOREGROUND_MAXIMUM_ASSOCIATION_GAP_US=$maximumGapUs",
++                "P12_FOREGROUND_BODY_TRACK_COUNT=${tracks.size}",
++            ))
++        }
++        candidate(GrayFrame(width, height, background), "P12_TEMPORAL_BACKGROUND_MODE_LUMA_EIGHT_CODE_BINS")?.let { return it }
++        // A slowly moving bright body can occupy a pixel for most of the clip, leaving its
++        // silhouette in the temporal mode. Only a globally bright-skewed scene supports the
++        // lower-decile alternative. Track admission remains identical and still refuses extra
++        // identities, ambiguous associations, or insufficient temporal coverage.
++        // A short focused window does not establish that a low temporal quantile is the
++        // background; retain its existing boundary/audio observations instead.
++        if (ordered.size < 60 || ordered.last().timeUs - ordered.first().timeUs < 2_000_000L ||
++            brightSkewPixels < width * height / 100 || brightSkewPixels <= 2 * darkSkewPixels) return null
++        return candidate(GrayFrame(width, height, lowerDecileBackground),
++            "P12_TEMPORAL_BACKGROUND_LOWER_DECILE_BRIGHT_SKEW=$brightSkewPixels/$darkSkewPixels")
++    }
++}
+diff --git a/android/app/src/main/java/org/framechanics/app/p12/P12VisualChangeLocator.kt b/android/app/src/main/java/org/framechanics/app/p12/P12VisualChangeLocator.kt
+new file mode 100644
+index 0000000..b7f33da
+--- /dev/null
++++ b/android/app/src/main/java/org/framechanics/app/p12/P12VisualChangeLocator.kt
+@@ -0,0 +1,57 @@
++package org.framechanics.app.p12
++
++import org.framechanics.app.p6.P7TemporalCandidate
++
++/** Nominate a visual motion-change interval from observed body centers, independently of audio. */
++internal object P12VisualChangeLocator {
++    fun locate(tracks: List<P12BodyTrack>): P7TemporalCandidate? {
++        if (tracks.size != 2 || tracks.any { it.identityStatus != P12BodyIdentityStatus.CONTINUOUS }) return null
++        val times = tracks.flatMap { it.samples.map(P12BodySample::presentationTimeUs) }.distinct().sorted()
++        if (times.size < 16) return null
++        val singleCost = tracks.sumOf { cost(it.samples) ?: return null }
++        val proposals = times.zipWithNext().mapNotNull { (lower, upper) ->
++            val split = lower + (upper - lower) / 2
++            val cost = tracks.sumOf { track ->
++                val pre = track.samples.filter { it.presentationTimeUs < split }
++                val post = track.samples.filter { it.presentationTimeUs > split }
++                if (pre.size < 6 || post.size < 6) return@mapNotNull null
++                (cost(pre) ?: return@mapNotNull null) + (cost(post) ?: return@mapNotNull null)
++            }
++            Triple(lower, upper, cost)
++        }
++        val best = proposals.minByOrNull { it.third } ?: return null
++        // A flat or almost-linear trajectory does not provide a defensible event nomination.
++        if (singleCost <= 1e-9 || best.third >= singleCost * 0.5) return null
++        return P7TemporalCandidate(
++            candidateId = "p12_visual_change_${best.first}_${best.second}",
++            lowerTimeUs = best.first,
++            upperTimeUs = best.second,
++            acousticCandidateId = null,
++            audioSupport = 0.0,
++            diagnostics = listOf(
++                "VISUAL_PIECEWISE_CENTER_FIT_CHANGE_INTERVAL",
++                "P12_VISUAL_SINGLE_FIT_COST=$singleCost",
++                "P12_VISUAL_SPLIT_FIT_COST=${best.third}",
++                "AUDIO_NOT_USED_TO_SELECT_VISUAL_EVENT",
++            ),
++        )
++    }
++
++    private fun cost(samples: List<P12BodySample>): Double? {
++        if (samples.size < 3) return null
++        val origin = samples.first().presentationTimeUs
++        val t = samples.map { (it.presentationTimeUs - origin) / 1_000_000.0 }
++        val meanT = t.average()
++        val denominator = t.sumOf { (it - meanT) * (it - meanT) }
++        if (denominator <= 1e-12) return null
++        return listOf<(P12BodySample) -> Double>({ it.centerXPx }, { it.centerYPx }).sumOf { axis ->
++            val values = samples.map(axis)
++            val mean = values.average()
++            val slope = t.indices.sumOf { (t[it] - meanT) * (values[it] - mean) } / denominator
++            t.indices.sumOf { index ->
++                val residual = values[index] - mean - slope * (t[index] - meanT)
++                residual * residual
++            }
++        }
++    }
++}
+diff --git a/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt b/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
+index c3618cf..bf8ede5 100644
+--- a/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
++++ b/android/app/src/main/java/org/framechanics/app/p6/P6ProductSubmitController.kt
+@@ -8,8 +8,10 @@ import org.framechanics.app.storage.IntegrityVerifier
+ import org.framechanics.app.storage.SessionFiles
+ import org.framechanics.app.storage.SessionStore
+ import org.framechanics.app.p12.P12BoundedBodyTrackExtractor
++import org.framechanics.app.p12.P12BodyIdentityStatus
+ import org.framechanics.app.p12.P12RelativeMassEngine
+ import org.framechanics.app.p12.P12RelativeMassInput
++import org.framechanics.app.p12.P12VisualChangeLocator
+ import org.framechanics.app.p22.P22WallImpactEngine
+ import org.framechanics.app.p22.P22WallImpactInput
+ import org.framechanics.app.p23.P23AnonymousMotionCandidate
+@@ -61,7 +63,48 @@ data class P6ProductPresentation(
+                 else -> "No defensible acoustic or visual event evidence was retained. The original local media remains preserved."
+             }
+             val physicalAccuracy = "Physical accuracy status: UNVALIDATED. Digital and synthetic checks do not establish real-world object tracking or physical measurement accuracy."
+-            return P6ProductPresentation(headline, listOf(overview, physicalAccuracy, rmsSummary(result.rmsTimeline, result.provenance, result.acousticQuality), productSummary(result)).filter { it.isNotBlank() }.joinToString("\n"), persisted)
++            return P6ProductPresentation(headline, listOf(twoBodySummary(result, massRatio), overview, physicalAccuracy, rmsSummary(result.rmsTimeline, result.provenance, result.acousticQuality), productSummary(result)).filter { it.isNotBlank() }.joinToString("\n"), persisted)
++        }
++
++        private fun twoBodySummary(result: P6AnalysisResult, ratio: P6Measurement?): String {
++            if (ratio == null) {
++                val reason = when {
++                    result.withheld.contains("IMAGE_MOTION_INSUFFICIENT_LOW_LIGHT") -> "the video is too dark to support object motion"
++                    result.diagnostics.any { it.contains("THIRD_BODY_OR_EXTRA_MOTION_REGION_UNRESOLVED") } -> "extra body or unresolved motion-region evidence remains near the event"
++                    result.diagnostics.any { it.contains("CAMERA_MOTION_NOT_BOUNDED") } -> "camera stability was not established"
++                    result.diagnostics.any { it.contains("P12_IDENTITY_ASSOCIATION_AMBIGUOUS") } -> "the object identities could not be followed unambiguously"
++                    result.diagnostics.any { it.contains("P12_VISUAL_MOTION_CHANGE_NOT_RESOLVED") } -> "a visual change in motion was not resolved"
++                    result.diagnostics.any { it.contains("TWO_CONTINUOUS_BODY_CANDIDATES_REQUIRED") } -> "two continuous object candidates were not established"
++                    result.diagnostics.any { it.contains("NO_CANDIDATE_WITH_ADMISSIBLE_BODY_PRE_POST_FITS") } -> "two bodies lacked reliable observations on both sides of a motion change"
++                    else -> return ""
++                }
++                return "Visual mass comparison withheld: $reason. Supported audio or image observations remain below."
++            }
++            // Historical persisted ratios preceded ordered-left/right semantics. Keep their
++            // original anonymous presentation instead of retroactively relabeling identities.
++            if ("P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT" !in result.diagnostics) return ""
++            val names = ratio.name.removePrefix("relative_mass_ratio_").split("_over_", limit = 2)
++            if (names.size != 2 || ratio.value == null) return ""
++            val value = ratio.value
++            val lower = ratio.lower
++            val upper = ratio.upper
++            val side = when {
++                lower != null && lower > 1.0 -> "The initially left object appears heavier."
++                upper != null && upper < 1.0 -> "The initially right object appears heavier."
++                else -> "The evidence does not distinguish which object is heavier."
++            }
++            fun velocity(body: String, phase: String): String = result.measurements
++                .firstOrNull { it.name == "${body}_${phase}_velocity_x" }?.value
++                ?.let { String.format(Locale.US, "%+.1f", it) } ?: "unavailable"
++            val interval = if (lower != null && upper != null)
++                " [${String.format(Locale.US, "%.3f", lower)}, ${String.format(Locale.US, "%.3f", upper)}]"
++            else " [conditional range unavailable]"
++            return "$side Initially left / initially right mass ratio: ${String.format(Locale.US, "%.3f", value)}$interval (conditional 95% velocity-error range). " +
++                "Horizontal velocity, left: ${velocity(names[0], "pre")} before, ${velocity(names[0], "post")} after px/s; " +
++                "right: ${velocity(names[1], "pre")} before, ${velocity(names[1], "post")} after px/s. " +
++                "Image scale: 320 x 180 analyzed pixels, not physical distance. " +
++                "Assumptions: common image scale, negligible outside impulse, stable camera, and persistent identity. " +
++                "Contact and isolation are not verified; physical mass accuracy is unvalidated."
+         }
+ 
+         private fun rmsSummary(timeline: P6RmsTimeline?, provenance: P6MediaProvenance, quality: P6AcousticQuality): String {
+@@ -132,6 +175,10 @@ data class P6ProductPresentation(
+                 val orientation = measurement.name.removePrefix("relative_mass_ratio_").replace("_over_", " / ")
+                 add("Experimental mass relationship (conditional): $orientation = ${format(requireNotNull(measurement.value))} : 1$interval. The left body ID is the numerator and the right body ID is the denominator; both are anonymous reconstructed candidates, not semantic object labels. Real-world physical accuracy is UNVALIDATED. ${measurement.reason.orEmpty()}")
+             }
++            result.measurements.filter { it.name.startsWith("opposing_feature_velocity_change_ratio_") && it.value != null }.take(1).forEach { measurement ->
++                val interval = if (measurement.lower != null && measurement.upper != null) " [${formatNullable(measurement.lower)}, ${formatNullable(measurement.upper)}]" else ""
++                add("Opposing feature-motion change ratio: ${format(requireNotNull(measurement.value))}$interval. Feature tracks are not established body identities; this is not a physical mass estimate.")
++            }
+             result.measurements.filter { it.name.startsWith("effective_normal_restitution_") && it.value != null }.take(1).forEach { measurement ->
+                 val interval = if (measurement.lower != null && measurement.upper != null) " [${formatNullable(measurement.lower)}, ${formatNullable(measurement.upper)}]" else ""
+                 val bodyId = measurement.name.removePrefix("effective_normal_restitution_")
+@@ -311,6 +358,11 @@ class P6ProductSubmitController(
+                 P7TemporalCandidate(visualCandidate.candidateId, (visualCandidate.centerTimeUs - 150_000L).coerceAtLeast(0L), visualCandidate.centerTimeUs + 150_000L, null, 0.0, visualCandidate.diagnostics)
+             }
+         }.orEmpty()
++        val p12VisualChange = p12Reconstruction?.let { P12VisualChangeLocator.locate(it.tracks) }
++        // A decoded visual change is the mass model's timing evidence. A delayed tone remains
++        // an acoustic observation; it cannot move this image-space event or alter fitted slopes.
++        val foregroundSelected = p12Reconstruction?.diagnostics?.contains("P12_TEMPORAL_FOREGROUND_RECONSTRUCTION_SELECTED") == true
++        val p12MassTemporal = p12VisualChange?.let(::listOf) ?: if (foregroundSelected) emptyList() else p12Temporal
+         val p12 = p12Reconstruction?.takeIf { it.tracks.isNotEmpty() }?.let { reconstruction ->
+             // Separate Camera2 PCM does not share a measured clock mapping with encoded video.
+             // Do not transport that audio nomination into P12; visual nominations remain eligible
+@@ -318,7 +370,7 @@ class P6ProductSubmitController(
+             val analysis = relativeMassEngine.analyze(
+                 P12RelativeMassInput(
+                     tracks = reconstruction.tracks,
+-                    temporalCandidates = p12Temporal,
++                    temporalCandidates = p12MassTemporal,
+                     stationaryCameraSupported = reconstruction.stationaryCameraSupported,
+                     audioVideoClockComparable = manifest.mediaProvenance == SessionMediaProvenance.IMPORTED_MEDIA,
+                 ),
+@@ -335,8 +387,11 @@ class P6ProductSubmitController(
+                         P6TrajectorySample(sample.presentationTimeUs, sample.centerXPx, sample.centerYPx, sample.localizationRadiusPx, true)
+                     }, listOf("P12_MOTION_REGION_BODY_CANDIDATE", "IDENTITY_${track.identityStatus}") + track.diagnostics)
+                 },
+-                withheld = listOf("ABSOLUTE_MASS_NOT_IDENTIFIABLE", "METRIC_KINEMATICS_WITHHELD_WITHOUT_SCALE", "P12_EXPERIMENTAL_VALIDATION_PENDING"),
+-                diagnostics = reconstruction.diagnostics + analysis.diagnostics +
++                withheld = listOf("ABSOLUTE_MASS_NOT_IDENTIFIABLE", "METRIC_KINEMATICS_WITHHELD_WITHOUT_SCALE", "ISOLATION_UNVERIFIED_EXTERNAL_IMPULSE_UNBOUNDED", "P12_EXPERIMENTAL_VALIDATION_PENDING"),
++                diagnostics = reconstruction.diagnostics + p12VisualChange?.diagnostics.orEmpty() + analysis.diagnostics +
++                    (if (foregroundSelected && reconstruction.tracks.any { it.identityStatus == P12BodyIdentityStatus.AMBIGUOUS_ASSOCIATION }) listOf("P12_IDENTITY_ASSOCIATION_AMBIGUOUS") else emptyList()) +
++                    (if (foregroundSelected && p12VisualChange == null) listOf("P12_VISUAL_MOTION_CHANGE_NOT_RESOLVED") else emptyList()) +
++                    (if (foregroundSelected && reconstruction.tracks.size > 2) listOf("THIRD_BODY_OR_EXTRA_MOTION_REGION_UNRESOLVED") else emptyList()) +
+                     listOf("P12_RECONSTRUCTED_TRACK_COUNT=${reconstruction.tracks.size}") +
+                     reconstruction.tracks.map { track ->
+                         "P12_TRACK_SUMMARY=${track.bodyId}:${track.identityStatus}:${track.samples.size}:${track.samples.firstOrNull()?.presentationTimeUs}/${track.samples.lastOrNull()?.presentationTimeUs}"
+diff --git a/android/app/src/main/java/org/framechanics/app/p6/P7IdentifiableMeasurementEngine.kt b/android/app/src/main/java/org/framechanics/app/p6/P7IdentifiableMeasurementEngine.kt
+index ce627dc..0a99de9 100644
+--- a/android/app/src/main/java/org/framechanics/app/p6/P7IdentifiableMeasurementEngine.kt
++++ b/android/app/src/main/java/org/framechanics/app/p6/P7IdentifiableMeasurementEngine.kt
+@@ -266,7 +266,8 @@ class P7IdentifiableMeasurementEngine(
+         if (compatibleImpulse) {
+             val ratio = norm(deltaB) / norm(deltaA)
+             val uncertainty = ratio * sqrt(2.0) * sigma / min(norm(deltaA), norm(deltaB)).coerceAtLeast(MINIMUM_RELATIVE_SPEED)
+-            measurements += P6Measurement("relative_mass_ratio_${a.trackId}_over_${b.trackId}", ratio, "dimensionless", max(0.0, ratio - uncertainty), ratio + uncertainty, "MODEL_DEPENDENT", "Conditional on an isolated common image-plane impulse; absolute mass remains non-identifiable.", provenance)
++            measurements += P6Measurement("opposing_feature_velocity_change_ratio_${a.trackId}_over_${b.trackId}", ratio, "dimensionless", max(0.0, ratio - uncertainty), ratio + uncertainty, "AUXILIARY_INFERENCE", "Ratio of opposing changes in feature-track velocity. Feature tracks have not been established as separate physical bodies, so this is not a mass ratio.", provenance)
++            diagnostics += "FEATURE_TRACK_CHANGE_RATIO_NOT_PHYSICAL_MASS"
+         } else {
+             diagnostics += "RELATIVE_MASS_RATIO_WITHHELD_COMMON_IMPULSE_INCOMPATIBLE"
+         }

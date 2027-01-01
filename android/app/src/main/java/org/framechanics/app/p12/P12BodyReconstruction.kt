@@ -20,6 +20,7 @@ data class P12MotionRegion(
     val rightPx: Int,
     val bottomPx: Int,
     val activePixelCount: Int,
+    val appearanceLumaCode: Double? = null,
 ) {
     val widthPx: Int get() = rightPx - leftPx + 1
     val heightPx: Int get() = bottomPx - topPx + 1
@@ -34,6 +35,7 @@ data class P12BodySample(
     val heightPx: Int,
     val activePixelCount: Int,
     val localizationRadiusPx: Double,
+    val appearanceLumaCode: Double? = null,
 )
 
 enum class P12BodyIdentityStatus { CONTINUOUS, AMBIGUOUS_ASSOCIATION, OCCLUDED_OR_LOST }
@@ -92,12 +94,12 @@ class P12MotionRegionExtractor(
             queue[tail++] = start
             visited[start] = true
             var left = width; var right = 0; var top = height; var bottom = 0
-            var sumX = 0.0; var sumY = 0.0; var count = 0
+            var sumX = 0.0; var sumY = 0.0; var sumLuma = 0.0; var count = 0
             while (head < tail) {
                 val index = queue[head++]
                 val x = index % width; val y = index / width
                 left = min(left, x); right = max(right, x); top = min(top, y); bottom = max(bottom, y)
-                sumX += x; sumY += y; count += 1
+                sumX += x; sumY += y; sumLuma += (current.pixels[index].toInt() and 0xff); count += 1
                 val neighbors = intArrayOf(index - 1, index + 1, index - width, index + width)
                 for (neighbor in neighbors) if (neighbor >= 0 && neighbor < dilated.size && !visited[neighbor] && dilated[neighbor]) {
                     // Prevent wrapped horizontal neighbors across rows.
@@ -106,7 +108,7 @@ class P12MotionRegionExtractor(
                     queue[tail++] = neighbor
                 }
             }
-            if (count >= minimumRegionPixels) regions += P12MotionRegion(presentationTimeUs, sumX / count, sumY / count, left, top, right, bottom, count)
+            if (count >= minimumRegionPixels) regions += P12MotionRegion(presentationTimeUs, sumX / count, sumY / count, left, top, right, bottom, count, sumLuma / count)
         }
         val globalChangeFraction = active.count { it }.toDouble() / active.size
         return P12FrameRegions(presentationTimeUs, regions.sortedWith(compareBy<P12MotionRegion> { it.centerXPx }.thenBy { it.centerYPx }), globalChangeFraction)
@@ -120,6 +122,8 @@ class P12MotionRegionExtractor(
 class P12BodyTrackAssembler(
     private val maximumGapUs: Long = 150_000L,
     private val maximumNormalizedCenterDistance: Double = 3.5,
+    private val appearanceCodeDistanceScale: Double = Double.POSITIVE_INFINITY,
+    private val markOccludedAfterUs: Long = maximumGapUs / 2,
 ) {
     private data class WorkingTrack(
         val id: String,
@@ -133,7 +137,7 @@ class P12BodyTrackAssembler(
         var nextId = 0
         frames.sortedBy { it.presentationTimeUs }.forEach { frame ->
             val open = tracks.filter { it.samples.isNotEmpty() && frame.presentationTimeUs - it.samples.last().presentationTimeUs <= maximumGapUs }
-            data class Proposal(val track: WorkingTrack, val regionIndex: Int, val normalizedResidual: Double)
+            data class Proposal(val track: WorkingTrack, val regionIndex: Int, val normalizedResidual: Double, val score: Double)
             // A last-position gate swaps fast crossing trajectories. Predict only from the
             // track's preceding PTS-indexed observations. This is association support, not
             // interpolation: the retained sample remains the current observed region center.
@@ -144,17 +148,20 @@ class P12BodyTrackAssembler(
                     val scale = max(8.0, max(last.widthPx, last.heightPx).toDouble()) +
                         last.localizationRadiusPx + region.localizationRadiusPx
                     val residual = hypot(region.centerXPx - predicted.first, region.centerYPx - predicted.second) / scale
-                    Proposal(track, index, residual).takeIf { it.normalizedResidual <= maximumNormalizedCenterDistance }
+                    val learnedAppearance = track.samples.takeLast(5).mapNotNull { it.appearanceLumaCode }.average().takeIf { !it.isNaN() }
+                    val appearanceCost = if (learnedAppearance != null && region.appearanceLumaCode != null)
+                        abs(region.appearanceLumaCode - learnedAppearance) / appearanceCodeDistanceScale else 0.0
+                    Proposal(track, index, residual, residual + appearanceCost).takeIf { it.normalizedResidual <= maximumNormalizedCenterDistance }
                 }
-            }.sortedWith(compareBy<Proposal> { it.normalizedResidual }.thenBy { it.track.id }.thenBy { it.regionIndex })
+            }.sortedWith(compareBy<Proposal> { it.score }.thenBy { it.track.id }.thenBy { it.regionIndex })
             val assignedTracks = mutableSetOf<String>()
             val assignedRegions = mutableSetOf<Int>()
             proposals.forEach { proposal ->
                 if (proposal.track.id in assignedTracks || proposal.regionIndex in assignedRegions) return@forEach
                 val alternativesForTrack = proposals.filter { it.track == proposal.track && it.regionIndex !in assignedRegions }
                 val alternativesForRegion = proposals.filter { it.regionIndex == proposal.regionIndex && it.track.id !in assignedTracks }
-                if ((alternativesForTrack.getOrNull(1)?.normalizedResidual ?: Double.POSITIVE_INFINITY) <= proposal.normalizedResidual * 1.15 ||
-                    (alternativesForRegion.getOrNull(1)?.normalizedResidual ?: Double.POSITIVE_INFINITY) <= proposal.normalizedResidual * 1.15
+                if ((alternativesForTrack.getOrNull(1)?.score ?: Double.POSITIVE_INFINITY) <= proposal.score * 1.15 ||
+                    (alternativesForRegion.getOrNull(1)?.score ?: Double.POSITIVE_INFINITY) <= proposal.score * 1.15
                 ) {
                     proposal.track.status = P12BodyIdentityStatus.AMBIGUOUS_ASSOCIATION
                     proposal.track.diagnostics += "P12_PTS_PREDICTED_REGION_ASSOCIATION_NEAR_TIE"
@@ -162,16 +169,16 @@ class P12BodyTrackAssembler(
                 assignedTracks += proposal.track.id
                 assignedRegions += proposal.regionIndex
                 val region = frame.regions[proposal.regionIndex]
-                proposal.track.samples += P12BodySample(region.presentationTimeUs, region.centerXPx, region.centerYPx, region.widthPx, region.heightPx, region.activePixelCount, region.localizationRadiusPx)
+                proposal.track.samples += P12BodySample(region.presentationTimeUs, region.centerXPx, region.centerYPx, region.widthPx, region.heightPx, region.activePixelCount, region.localizationRadiusPx, region.appearanceLumaCode)
             }
             frame.regions.indices.filter { it !in assignedRegions }.forEach { index ->
                 val region = frame.regions[index]
                 WorkingTrack("${idPrefix}_body_${nextId++}").also { track ->
-                    track.samples += P12BodySample(region.presentationTimeUs, region.centerXPx, region.centerYPx, region.widthPx, region.heightPx, region.activePixelCount, region.localizationRadiusPx)
+                    track.samples += P12BodySample(region.presentationTimeUs, region.centerXPx, region.centerYPx, region.widthPx, region.heightPx, region.activePixelCount, region.localizationRadiusPx, region.appearanceLumaCode)
                     tracks += track
                 }
             }
-            open.filter { it.id !in assignedTracks && frame.presentationTimeUs - it.samples.last().presentationTimeUs > maximumGapUs / 2 }.forEach {
+            open.filter { it.id !in assignedTracks && frame.presentationTimeUs - it.samples.last().presentationTimeUs > markOccludedAfterUs }.forEach {
                 if (it.status == P12BodyIdentityStatus.CONTINUOUS) it.status = P12BodyIdentityStatus.OCCLUDED_OR_LOST
                 it.diagnostics += "MOTION_REGION_EVIDENCE_GAP"
             }

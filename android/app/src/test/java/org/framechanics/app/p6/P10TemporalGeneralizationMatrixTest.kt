@@ -49,7 +49,7 @@ class P10TemporalGeneralizationMatrixTest {
         for (restitution in restitutions) for (ratio in ratios) {
             val result = engine.analyze(mechanicsInput(ratio, restitution))
             val measuredE = result.measurements.single { it.name.startsWith("coefficient_of_restitution") }.value!!
-            val measuredRatio = result.measurements.single { it.name.startsWith("relative_mass_ratio") }.value!!
+            val measuredRatio = result.measurements.single { it.name.startsWith("opposing_feature_velocity_change_ratio") }.value!!
             mechanicsRows += Row(
                 family = "TIER-2", id = "ratio_${ratio}_e_$restitution", kind = "synthetic_body_model",
                 truthUs = null, estimateUs = null, lowerUs = null, upperUs = null,
@@ -57,8 +57,8 @@ class P10TemporalGeneralizationMatrixTest {
                 signedErrorUs = null, details = mapOf(
                     "truth_restitution" to restitution.toString(), "measured_restitution" to measuredE.toString(),
                     "restitution_error" to (measuredE - restitution).toString(),
-                    "truth_mass_ratio" to ratio.toString(), "measured_mass_ratio" to measuredRatio.toString(),
-                    "mass_ratio_error" to (measuredRatio - ratio).toString(),
+                    "synthetic_model_mass_ratio" to ratio.toString(), "measured_feature_change_ratio" to measuredRatio.toString(),
+                    "feature_change_ratio_error_against_synthetic_model" to (measuredRatio - ratio).toString(),
                 ),
             )
             assertEquals(restitution, measuredE, 1e-8)

@@ -10,6 +10,28 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class P6ProductPresentationTest {
+    @Test fun `ordered two body result leads with comparison velocities and assumptions`() {
+        val measurements = listOf(
+            P6Measurement("relative_mass_ratio_left_0_over_right_0", 2.01, "dimensionless", 1.7, 2.4, "MODEL_DEPENDENT", "conditional", listOf("left_0", "right_0")),
+            P6Measurement("left_0_pre_velocity_x", 75.0, "px/s", null, null, "MODEL_DEPENDENT", "fit", emptyList()),
+            P6Measurement("left_0_post_velocity_x", 15.0, "px/s", null, null, "MODEL_DEPENDENT", "fit", emptyList()),
+            P6Measurement("right_0_pre_velocity_x", -45.0, "px/s", null, null, "MODEL_DEPENDENT", "fit", emptyList()),
+            P6Measurement("right_0_post_velocity_x", 75.0, "px/s", null, null, "MODEL_DEPENDENT", "fit", emptyList()),
+        )
+        val presentation = P6ProductPresentation.from(richResult().copy(measurements = measurements,
+            diagnostics = richResult().diagnostics + "P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT"), true)
+        val firstLine = presentation.detail.lineSequence().first()
+        assertTrue(firstLine.startsWith("The initially left object appears heavier."))
+        assertTrue(firstLine.contains("Initially left / initially right mass ratio: 2.010 [1.700, 2.400]"))
+        assertTrue(firstLine.contains("left: +75.0 before, +15.0 after px/s"))
+        assertTrue(firstLine.contains("right: -45.0 before, +75.0 after px/s"))
+        assertTrue(firstLine.contains("common image scale"))
+        val equal = P6ProductPresentation.from(richResult().copy(diagnostics = richResult().diagnostics + "P12_RATIO_ORDER_INITIAL_LEFT_OVER_INITIAL_RIGHT", measurements = measurements.map {
+            if (it.name.startsWith("relative_mass_ratio_")) it.copy(value = 1.01, lower = 0.8, upper = 1.2) else it
+        }), true)
+        assertTrue(equal.detail.startsWith("The evidence does not distinguish which object is heavier."))
+    }
+
     @Test
     fun `results screen keeps in progress separate from no selected analysis`() {
         assertEquals("Analysis in progress", P6ProductPresentation.resultsScreenText(null, analysisRunning = true))
@@ -133,6 +155,20 @@ class P6ProductPresentationTest {
         assertTrue(presentation.detail.contains("real-world physical accuracy is UNVALIDATED"))
         assertTrue(presentation.detail.contains("Physical accuracy status: UNVALIDATED"))
         assertTrue(presentation.detail.contains("isolated common image-plane impulse model"))
+    }
+
+    @Test fun `feature track ratio cannot appear as a physical mass result`() {
+        val presentation = P6ProductPresentation.from(richResult().copy(
+            schemaVersion = "p7_analysis_1.0.0",
+            measurements = listOf(P6Measurement(
+                "opposing_feature_velocity_change_ratio_feature_a_over_feature_b", 2.0,
+                "dimensionless", 1.5, 2.5, "AUXILIARY_INFERENCE",
+                "Feature tracks are not established physical bodies.", listOf("feature_a", "feature_b"),
+            )),
+        ), persisted = true)
+        assertFalse(presentation.headline.contains("mass relationship"))
+        assertTrue(presentation.detail.contains("Opposing feature-motion change ratio"))
+        assertTrue(presentation.detail.contains("not a physical mass estimate"))
     }
 
     @Test

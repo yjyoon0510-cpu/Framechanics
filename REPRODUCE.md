@@ -1,4 +1,6 @@
-# Reproduce the evidence, in increasing order of cost
+# Reproduce archived RC9 evidence
+
+For the current v49 two-object results, use [V49_REPRODUCE.md](V49_REPRODUCE.md). The steps below retain the historical RC9 baseline; RC9's absent A/B/C body pair does not describe v49's later conditional synthetic results.
 
 The included A/B/C/D recordings are **constructed synthetic media**. This page has three distinct verification levels: checking archived RC9 output, independently recomputing from MP4 bytes, and building/running Android code. Only the original [RC9 device receipt](evidence/rc9/RC9-device-validation.json) and [screens](evidence/rc9/) document the historical phone execution. Running a Python script here is **not** a fresh app test.
 

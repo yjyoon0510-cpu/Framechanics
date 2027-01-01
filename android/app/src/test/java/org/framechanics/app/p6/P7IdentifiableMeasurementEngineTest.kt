@@ -10,7 +10,7 @@ class P7IdentifiableMeasurementEngineTest {
     private val engine = P7IdentifiableMeasurementEngine()
 
     @Test
-    fun `variable PTS oracle recovers image velocities restitution and relative mass ratio`() {
+    fun `variable PTS oracle recovers image velocities restitution and auxiliary feature ratio`() {
         val result = analyze(P7SyntheticAudiovisualOracle.isolatedTwoBody())
 
         assertClose(10.0, value(result, "body_a_pre_velocity_x"), 1e-8)
@@ -18,7 +18,8 @@ class P7IdentifiableMeasurementEngineTest {
         assertClose(-2.0, value(result, "body_b_pre_velocity_x"), 1e-8)
         assertClose(10.0, value(result, "body_b_post_velocity_x"), 1e-8)
         assertClose(0.5, value(result, "coefficient_of_restitution_body_a_body_b"), 1e-8)
-        assertClose(P7SyntheticAudiovisualOracle.MASS_RATIO_A_OVER_B, value(result, "relative_mass_ratio_body_a_over_body_b"), 1e-8)
+        assertClose(P7SyntheticAudiovisualOracle.MASS_RATIO_A_OVER_B, value(result, "opposing_feature_velocity_change_ratio_body_a_over_body_b"), 1e-8)
+        assertNull(measurement(result, "relative_mass_ratio_body_a_over_body_b"))
         assertEquals(1, result.hypotheses.size)
         assertTrue(result.hypotheses.single().participantTrackIds == listOf("body_a", "body_b"))
     }
@@ -33,7 +34,7 @@ class P7IdentifiableMeasurementEngineTest {
         )
 
         assertClose(value(baseline, "coefficient_of_restitution_body_a_body_b"), value(translated, "coefficient_of_restitution_body_a_body_b"), 1e-10)
-        assertClose(value(baseline, "relative_mass_ratio_body_a_over_body_b"), value(translated, "relative_mass_ratio_body_a_over_body_b"), 1e-10)
+        assertClose(value(baseline, "opposing_feature_velocity_change_ratio_body_a_over_body_b"), value(translated, "opposing_feature_velocity_change_ratio_body_a_over_body_b"), 1e-10)
     }
 
     @Test
@@ -60,7 +61,7 @@ class P7IdentifiableMeasurementEngineTest {
 
         assertClose(value(baseline, "body_a_pre_velocity_x") * 3.0, value(scaled, "body_a_pre_velocity_x"), 1e-8)
         assertClose(value(baseline, "coefficient_of_restitution_body_a_body_b"), value(scaled, "coefficient_of_restitution_body_a_body_b"), 1e-10)
-        assertClose(value(baseline, "relative_mass_ratio_body_a_over_body_b"), value(scaled, "relative_mass_ratio_body_a_over_body_b"), 1e-10)
+        assertClose(value(baseline, "opposing_feature_velocity_change_ratio_body_a_over_body_b"), value(scaled, "opposing_feature_velocity_change_ratio_body_a_over_body_b"), 1e-10)
     }
 
     @Test

@@ -1,0 +1,3 @@
+# v49 saved synthetic output
+
+[`records/v49-{A,B,C,D,H}.json`](records/) are byte-for-byte saved Android `analysis.json` copies. The four [Results PNGs](.) are genuine History-restored device screens. [The score JSON](v49_saved_results_score.json) was independently calculated from decoded synthetic pixels and those saved records. H was created after the v47 source freeze; the [first v47 H result](development/v47-H-first.json) failed. Read the [failure chronology](CHRONOLOGY.md), [device validation summary](DEVICE_VALIDATION.md), and [reproduction instructions](../../V49_REPRODUCE.md). These are controlled synthetic software observations, not physical mass validation.

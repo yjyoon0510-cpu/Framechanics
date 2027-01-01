@@ -1,0 +1,58 @@
+{
+  "candidate": "0.9.0-two-object-dev.4",
+  "startUtc": "2026-12-31T22:18:51.9968200Z",
+  "endUtc": "2026-12-31T22:28:47.6729715Z",
+  "gradleExitCode": 0,
+  "compilationResult": "PASSED",
+  "focusedTests": {
+    "classNames": [
+      "org.framechanics.app.p12.P12BodyReconstructionTest",
+      "org.framechanics.app.p12.P12MomentumRatioProfileTest",
+      "org.framechanics.app.p6.P7IdentifiableMeasurementEngineTest",
+      "org.framechanics.app.p6.P10TemporalGeneralizationMatrixTest",
+      "org.framechanics.app.p6.BoundedAcousticAnalyzerTest",
+      "org.framechanics.app.p6.P6RmsTimelineTest",
+      "org.framechanics.app.p6.P6ProductPresentationTest",
+      "org.framechanics.app.p6.P6AnalysisStoreTest",
+      "org.framechanics.app.p6.P6ModalObservationAnalyzerTest",
+      "org.framechanics.app.p6.P6VisualAcousticModalFusionTest",
+      "org.framechanics.app.p6.P7BoundedTwoPassPlannerTest",
+      "org.framechanics.app.p22.P22WallImpactEngineTest",
+      "org.framechanics.app.p23.P23DominantMotionAssemblerTest",
+      "org.framechanics.app.ui.ProductNavigationStateTest",
+      "org.framechanics.app.gate3.motion.MotionEvidenceBuilderTest",
+      "org.framechanics.app.gate3.visual.StridedLumaSamplerTest"
+    ],
+    "discovered": 109,
+    "passed": 109,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failureReason": null,
+  "endState": "SUCCEEDED",
+  "sourceIdentity": {
+    "manifestSha256": "9CE6B01B4A42323A4007EB1971A6A601BD237FD95E6AC50D9FA444938DF7E342",
+    "fileCount": 403,
+    "workspaceMatchesRepository": true
+  },
+  "apkArtifacts": [
+    {
+      "sizeBytes": 7534787,
+      "sha256": "FE7AD3FF983684DB034603816E00108C0920F0821B394237BCC85BFCAFADE7EB"
+    },
+    {
+      "sizeBytes": 3384715,
+      "sha256": "1B98408BB1337BF03830BC4C03CF97F92E22FC769F3DC70CB956CD7D1F1626E6"
+    },
+    {
+      "sizeBytes": 2730195,
+      "sha256": "D2C990214C8190C5FE451949520329711CBAA1115D9AEFC85123B532E19DF464"
+    }
+  ],
+  "offlineReferenceValidation": {
+    "result": "PASSED",
+    "logSha256": "8D74762EE17D6BA1C71EC3C460F0A7070DC037F7AD806CE293854E29EA958BDA",
+    "commandCount": 3
+  }
+}
